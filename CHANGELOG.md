@@ -1,5 +1,9 @@
 # Ændringer
 
+## 1.3.0 · 29. december 2026
+
+Nyt logo: en galakse af pixels. Det bruges i toppen, som fane-ikon, som appikon på telefon og computer og på delingsbilledet.
+
 ## 1.2.1 · 29. december 2026
 
 StarNet2 og DeepSNR: præciseret versionskrav, advarsel mod den udfasede TensorFlow-adresse og henvisning til de indbyggede MLStarExtraction og MLDenoise.

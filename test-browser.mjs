@@ -4,7 +4,7 @@ import {readFileSync, mkdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';
 
-const mime = {html: 'text/html', js: 'text/javascript', png: 'image/png', webmanifest: 'application/manifest+json'};
+const mime = {html: 'text/html', js: 'text/javascript', png: 'image/png', svg: 'image/svg+xml', webmanifest: 'application/manifest+json'};
 const server = createServer((req, res) => {
   const name = new URL(req.url, 'http://x').pathname.slice(1) || 'index.html';
   try {
