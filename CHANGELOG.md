@@ -1,5 +1,9 @@
 # Ændringer
 
+## 1.3.2 · 29. december 2026
+
+"by AstroQuist" står nu under navnet i toppen.
+
 ## 1.3.1 · 29. december 2026
 
 Rettet: Menuen lå bag banneret på tablets og i smalle vinduer. Fejlen kom med 1.2.0. Browsertesten prøver nu menuen i 14 bredder.
