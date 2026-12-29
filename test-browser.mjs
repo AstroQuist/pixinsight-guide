@@ -160,6 +160,20 @@ for (const [size, label] of [[{width: 1280, height: 900}, 'computer'], [mobile, 
     }
   };
 
+tests['menuen kan bruges i alle bredder'] = async () => {
+  for (const width of [320, 390, 520, 610, 690, 691, 768, 800, 850, 851, 940, 1024, 1110, 1280]) {
+    const page = await open({width, height: 800});
+    const hidden = await page.$$eval('nav button', all => all.filter(b => {
+      const r = b.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      return r.left < 0 || r.right > innerWidth || r.bottom > innerHeight || !b.contains(hit) || b.scrollWidth > b.clientWidth + 1;
+    }).map(b => b.textContent));
+    assert.deepEqual(hidden, [], width + ' px');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'for bred: ' + width + ' px');
+    if (shots) await page.screenshot({path: `${shots}/bredde-${width}.png`});
+    await page.context().close();
+  }
+};
+
 let failed = 0;
 for (const [name, run] of Object.entries(tests)) {
   errors.length = 0;

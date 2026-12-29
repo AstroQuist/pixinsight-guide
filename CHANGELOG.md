@@ -1,5 +1,9 @@
 # Ændringer
 
+## 1.3.1 · 29. december 2026
+
+Rettet: Menuen lå bag banneret på tablets og i smalle vinduer. Fejlen kom med 1.2.0. Browsertesten prøver nu menuen i 14 bredder.
+
 ## 1.3.0 · 29. december 2026
 
 Nyt logo: en galakse af pixels. Det bruges i toppen, som fane-ikon, som appikon på telefon og computer og på delingsbilledet.
