@@ -1,6 +1,6 @@
 # pixinsight-guide
 
-Uafhængig dansk guide med katalog, favoritter, arbejdsgange, før/efter og tilføjelser. Version 1.0.0 er baseret på webappens version 6.
+Uafhængig dansk guide med katalog, favoritter, arbejdsgange, før/efter og tilføjelser. Version 1.1.0. Første version var baseret på webappens version 6.
 
 Planlagt adresse efter første udgivelse er https://astroquist.github.io/pixinsight-guide/
 
@@ -10,8 +10,28 @@ Vælg GitHub Actions under Settings → Pages → Build and deployment → Sourc
 
 ## Vedligeholdelse
 
-Kør node test.mjs med Node 22 eller nyere. Start eventuelt python -m http.server 8000 --directory dist og åbn http://localhost:8000/. Test søgning, kopiering og filtre i browseren. Testen kontrollerer syntaks, filer, struktur og URL-format. Den besøger ikke eksterne links.
+Ret altid i `src/`. Mappen `dist/` bygges automatisk og ligger ikke i Git.
 
-Ret tilføjelser i dist/index.html. Kontrollér udviklernes kilder, priser, signaturer og videoer. Ret kontroldato og opdatér cacheversionen i dist/sw.js ved ændringer. Send ændringer fra develop som pull request til main. Kontrollér testresultatet før sammenfletning. Kun main udgiver. Beskyt main i GitHub hvis godkendelse skal håndhæves. Brug Revert på en flettet pull request ved tilbageførsel.
+| Hvad | Hvor |
+| --- | --- |
+| Katalogets opslag | `src/data/katalog.json` |
+| Guider og kilder | `src/data/guider.json`, `src/data/kilder.json` |
+| Tilføjelser, videoer og installationsadresser | `src/data/tilfoejelser.js` |
+| Kode, udseende og side | `src/js/`, `src/style.css`, `src/index.html` |
+| Ikoner og eksempelbillede | `src/filer/` |
+
+Byg og test med Node 22 eller nyere:
+
+    node build.mjs
+    node test.mjs
+    python -m http.server 8000 --directory dist
+
+Åbn http://localhost:8000/ og prøv søgning, kopiering og filtre. Cacheversionen sættes automatisk ud fra indholdet.
+
+Hvert opslag i kataloget har et fast `id`, som brugernes favoritter peger på. Et nyt opslag får et nyt `id` og kan stå hvor som helst. Et eksisterende `id` må ikke ændres eller genbruges, heller ikke hvis navnet ændres. `src/data/favoritter-1.0.0.json` oversætter favoritter fra første version og må ikke rettes.
+
+`node linktjek.mjs` besøger alle links og installationsadresser. GitHub kører det hver mandag og ved ændringer af links. Kørslen fejler ved døde links, og rapporten står på kørslens side under Actions. Nogle websteder afviser automatiske besøg; de står som "kunne ikke afgøres" og skal åbnes i en browser. GitHub kan slå planlagte kørsler fra efter 60 dage uden aktivitet i repositoryet.
+
+Kontrollér udviklernes kilder, priser, signaturer og videoer ved ændringer, og ret kontroldatoen. Send ændringer som pull request til develop og derfra til main. Kontrollér testresultatet før sammenfletning. Kun main udgiver. Beskyt main i GitHub hvis godkendelse skal håndhæves. Brug Revert på en flettet pull request ved tilbageførsel.
 
 GitHub Actions tester og udgiver. Den månedlige research i ChatGPT skal tilknyttes dette repository separat efter første vellykkede udgivelse. Undgå parallel vedligeholdelse af to versioner. Lokale favoritter fra det gamle domæne flyttes ikke automatisk.

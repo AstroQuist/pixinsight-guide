@@ -19,7 +19,8 @@ const data = [
 ];
 
 // Rækkefølgen er vigtig: filerne deler ét fælles script.
-let script = 'const [data,guides,refs]=' + literal(data) + ';\n' + [
+let script = 'const [data,guides,refs]=' + literal(data) + ';\n'
+  + 'const favIds=' + literal(katalog.map(k => k.id)) + ',oldOrder=' + literal(json('favoritter-1.0.0.json')) + ';\n' + [
   'js/1-grundlag.js',
   'js/2-trin-for-trin.js',
   'js/3-foer-efter-eksempler.js',
@@ -37,7 +38,12 @@ const dist = new URL('dist/', import.meta.url);
 rmSync(dist, {recursive: true, force: true});
 mkdirSync(dist);
 writeFileSync(new URL('index.html', dist), html);
-writeFileSync(new URL('sw.js', dist), text('sw.js'));
-const statiske = ['app.webmanifest', '192.png', '512.png'];
-for (const name of statiske) copyFileSync(new URL('src/filer/' + name, import.meta.url), new URL(name, dist));
+// Cacheversionen følger indholdet, så den aldrig skal rettes i hånden.
+const hash = createHash('sha256').update(html);
+for (const name of ['app.webmanifest', '192.png', '512.png']) {
+  const from = new URL('src/filer/' + name, import.meta.url);
+  hash.update(readFileSync(from));
+  copyFileSync(from, new URL(name, dist));
+}
+writeFileSync(new URL('sw.js', dist), insert(text('sw.js'), '{{VERSION}}', hash.digest('hex').slice(0, 12)));
 console.log('dist/ er bygget:', katalog.length, 'opslag,', Math.round(html.length / 1024), 'KB');
