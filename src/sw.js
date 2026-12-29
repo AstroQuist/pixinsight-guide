@@ -1,6 +1,6 @@
 const key='pixguide-'+self.registration.scope+'-{{VERSION}}';
 const home=self.registration.scope;
-const files=['./','./app.webmanifest','./192.png','./512.png'].map(p=>new URL(p,home).href);
+const files=['./','./app.webmanifest','./192.png','./512.png','./favicon.svg'].map(p=>new URL(p,home).href);
 self.addEventListener('install',event=>event.waitUntil(caches.open(key).then(cache=>cache.addAll(files))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(names=>Promise.all(
   names.filter(name=>name.startsWith('pixguide-'+self.registration.scope+'-')&&name!==key).map(name=>caches.delete(name))))));

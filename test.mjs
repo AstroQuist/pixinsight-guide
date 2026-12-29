@@ -12,7 +12,7 @@ assert.equal(manifest.start_url,'./');
 for (const icon of manifest.icons) assert(read('dist/'+icon.src).length>100);
 for(const hash of ['tilfoejelser','visuel'])assert(js.includes("['"+hash+"'"),'ældre delte links skal stadig virke: #'+hash);
 for(const m of ['description','og:title','og:image','twitter:card'])assert(html.includes('"'+m+'"'),'mangler '+m);
-assert(read('dist/deling.png').length>1000);
+for(const f of ['deling.png','apple-touch.png','favicon.svg'])assert(read('dist/'+f).length>500,f);
 const start=js.indexOf('const community='), end=js.indexOf('const packLinks=');
 assert(start>=0 && end>start);
 const packs=vm.runInNewContext(js.slice(start,end)+'\npacks',{}, {timeout:2000});

@@ -123,3 +123,4 @@ dialog .row{margin:-8px -8px 8px 0}#itemType{color:var(--c)}#itemType small{colo
 @media(max-width:350px){nav button,nav button:hover{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:690px){dialog h2{font-size:21px}}
+header .logo svg{width:42px;height:42px;margin:-4px 0}@media(max-width:690px){header .logo svg{width:36px;height:36px}}

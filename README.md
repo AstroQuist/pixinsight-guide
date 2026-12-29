@@ -1,6 +1,6 @@
 # pixinsight-guide
 
-Uafhængig dansk guide med katalog, favoritter, arbejdsgange, før/efter og tilføjelser. Version 1.2.1. Første version var baseret på webappens version 6.
+Uafhængig dansk guide med katalog, favoritter, arbejdsgange, før/efter og tilføjelser. Version 1.3.0. Første version var baseret på webappens version 6.
 
 Planlagt adresse efter første udgivelse er https://astroquist.github.io/pixinsight-guide/
 
@@ -18,7 +18,7 @@ Ret altid i `src/`. Mappen `dist/` bygges automatisk og ligger ikke i Git.
 | Guider og kilder | `src/data/guider.json`, `src/data/kilder.json` |
 | Tilføjelser, videoer og installationsadresser | `src/data/tilfoejelser.js` |
 | Kode, udseende og side | `src/js/`, `src/style.css`, `src/index.html` |
-| Ikoner og eksempelbillede | `src/filer/` |
+| Logo, ikoner og eksempelbillede | `src/filer/` (`logo.svg` i toppen, `favicon.svg` er en forenklet udgave til små størrelser) |
 
 Byg og test med Node 22 eller nyere:
 
