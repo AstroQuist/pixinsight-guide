@@ -1,5 +1,13 @@
 # Ændringer
 
+## 1.2.0 · 29. december 2026
+
+Nyt: Hver fane og hvert opslag har sin egen adresse, så tilbageknap, genindlæsning og delte links virker. Søgningen forstår danske og engelske ord, æøå skrevet som ae, oe og aa samt små stavefejl, og den finder også tilføjelser. Opslag viser vej i PixInsight og relaterede værktøjer. Favoritter kan flyttes med et link eller en fil.
+
+Design: Fast bundmenu og emneliste på mobil. Farver og ikoner viser typen, som også kan filtreres. Appen hedder nu PixGuide i toppen. Lavere banner, rettet appikon, fane-ikon og delingsbillede.
+
+Rettet: Tastaturfokus bevares, når en favorit gemmes. Opslagsvinduet lukker ved tryk udenfor og har navn til skærmlæsere. Appen prøves i en rigtig browser før hver udgivelse.
+
 ## 1.1.0 · 29. december 2026
 
 Favoritter følger nu det enkelte opslag og bliver ikke forskudt, når kataloget ændres. Eksisterende favoritter overføres automatisk. Appen er delt i kildefiler, som samles med build.mjs. Links og installationsadresser kontrolleres hver uge. Gamle offlinekopier i browserens cache ryddes automatisk.

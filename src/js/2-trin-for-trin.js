@@ -42,4 +42,4 @@ list.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>move(+b.dataset.st
 if(!end){let idx=examples.findIndex(e=>steps[n][1]===e[0]);if(idx>=0){$('.work aside').insertAdjacentHTML('beforebegin','<button id="see">Se før og efter →</button>');$('#see').onclick=()=>enterVisual(idx)}}
 if(!end)$('.tool').onclick=()=>openItem(data.findIndex(d=>d[2].startsWith(steps[n][1])))}
 
-$('#startflow').onclick=()=>$('nav').children[3].click();
+$('#startflow').onclick=()=>openView('trin');
