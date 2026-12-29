@@ -1,0 +1,43 @@
+// Samler kildefilerne i src/ til den færdige app i dist/.
+import {readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+
+const text = name => readFileSync(new URL('src/' + name, import.meta.url), 'utf8');
+const json = name => JSON.parse(text('data/' + name));
+const literal = value => JSON.stringify(value).replaceAll('<', '\\u003c');
+// Funktionen som erstatning forhindrer, at $-tegn i koden tolkes af replace.
+const insert = (target, mark, value) => {
+  if (target.split(mark).length !== 2) throw new Error(mark + ' skal findes præcis én gang');
+  return target.replace(mark, () => value);
+};
+
+const katalog = json('katalog.json');
+const data = [
+  katalog.map(k => [k.type, k.emne, k.navn, k.beskrivelse, k.raad]),
+  json('guider.json').map(g => [g.titel, g.trin.map(t => [t.titel, t.tekst])]),
+  json('kilder.json').map(k => [k.navn, k.url]),
+];
+
+// Rækkefølgen er vigtig: filerne deler ét fælles script.
+let script = 'const [data,guides,refs]=' + literal(data) + ';\n' + [
+  'js/1-grundlag.js',
+  'js/2-trin-for-trin.js',
+  'js/3-foer-efter-eksempler.js',
+  'js/4-foer-efter.js',
+  'data/tilfoejelser.js',
+  'js/5-tilfoejelser.js',
+  'js/6-visning.js',
+].map(text).join('');
+const rosette = readFileSync(new URL('src/filer/rosette.webp', import.meta.url)).toString('base64');
+script = insert(script, '{{ROSETTE}}', 'data:image/webp;base64,' + rosette);
+
+const html = insert(insert(text('index.html'), '{{STYLE}}', text('style.css')), '{{SCRIPT}}', script);
+
+const dist = new URL('dist/', import.meta.url);
+rmSync(dist, {recursive: true, force: true});
+mkdirSync(dist);
+writeFileSync(new URL('index.html', dist), html);
+writeFileSync(new URL('sw.js', dist), text('sw.js'));
+const statiske = ['app.webmanifest', '192.png', '512.png'];
+for (const name of statiske) copyFileSync(new URL('src/filer/' + name, import.meta.url), new URL(name, dist));
+console.log('dist/ er bygget:', katalog.length, 'opslag,', Math.round(html.length / 1024), 'KB');
