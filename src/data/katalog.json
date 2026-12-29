@@ -1,0 +1,1538 @@
+[
+  {
+    "id": "process-explorer",
+    "type": "Betjening",
+    "emne": "Find rundt i programmet",
+    "navn": "Process Explorer",
+    "beskrivelse": "Viser de installerede processer i grupper. Her kan du finde et værktøj, selv om du har glemt menustien.",
+    "raad": "Slå det engelske navn op under All Processes. Scripts har deres egen menu."
+  },
+  {
+    "id": "script",
+    "type": "Betjening",
+    "emne": "Find rundt i programmet",
+    "navn": "Script",
+    "beskrivelse": "Samler små programmer, der ofte udfører flere trin i én arbejdsgang.",
+    "raad": "Led her efter WBPP og ImageSolver. Undermenuen kan variere med versionen."
+  },
+  {
+    "id": "file-explorer",
+    "type": "Betjening",
+    "emne": "Find rundt i programmet",
+    "navn": "File Explorer",
+    "beskrivelse": "Viser filer og forhåndsvisninger, så du kan finde den rigtige optagelse uden at åbne hele serien.",
+    "raad": "Filtrér på filnavn, når du vil se ét filter eller én nat."
+  },
+  {
+    "id": "process-console",
+    "type": "Betjening",
+    "emne": "Find rundt i programmet",
+    "navn": "Process Console",
+    "beskrivelse": "Viser meddelelser, målinger og fejl under behandlingen.",
+    "raad": "Ved stop skal du lede efter den første konkrete fejl og filnavnet lige før den."
+  },
+  {
+    "id": "history-explorer",
+    "type": "Betjening",
+    "emne": "Find rundt i programmet",
+    "navn": "History Explorer",
+    "beskrivelse": "Viser ændringerne på det aktive billede og lader dig gå tilbage i forløbet.",
+    "raad": "Gem en kopi af en god version, før du prøver en ny gren af behandlingen."
+  },
+  {
+    "id": "readout",
+    "type": "Betjening",
+    "emne": "Find rundt i programmet",
+    "navn": "Readout",
+    "beskrivelse": "Aflæser pixelværdier under markøren, så du kan sammenligne baggrund eller farver.",
+    "raad": "Brug et lille målefelt frem for én enkelt pixel, som kan være ramt af støj."
+  },
+  {
+    "id": "screentransferfunction",
+    "type": "Proces",
+    "emne": "Visning og afprøvning",
+    "navn": "ScreenTransferFunction · STF",
+    "beskrivelse": "Gør et mørkt, lineært billede synligt på skærmen. Filens pixelværdier forbliver uændrede.",
+    "raad": "Slå STF fra efter et permanent stræk. Ellers ser billedet ofte helt hvidt ud."
+  },
+  {
+    "id": "auto-stretch",
+    "type": "Betjening",
+    "emne": "Visning og afprøvning",
+    "navn": "Auto Stretch",
+    "beskrivelse": "Beregner en midlertidig skærmvisning ud fra billedets lysfordeling.",
+    "raad": "Brug sammenkædede RGB-kanaler til at bedømme farvebalancen. Separate kanaler kan skjule et farvestik."
+  },
+  {
+    "id": "preview",
+    "type": "Betjening",
+    "emne": "Visning og afprøvning",
+    "navn": "Preview",
+    "beskrivelse": "Afgrænser et udsnit, hvor du kan afprøve en proces hurtigt.",
+    "raad": "Vælg både fine detaljer, en lys stjerne og lidt baggrund. Kontrollér til sidst på hele billedet."
+  },
+  {
+    "id": "real-time-preview",
+    "type": "Betjening",
+    "emne": "Visning og afprøvning",
+    "navn": "Real-Time Preview",
+    "beskrivelse": "Viser virkningen af indstillingerne i de processer, der understøtter funktionen.",
+    "raad": "Undersøg skarphed ved 1:1, og zoom ud for at vurdere helheden."
+  },
+  {
+    "id": "duplicate-image",
+    "type": "Betjening",
+    "emne": "Visning og afprøvning",
+    "navn": "Duplicate Image",
+    "beskrivelse": "Laver en selvstændig kopi, så to behandlinger kan sammenlignes.",
+    "raad": "Giv kopierne forskellige navne og brug præcis samme STF på begge."
+  },
+  {
+    "id": "image-identifier",
+    "type": "Betjening",
+    "emne": "Visning og afprøvning",
+    "navn": "Image Identifier",
+    "beskrivelse": "Giver et åbent billede et navn, som andre processer kan referere til.",
+    "raad": "Brug fx Ha, OIII og SII uden mellemrum. Ret også navnene i dine PixelMath-udtryk."
+  },
+  {
+    "id": "new-instance",
+    "type": "Betjening",
+    "emne": "Gem og gentag en behandling",
+    "navn": "New Instance",
+    "beskrivelse": "Trekanten på en proces gemmer de aktuelle indstillinger som et ikon, når du trækker den ud på arbejdsfladen.",
+    "raad": "Træk den over på et billede for at anvende processen. Kontrollér målbilledet først."
+  },
+  {
+    "id": "apply-apply-global",
+    "type": "Betjening",
+    "emne": "Gem og gentag en behandling",
+    "navn": "Apply / Apply Global",
+    "beskrivelse": "Starter processen på det aktive billede eller som en selvstændig opgave, fx på en filliste.",
+    "raad": "Tjek outputmappen ved globale opgaver. Den aktive fane bestemmer ikke nødvendigvis destinationen."
+  },
+  {
+    "id": "reset",
+    "type": "Betjening",
+    "emne": "Gem og gentag en behandling",
+    "navn": "Reset",
+    "beskrivelse": "Nulstiller et procesvindue til dets standardindstillinger.",
+    "raad": "Brug den før et nyt motiv, så en gammel maskeparameter eller filsti ikke følger med."
+  },
+  {
+    "id": "processcontainer",
+    "type": "Betjening",
+    "emne": "Gem og gentag en behandling",
+    "navn": "ProcessContainer",
+    "beskrivelse": "Samler flere procestrin i en fast rækkefølge til gentagen behandling.",
+    "raad": "Test hele rækken på en kopi. Faste sortpunkter passer sjældent til flere nætter."
+  },
+  {
+    "id": "imagecontainer",
+    "type": "Betjening",
+    "emne": "Gem og gentag en behandling",
+    "navn": "ImageContainer",
+    "beskrivelse": "Samler flere billedfiler som mål for den samme behandling.",
+    "raad": "Prøvekør på to filer og skriv resultaterne til en ny mappe."
+  },
+  {
+    "id": "save-project",
+    "type": "Betjening",
+    "emne": "Gem og gentag en behandling",
+    "navn": "Save Project",
+    "beskrivelse": "Gemmer arbejdets tilstand, så du kan fortsætte med billeder, historik og procesikoner.",
+    "raad": "Gem også vigtige masterbilleder separat som XISF, og behold dine råfiler."
+  },
+  {
+    "id": "blink",
+    "type": "Proces",
+    "emne": "Vælg de bedste optagelser",
+    "navn": "Blink",
+    "beskrivelse": "Afspiller enkeltbilleder hurtigt efter hinanden, så skyer, rystelser og spring i billedfeltet bliver tydelige.",
+    "raad": "Se hele serien ved samme lysstyrke. Et enkelt satellitspor kan ofte fjernes under stakning."
+  },
+  {
+    "id": "imageanalysis",
+    "type": "Proces",
+    "emne": "Vælg de bedste optagelser",
+    "navn": "ImageAnalysis",
+    "beskrivelse": "Måler, sorterer og vægter deloptagelser. Brug den til nye projekter i version 1.9.6.",
+    "raad": "Sammenlign samme filter og billedskala. Se selv på billederne omkring grænsen for frasortering."
+  },
+  {
+    "id": "subframeselector",
+    "type": "Proces",
+    "emne": "Vælg de bedste optagelser",
+    "navn": "SubframeSelector",
+    "beskrivelse": "Den klassiske proces til at måle stjernestørrelse, stjerneform og støj i en serie.",
+    "raad": "Brug den til ældre opskrifter. Lav FWHM betyder smalle stjerner, men tjek også om de er runde."
+  },
+  {
+    "id": "fwhmeccentricity",
+    "type": "Script",
+    "emne": "Vælg de bedste optagelser",
+    "navn": "FWHMEccentricity",
+    "beskrivelse": "Kortlægger stjernernes bredde og afvigelse fra rund form i forskellige dele af billedet.",
+    "raad": "En dårlig side kan pege på tilt. Sammenlign flere optagelser, før du ændrer mekanikken."
+  },
+  {
+    "id": "aberrationinspector",
+    "type": "Script",
+    "emne": "Vælg de bedste optagelser",
+    "navn": "AberrationInspector",
+    "beskrivelse": "Samler udsnit fra centrum, sider og hjørner i ét billede til optisk kontrol.",
+    "raad": "Brug et tæt stjernefelt og sammenlign samme hjørner efter ændring af afstanden til reduceren."
+  },
+  {
+    "id": "noiseevaluation",
+    "type": "Script",
+    "emne": "Vælg de bedste optagelser",
+    "navn": "NoiseEvaluation",
+    "beskrivelse": "Anslår billedets støj pr. kanal, så du kan sammenligne ensartede optagelser.",
+    "raad": "Mål inden stræk og støjreduktion. Sammenlign kun tal fra samme skala og metode."
+  },
+  {
+    "id": "weightedbatchpreprocessing",
+    "type": "Script",
+    "emne": "Automatisk forbehandling",
+    "navn": "WeightedBatchPreprocessing · WBPP",
+    "beskrivelse": "Samler kalibrering, justering og vægtet stakning i ét forløb fra råfiler til masterbilleder.",
+    "raad": "Kontrollér grupperne for filter, binning og eksponering. Se også, hvilke flats der knyttes til hver nat."
+  },
+  {
+    "id": "fastbatchpreprocessing",
+    "type": "Script",
+    "emne": "Automatisk forbehandling",
+    "navn": "FastBatchPreprocessing · FBPP",
+    "beskrivelse": "Giver en hurtigere vej fra en billedserie til et samlet billede.",
+    "raad": "Brug den til at vurdere nattens resultat. Sammenlign med WBPP på samme lille datasæt."
+  },
+  {
+    "id": "wbpploganalysis",
+    "type": "Script",
+    "emne": "Automatisk forbehandling",
+    "navn": "WBPPLogAnalysis",
+    "beskrivelse": "Læser loggen fra WBPP eller FBPP og viser, hvor en gruppe eller enkeltfil faldt fra.",
+    "raad": "Find først den gruppe, der gav for få billeder. Følg så en manglende fil gennem trinnene."
+  },
+  {
+    "id": "imagecalibration",
+    "type": "Proces",
+    "emne": "Automatisk forbehandling",
+    "navn": "ImageCalibration",
+    "beskrivelse": "Korrigerer kameraets grundsignal, mørkestrøm og ujævn belysning med kalibreringsbilleder.",
+    "raad": "Til ASI294MM bør dine darks matche temperatur, gain, eksponering og optagetilstand. Undgå skalering ved tydelig amp glow."
+  },
+  {
+    "id": "cosmeticcorrection",
+    "type": "Proces",
+    "emne": "Automatisk forbehandling",
+    "navn": "CosmeticCorrection",
+    "beskrivelse": "Finder eller erstatter enkelte defekte pixels og kolonner, der overlever kalibreringen.",
+    "raad": "Afprøv på en rå, kalibreret optagelse. For hårde grænser kan fjerne små stjerner."
+  },
+  {
+    "id": "debayer",
+    "type": "Proces",
+    "emne": "Automatisk forbehandling",
+    "navn": "Debayer",
+    "beskrivelse": "Genskaber farver fra et råt farvekameras filtermønster, også kaldet CFA.",
+    "raad": "Brug efter kalibrering på ASI2600MC. Spring over på ASI294MM og allerede færdige RGB-filer."
+  },
+  {
+    "id": "staralignment",
+    "type": "Proces",
+    "emne": "Justering og stakning",
+    "navn": "StarAlignment",
+    "beskrivelse": "Flytter og omformer optagelserne, så de samme stjerner ligger oven på hinanden.",
+    "raad": "Vælg en skarp reference med god dækning. Brug samme geometri til alle filtre."
+  },
+  {
+    "id": "dynamicalignment",
+    "type": "Proces",
+    "emne": "Justering og stakning",
+    "navn": "DynamicAlignment",
+    "beskrivelse": "Lader dig markere fælles punkter manuelt, når automatisk justering svigter.",
+    "raad": "Fordel tydelige, identiske punkter over hele feltet, også nær kanterne."
+  },
+  {
+    "id": "localnormalization",
+    "type": "Proces",
+    "emne": "Justering og stakning",
+    "navn": "LocalNormalization · LN",
+    "beskrivelse": "Tilpasser lysniveauet lokalt i de enkelte optagelser før integration, fx ved skiftende dis.",
+    "raad": "Vælg en ren reference. En gradient i referencen kan præge hele stakken."
+  },
+  {
+    "id": "imageintegration",
+    "type": "Proces",
+    "emne": "Justering og stakning",
+    "navn": "ImageIntegration",
+    "beskrivelse": "Kombinerer registrerede eksponeringer og kan frasortere afvigende pixels, fx satellitspor.",
+    "raad": "Se på rejection-kortene. Tydelige stjerner i dem kan afsløre fejljustering eller for hård frasortering."
+  },
+  {
+    "id": "drizzleintegration",
+    "type": "Proces",
+    "emne": "Justering og stakning",
+    "navn": "DrizzleIntegration",
+    "beskrivelse": "Udnytter små forskydninger mellem optagelserne til at rekonstruere en finere billedskala.",
+    "raad": "Prøv på undersamplede RedCat-data med god dithering og drizzle-filer. 2× giver fire gange så mange pixels."
+  },
+  {
+    "id": "cometalignment",
+    "type": "Proces",
+    "emne": "Justering og stakning",
+    "navn": "CometAlignment",
+    "beskrivelse": "Justerer billeder efter kometens bevægelse i stedet for stjernernes placering.",
+    "raad": "Lav en separat stjernestak og kometstak. Kontrollér at tidspunkterne i filerne er korrekte."
+  },
+  {
+    "id": "astrometricregistration",
+    "type": "Script",
+    "emne": "Mosaikker og motiver i bevægelse",
+    "navn": "AstrometricRegistration",
+    "beskrivelse": "Bruger billedernes himmelkoordinater til at justere felter og samle mosaikker.",
+    "raad": "Kontrollér løsningen for hvert panel. Se efter dobbeltstjerner langs alle samlinger."
+  },
+  {
+    "id": "featureregistration",
+    "type": "Script",
+    "emne": "Mosaikker og motiver i bevægelse",
+    "navn": "FeatureRegistration",
+    "beskrivelse": "Finder genkendelige strukturer i fx måneoverfladen og kan kombinere overlappende felter.",
+    "raad": "Brug kratere med god kontrast i overlapningen og hold belysningen ens."
+  },
+  {
+    "id": "fftregistration",
+    "type": "Script",
+    "emne": "Mosaikker og motiver i bevægelse",
+    "navn": "FFTRegistration",
+    "beskrivelse": "Finder forskydninger ved at sammenligne billedmønstre i frekvensrummet.",
+    "raad": "Prøv ved få stjerner. Kontrollér både centrum og kanter, især ved rotation."
+  },
+  {
+    "id": "gradientmergemosaic",
+    "type": "Proces",
+    "emne": "Mosaikker og motiver i bevægelse",
+    "navn": "GradientMergeMosaic",
+    "beskrivelse": "Udjævner overgange mellem paneler, der allerede ligger på samme store billedflade.",
+    "raad": "Fjern kraftige gradienter først. Undersøg lysstærke stjerner nær sømmene."
+  },
+  {
+    "id": "mosaicbycoordinates",
+    "type": "Script",
+    "emne": "Mosaikker og motiver i bevægelse",
+    "navn": "MosaicByCoordinates",
+    "beskrivelse": "Placerer paneler i en fælles projektion ud fra deres koordinater.",
+    "raad": "Løs hvert felt inden samling. Vælg en billedskala, der passer til materialets opløsning."
+  },
+  {
+    "id": "photometricmosaic",
+    "type": "Tilføjelse",
+    "emne": "Mosaikker og motiver i bevægelse",
+    "navn": "PhotometricMosaic",
+    "beskrivelse": "Tilpasser lysniveau og samling mellem overlappende, registrerede paneler ved hjælp af stjerner.",
+    "raad": "Sørg for tilstrækkeligt overlap med mange umættede stjerner. Tilgængelighed afhænger af installationen."
+  },
+  {
+    "id": "imagesolver",
+    "type": "Script",
+    "emne": "Himmelkoordinater og kataloger",
+    "navn": "ImageSolver",
+    "beskrivelse": "Finder den præcise placering, rotation og skala på himlen. Resultatet kaldes en astrometrisk løsning eller WCS.",
+    "raad": "Angiv effektiv brændvidde efter reducer og korrekt pixelstørrelse efter binning. Kontrollér med AnnotateImage."
+  },
+  {
+    "id": "blindsolver",
+    "type": "Script",
+    "emne": "Himmelkoordinater og kataloger",
+    "navn": "BlindSolver",
+    "beskrivelse": "Identificerer et stjernefelt uden et sikkert udgangspunkt for koordinaterne.",
+    "raad": "Installér de nødvendige astrometriske indeksfiler. Et almindeligt farvekatalog alene er ikke nok."
+  },
+  {
+    "id": "gaia",
+    "type": "Proces",
+    "emne": "Himmelkoordinater og kataloger",
+    "navn": "Gaia",
+    "beskrivelse": "Administrerer og søger i lokale Gaia-data om stjerner, som andre funktioner bruger.",
+    "raad": "Kontrollér både dataudgave og katalogtype. SPCC kræver spektraldata, mens andre opgaver kan bruge andre filer."
+  },
+  {
+    "id": "extendedsources",
+    "type": "Proces",
+    "emne": "Himmelkoordinater og kataloger",
+    "navn": "ExtendedSources",
+    "beskrivelse": "Giver adgang til lokale kataloger over bl.a. tåger, galakser og stjernehobe.",
+    "raad": "Vælg et katalog, der dækker din objekttype, hvis en tåge mangler på kortet."
+  },
+  {
+    "id": "apass",
+    "type": "Proces",
+    "emne": "Himmelkoordinater og kataloger",
+    "navn": "APASS",
+    "beskrivelse": "Søger i et fotometrisk stjernekatalog med målte lysstyrker i flere bånd.",
+    "raad": "Brug kun kataloget, når den valgte metode understøtter det. Tjek dækningen af dit felt."
+  },
+  {
+    "id": "catalogstargenerator",
+    "type": "Script",
+    "emne": "Himmelkoordinater og kataloger",
+    "navn": "CatalogStarGenerator",
+    "beskrivelse": "Danner et kunstigt stjernefelt ud fra katalogdata til sammenligning eller registrering.",
+    "raad": "Match centrum, projektion og skala med dit billede. Hold det syntetiske felt separat fra optagelsen."
+  },
+  {
+    "id": "dynamicbackgroundextraction",
+    "type": "Proces",
+    "emne": "Gradienter og baggrund",
+    "navn": "DynamicBackgroundExtraction · DBE",
+    "beskrivelse": "Bygger en model af uønsket baggrundslys ud fra punkter, du selv placerer.",
+    "raad": "På mørke tåger skal du undgå både støv og svag emission. Se på modellen. Genkender du tågen, så flyt punkterne."
+  },
+  {
+    "id": "automaticbackgroundextractor",
+    "type": "Proces",
+    "emne": "Gradienter og baggrund",
+    "navn": "AutomaticBackgroundExtractor · ABE",
+    "beskrivelse": "Estimerer en glat baggrund automatisk. Velegnet til en enkel lysgradient fra den ene side.",
+    "raad": "Prøv grad 1 først. Brug subtraktion ved tilført lys, og kontrollér hjørnerne."
+  },
+  {
+    "id": "gradientcorrection",
+    "type": "Proces",
+    "emne": "Gradienter og baggrund",
+    "navn": "GradientCorrection · GC",
+    "beskrivelse": "Finder og reducerer ujævn baggrundsbelysning uden at du manuelt skal placere alle prøvepunkter.",
+    "raad": "Kontrollér store, svage strukturer mod originalen med samme skærmstræk."
+  },
+  {
+    "id": "multiscalegradientcorrection",
+    "type": "Proces",
+    "emne": "Gradienter og baggrund",
+    "navn": "MultiscaleGradientCorrection · MGC",
+    "beskrivelse": "Sammenligner flere størrelsesskalaer med en himmelreference for at skelne gradienter fra ægte signal.",
+    "raad": "Brug normalt ImageSolver og SPFC først. Tjek MARS-dækning eller egen reference. Nyere builds har Dual narrowband."
+  },
+  {
+    "id": "spectrophotometricfluxcalibration",
+    "type": "Proces",
+    "emne": "Gradienter og baggrund",
+    "navn": "SpectrophotometricFluxCalibration · SPFC",
+    "beskrivelse": "Kalibrerer lysmålingerne mod katalogstjerner, så billedet kan sammenlignes med en fysisk reference.",
+    "raad": "Angiv det rigtige filter og kamera. Det er et særskilt trin fra farvebalancen i SPCC."
+  },
+  {
+    "id": "backgroundneutralization",
+    "type": "Proces",
+    "emne": "Gradienter og baggrund",
+    "navn": "BackgroundNeutralization · BN",
+    "beskrivelse": "Justerer kanalerne, så en valgt neutral baggrund får mindre farvestik.",
+    "raad": "Vælg en preview uden tåge. Hvis SPCC allerede har neutraliseret baggrunden, så vurder først behovet."
+  },
+  {
+    "id": "spectrophotometriccolorcalibration",
+    "type": "Proces",
+    "emne": "Farver og filtre",
+    "navn": "SpectrophotometricColorCalibration · SPCC",
+    "beskrivelse": "Bruger stjernespektre og udstyrets følsomhed til at justere farverne på et lineært RGB-billede.",
+    "raad": "Kør efter pladeløsning og gradientkorrektion med stjernerne bevaret. Vælg reelle filterkurver og kontrollér graferne."
+  },
+  {
+    "id": "photometriccolorcalibration",
+    "type": "Proces",
+    "emne": "Farver og filtre",
+    "navn": "PhotometricColorCalibration · PCC",
+    "beskrivelse": "Afstemmer farver fra katalogets stjernelysstyrker i bestemte fotometriske bånd.",
+    "raad": "Et godt alternativ med passende katalogdata. Undersøg kraftig spredning i grafen før videre behandling."
+  },
+  {
+    "id": "colorcalibration",
+    "type": "Proces",
+    "emne": "Farver og filtre",
+    "navn": "ColorCalibration · CC",
+    "beskrivelse": "Bruger områder i selve billedet som hvid- og baggrundsreference til farvebalance.",
+    "raad": "Undgå udbrændte stjerner i hvidreferencen. Gem et billede før justeringen."
+  },
+  {
+    "id": "filtermanager",
+    "type": "Proces",
+    "emne": "Farver og filtre",
+    "navn": "FilterManager",
+    "beskrivelse": "Administrerer kurver for filtre og sensorfølsomhed, der bruges til fotometrisk kalibrering.",
+    "raad": "Kontrollér navn, båndbredde og bølgelængde. Et 3 nm-filter og et 5 nm-filter kan give forskellige svar."
+  },
+  {
+    "id": "filtergenerator",
+    "type": "Script",
+    "emne": "Farver og filtre",
+    "navn": "FilterGenerator",
+    "beskrivelse": "Omformer en graf over et filters transmission til en brugbar numerisk kurve.",
+    "raad": "Prioritér producentens måledata, hvis de findes. Kontrollér akser og toppens placering ved aflæsning."
+  },
+  {
+    "id": "scnr",
+    "type": "Proces",
+    "emne": "Farver og filtre",
+    "navn": "SCNR",
+    "beskrivelse": "Dæmper en valgt farve, typisk et grønt overskud i et bredbåndsbillede.",
+    "raad": "Start forsigtigt. Grøn kan repræsentere ægte Hα i en SHO-palet, så bevar en kopi før indgrebet."
+  },
+  {
+    "id": "channelextraction",
+    "type": "Proces",
+    "emne": "Kanaler og smalbånd",
+    "navn": "ChannelExtraction",
+    "beskrivelse": "Deler et farvebillede i enkeltkanaler, fx R, G og B eller lyshed og farve.",
+    "raad": "Med ALP-T indeholder rød typisk mest Hα. Grøn og blå kan begge indeholde OIII og er ikke rene linjemålinger."
+  },
+  {
+    "id": "batchchannelextraction",
+    "type": "Script",
+    "emne": "Kanaler og smalbånd",
+    "navn": "BatchChannelExtraction",
+    "beskrivelse": "Udtrækker kanaler fra flere farvefiler i én kørsel.",
+    "raad": "Prøv først på én mappe. Tjek kanalnavne og filernes metadata bagefter."
+  },
+  {
+    "id": "channelcombination",
+    "type": "Proces",
+    "emne": "Kanaler og smalbånd",
+    "navn": "ChannelCombination",
+    "beskrivelse": "Samler monokrome billeder i et valgt farverum, fx R, G og B.",
+    "raad": "Til HOO kan du begynde med Hα, OIII, OIII. Til SHO vælger du SII, Hα, OIII i den rækkefølge."
+  },
+  {
+    "id": "lrgbcombination",
+    "type": "Proces",
+    "emne": "Kanaler og smalbånd",
+    "navn": "LRGBCombination",
+    "beskrivelse": "Kombinerer detaljerne i en luminanskanal med farverne i et RGB-billede.",
+    "raad": "Match geometri og lysfordeling først. Hvis farverne bliver blege, så prøv et mildere stræk af L."
+  },
+  {
+    "id": "linearfit",
+    "type": "Proces",
+    "emne": "Kanaler og smalbånd",
+    "navn": "LinearFit",
+    "beskrivelse": "Tilpasser et billedes intensitetsniveau til en reference med en lineær sammenhæng.",
+    "raad": "Brug fælles billedfelt og undgå sorte kanter. Tving ikke forskellige emissionslinjer til ens niveau uden et formål."
+  },
+  {
+    "id": "pixelmath",
+    "type": "Proces",
+    "emne": "Kanaler og smalbånd",
+    "navn": "PixelMath",
+    "beskrivelse": "Beregner et nyt billede ud fra formler og billednavne. Bruges til kanalblanding, masker og sammenlægning.",
+    "raad": "Vælg nyt output. Med ens registrerede billeder kan 0.8*OIII + 0.2*Ha afprøves som grøn kanal i HOO."
+  },
+  {
+    "id": "histogramtransformation",
+    "type": "Proces",
+    "emne": "Fra lineær til synlig",
+    "navn": "HistogramTransformation · HT",
+    "beskrivelse": "Ændrer pixelværdierne permanent med sortpunkt, mellemtoner og hvidpunkt.",
+    "raad": "Flyt først mellemtonerne. Hold øje med antallet af klippede pixels, når du flytter sortpunktet."
+  },
+  {
+    "id": "multiscaleadaptivestretch",
+    "type": "Proces",
+    "emne": "Fra lineær til synlig",
+    "navn": "MultiscaleAdaptiveStretch · MAS",
+    "beskrivelse": "Strækker billedet og regulerer kontrasten på flere størrelsesskalaer.",
+    "raad": "Prøv først et roligt stræk på M31. Sammenlign kernen og de svage yderarme, før du øger kontrasten."
+  },
+  {
+    "id": "maskedstretch",
+    "type": "Proces",
+    "emne": "Fra lineær til synlig",
+    "navn": "MaskedStretch",
+    "beskrivelse": "Strækker i små trin med automatisk beskyttelse af lyse områder for at begrænse stjernevækst.",
+    "raad": "Brug et reelt baggrundsområde som reference. Se efter flade, grå stjernekerner."
+  },
+  {
+    "id": "arcsinhstretch",
+    "type": "Proces",
+    "emne": "Fra lineær til synlig",
+    "navn": "ArcsinhStretch",
+    "beskrivelse": "Løfter svage dele af billedet med stor vægt på at bevare forholdet mellem farvekanalerne.",
+    "raad": "Afprøv på et farvekalibreret billede. Meget mættede skygger kan skyldes et forkert sortpunkt."
+  },
+  {
+    "id": "adaptivestretch",
+    "type": "Proces",
+    "emne": "Fra lineær til synlig",
+    "navn": "AdaptiveStretch",
+    "beskrivelse": "Former en strækkurve ud fra kontrastforskelle i billedet.",
+    "raad": "Se efter en unaturligt grov baggrund. Brug HT som enkel sammenligning."
+  },
+  {
+    "id": "autohistogram",
+    "type": "Proces",
+    "emne": "Fra lineær til synlig",
+    "navn": "AutoHistogram",
+    "beskrivelse": "Tilpasser automatisk billedets toner ud fra histogrammet og valgte mål.",
+    "raad": "Brug på en kopi til hurtig vurdering. Se især efter tab af de svageste støvskyer."
+  },
+  {
+    "id": "curvestransformation",
+    "type": "Proces",
+    "emne": "Kontrast og dynamik",
+    "navn": "CurvesTransformation · CT",
+    "beskrivelse": "Former lys, kontrast, mætning og enkelte farvekanaler med kurver.",
+    "raad": "Lav en svag S-kurve efter stræk. Sæt et anker i skyggerne, så baggrunden ikke lukkes."
+  },
+  {
+    "id": "localhistogramequalization",
+    "type": "Proces",
+    "emne": "Kontrast og dynamik",
+    "navn": "LocalHistogramEqualization · LHE",
+    "beskrivelse": "Forstærker lokale kontrastforskelle, så støvbånd og tågestruktur træder frem.",
+    "raad": "Brug lav styrke og beskyt baggrunden. Sammenlign små og store radier ved samme zoom."
+  },
+  {
+    "id": "hdrmultiscaletransform",
+    "type": "Proces",
+    "emne": "Kontrast og dynamik",
+    "navn": "HDRMultiscaleTransform · HDRMT",
+    "beskrivelse": "Komprimerer forskelle mellem lyse og mørke strukturer, fx i M42 eller en galaksekerne.",
+    "raad": "Test to lagantal på kopier. Stop hvis kernen får en mørk ring eller ser flad ud."
+  },
+  {
+    "id": "hdrcomposition",
+    "type": "Proces",
+    "emne": "Kontrast og dynamik",
+    "navn": "HDRComposition",
+    "beskrivelse": "Fletter registrerede billeder med forskellige eksponeringer for at bevare både højlys og svagt signal.",
+    "raad": "Brug korte, umættede optagelser af M42-kernen sammen med de lange. Tjek overgangene før stræk."
+  },
+  {
+    "id": "exponentialtransformation",
+    "type": "Proces",
+    "emne": "Kontrast og dynamik",
+    "navn": "ExponentialTransformation",
+    "beskrivelse": "Løfter især svage toner med en ikke-lineær lyskurve og kan give blødere kontrast.",
+    "raad": "Prøv et svagt bidrag sent i forløbet. Se efter voksende stjernehaloer."
+  },
+  {
+    "id": "darkstructureenhance",
+    "type": "Tilføjelse",
+    "emne": "Kontrast og dynamik",
+    "navn": "DarkStructureEnhance",
+    "beskrivelse": "Fremhæver mørke strukturer i lysere omgivelser, fx støvbånd i M31.",
+    "raad": "Sammenlign med originalen ved samme zoom. Skru ned, hvis støvet ligner sorte konturer."
+  },
+  {
+    "id": "rangeselection",
+    "type": "Proces",
+    "emne": "Masker og beskyttelse",
+    "navn": "RangeSelection",
+    "beskrivelse": "Laver en maske ud fra et valgt lysinterval, så du kan isolere fx en lys tåge.",
+    "raad": "Gør overgangene bløde. Kig på masken alene for at se, om stjernerne også er valgt."
+  },
+  {
+    "id": "starmask",
+    "type": "Proces",
+    "emne": "Masker og beskyttelse",
+    "navn": "StarMask",
+    "beskrivelse": "Laver et gråt billede med stjerner markeret, så du kan beskytte eller behandle dem særskilt.",
+    "raad": "Kontrollér at store stjernehaloer er dækket, og at små tågeknuder ikke er taget med."
+  },
+  {
+    "id": "colormask",
+    "type": "Tilføjelse",
+    "emne": "Masker og beskyttelse",
+    "navn": "ColorMask",
+    "beskrivelse": "Danner en maske ud fra et farveinterval, fx det blågrønne OIII-område i Slørtågen.",
+    "raad": "Vælg farve efter den faktiske palet. Udglat masken let for at undgå farvede kanter."
+  },
+  {
+    "id": "select-mask",
+    "type": "Betjening",
+    "emne": "Masker og beskyttelse",
+    "navn": "Select Mask",
+    "beskrivelse": "Knytter et andet billede til målet. Hvid tillader behandling, sort beskytter, grå giver delvis effekt.",
+    "raad": "Brug en monokrom maske i samme pixelmål og med samme beskæring som billedet."
+  },
+  {
+    "id": "invert-mask",
+    "type": "Betjening",
+    "emne": "Masker og beskyttelse",
+    "navn": "Invert Mask",
+    "beskrivelse": "Bytter om på de områder, der beskyttes og påvirkes.",
+    "raad": "En hvid stjernemaske skal typisk inverteres, hvis du vil arbejde på tågen og beskytte stjernerne."
+  },
+  {
+    "id": "show-mask-enable-mask",
+    "type": "Betjening",
+    "emne": "Masker og beskyttelse",
+    "navn": "Show Mask / Enable Mask",
+    "beskrivelse": "Viser beskyttelsen eller slår selve maskevirkningen til og fra.",
+    "raad": "Et skjult rødt lag kan stadig være aktivt. Tjek Enable Mask, hvis processen næsten intet gør."
+  },
+  {
+    "id": "mldenoise",
+    "type": "Proces",
+    "emne": "Støj i baggrund og farver",
+    "navn": "MLDenoise",
+    "beskrivelse": "Bruger en trænet model til at reducere støj i billedet.",
+    "raad": "Se især på mørke tåger ved 1:1. Bevar lidt naturlig struktur og sammenlign med en ubehandlet kopi."
+  },
+  {
+    "id": "multiscaletgvdenoise",
+    "type": "Proces",
+    "emne": "Støj i baggrund og farver",
+    "navn": "MultiscaleTGVDenoise",
+    "beskrivelse": "Dæmper støj på flere skalaer med mulighed for at beskytte stjerner.",
+    "raad": "Start med automatisk støjmodel. Kontrollér, om små svage stjerner eller månekratere ændrer form."
+  },
+  {
+    "id": "tgvdenoise",
+    "type": "Proces",
+    "emne": "Støj i baggrund og farver",
+    "navn": "TGVDenoise",
+    "beskrivelse": "Udglatter støj, mens tydelige kanter søges bevaret.",
+    "raad": "Afprøv på en preview, der rummer både tom himmel og svag tåge. Se efter voksagtige flader."
+  },
+  {
+    "id": "multiscalelineartransform",
+    "type": "Proces",
+    "emne": "Støj i baggrund og farver",
+    "navn": "MultiscaleLinearTransform · MLT",
+    "beskrivelse": "Opdeler billedet i lag efter detaljestørrelse, så du kan dæmpe fin støj eller fremhæve detaljer.",
+    "raad": "Start med de mindste lag på lineære data. Hold de store støvstrukturer uændrede."
+  },
+  {
+    "id": "multiscalemediantransform",
+    "type": "Proces",
+    "emne": "Støj i baggrund og farver",
+    "navn": "MultiscaleMedianTransform · MMT",
+    "beskrivelse": "Adskiller strukturer ved hjælp af medianfiltrering på flere skalaer. Kan dæmpe pletter og grovere støj.",
+    "raad": "Se på stjernerne efter hvert forsøg. Stærk filtrering kan gøre små stjerner kantede."
+  },
+  {
+    "id": "acdnr",
+    "type": "Proces",
+    "emne": "Støj i baggrund og farver",
+    "navn": "ACDNR",
+    "beskrivelse": "Giver særskilt støjreduktion af lyshed og farve, især nyttigt efter stræk.",
+    "raad": "Prøv kun farvedelen først, hvis problemet er røde og blå pletter i baggrunden."
+  },
+  {
+    "id": "dynamicpsf",
+    "type": "Proces",
+    "emne": "Skarphed og stjerner",
+    "navn": "DynamicPSF",
+    "beskrivelse": "Tilpasser en matematisk profil til målte stjerner. Profilen beskriver, hvordan et lyspunkt er blevet spredt.",
+    "raad": "Vælg isolerede, umættede stjerner flere steder i feltet. Sammenlign hjørnerne med centrum."
+  },
+  {
+    "id": "deconvolution",
+    "type": "Proces",
+    "emne": "Skarphed og stjerner",
+    "navn": "Deconvolution",
+    "beskrivelse": "Prøver at genskabe detaljer ud fra den målte sløring, også kaldet PSF.",
+    "raad": "Arbejd normalt lineært med stjernebeskyttelse. Mørke ringe om stjerner er et advarselstegn."
+  },
+  {
+    "id": "unsharpmask",
+    "type": "Proces",
+    "emne": "Skarphed og stjerner",
+    "navn": "UnsharpMask",
+    "beskrivelse": "Øger kontrasten omkring kanter, så detaljer ser skarpere ud.",
+    "raad": "Afprøv efter stræk med lav styrke. Se efter lyse rande og forstærket baggrundsstøj."
+  },
+  {
+    "id": "convolution",
+    "type": "Proces",
+    "emne": "Skarphed og stjerner",
+    "navn": "Convolution",
+    "beskrivelse": "Filtrerer billedet med en valgt kerne. En blød Gauss-filtrering kan udjævne en maske.",
+    "raad": "Prøv på masken først. Du kan få blødere overgange uden at sløre selve tågen."
+  },
+  {
+    "id": "morphologicaltransformation",
+    "type": "Proces",
+    "emne": "Skarphed og stjerner",
+    "navn": "MorphologicalTransformation",
+    "beskrivelse": "Ændrer små strukturers form og størrelse, fx ved at udvide en maske eller mindske stjerner.",
+    "raad": "Brug stjernemaske og lille effekt. Stop før svage stjerner forsvinder eller får mørke huller."
+  },
+  {
+    "id": "mlstarextraction",
+    "type": "Proces",
+    "emne": "Skarphed og stjerner",
+    "navn": "MLStarExtraction",
+    "beskrivelse": "Adskiller stjerner fra resten af motivet med en trænet model, så lagene kan behandles hver for sig.",
+    "raad": "Gennemse begge lag for kompakte galakser og små tågeknuder. Gem originalen til kontrol."
+  },
+  {
+    "id": "dynamiccrop",
+    "type": "Proces",
+    "emne": "Beskæring og opløsning",
+    "navn": "DynamicCrop",
+    "beskrivelse": "Beskærer og eventuelt roterer billedet med en ramme, du selv placerer.",
+    "raad": "Fjern sorte stakkanter inden baggrundsmåling. Genbrug samme procesikon til alle ens registrerede kanaler."
+  },
+  {
+    "id": "crop",
+    "type": "Proces",
+    "emne": "Beskæring og opløsning",
+    "navn": "Crop",
+    "beskrivelse": "Fjerner eller tilføjer bestemte margener efter mål.",
+    "raad": "Brug præcise pixelmål ved serier, hvor alle filerne skal have samme størrelse."
+  },
+  {
+    "id": "fastrotation",
+    "type": "Proces",
+    "emne": "Beskæring og opløsning",
+    "navn": "FastRotation",
+    "beskrivelse": "Roterer i hele kvarte omgange eller spejlvender billedet uden almindelig interpolation.",
+    "raad": "Brug denne ved præcis 90° eller 180°. Tjek orienteringen før mærkning af nord og øst."
+  },
+  {
+    "id": "rotation",
+    "type": "Proces",
+    "emne": "Beskæring og opløsning",
+    "navn": "Rotation",
+    "beskrivelse": "Drejer billedet en vilkårlig vinkel ved at beregne nye pixelværdier.",
+    "raad": "Undgå gentagne små rotationer. Planlæg den endelige vinkel på en kopi."
+  },
+  {
+    "id": "resample",
+    "type": "Proces",
+    "emne": "Beskæring og opløsning",
+    "navn": "Resample",
+    "beskrivelse": "Ændrer pixelmålene ved interpolation, fx til visning på nettet.",
+    "raad": "Nedskalér en færdig kopi og vurder skarpheden igen i den faktiske visningsstørrelse."
+  },
+  {
+    "id": "integerresample",
+    "type": "Proces",
+    "emne": "Beskæring og opløsning",
+    "navn": "IntegerResample",
+    "beskrivelse": "Ændrer størrelsen med en heltalsfaktor, fx fra 6000 til 3000 pixels i bredden.",
+    "raad": "Afprøv gennemsnit ved reduktion af oversamplede data. Det kan give et roligere billede."
+  },
+  {
+    "id": "colorsaturation",
+    "type": "Proces",
+    "emne": "Farverum og farvestyring",
+    "navn": "ColorSaturation",
+    "beskrivelse": "Ændrer farvemætningen selektivt efter farvetone.",
+    "raad": "Løft kun det ønskede område af kurven. Lav bløde overgange omkring blå og turkis."
+  },
+  {
+    "id": "channelmatch",
+    "type": "Proces",
+    "emne": "Farverum og farvestyring",
+    "navn": "ChannelMatch",
+    "beskrivelse": "Korrigerer små forskydninger og niveauer mellem farvekanalerne.",
+    "raad": "Undersøg både centrum og hjørner. Ved varierende forskydning er en egentlig registrering ofte bedre."
+  },
+  {
+    "id": "rgbworkingspace",
+    "type": "Proces",
+    "emne": "Farverum og farvestyring",
+    "navn": "RGBWorkingSpace",
+    "beskrivelse": "Definerer, hvordan RGB-kanalerne vægtes ved bl.a. beregning af lyshed.",
+    "raad": "Gem opsætningen før ændringer. Brug ICCProfileTransformation til egentlig profilkonvertering."
+  },
+  {
+    "id": "assigniccprofile",
+    "type": "Proces",
+    "emne": "Farverum og farvestyring",
+    "navn": "AssignICCProfile",
+    "beskrivelse": "Fortæller farvestyringen, hvordan eksisterende RGB-tal skal fortolkes uden at omregne dem.",
+    "raad": "Tildel kun en profil, når du ved, hvilket farverum billedet blev lavet i."
+  },
+  {
+    "id": "iccprofiletransformation",
+    "type": "Proces",
+    "emne": "Farverum og farvestyring",
+    "navn": "ICCProfileTransformation",
+    "beskrivelse": "Omregner billedets værdier fra én farveprofil til en anden for at bevare visningsindtrykket.",
+    "raad": "Konvertér en webkopi til sRGB og indlejr profilen ved eksport."
+  },
+  {
+    "id": "colormanagementsetup",
+    "type": "Proces",
+    "emne": "Farverum og farvestyring",
+    "navn": "ColorManagementSetup",
+    "beskrivelse": "Styrer programmets farvehåndtering på tværs af billeder og skærme.",
+    "raad": "Hvis farverne skifter i browseren, så kontrollér både skærmprofil og eksportprofil."
+  },
+  {
+    "id": "converttograyscale",
+    "type": "Proces",
+    "emne": "Billedtyper og transparens",
+    "navn": "ConvertToGrayscale",
+    "beskrivelse": "Gør et farvebillede til ét gråtonebillede til fx en maske.",
+    "raad": "Arbejd på en kopi. Brug ChannelExtraction, hvis du ønsker en bestemt farvekanal."
+  },
+  {
+    "id": "converttorgbcolor",
+    "type": "Proces",
+    "emne": "Billedtyper og transparens",
+    "navn": "ConvertToRGBColor",
+    "beskrivelse": "Omdanner et gråtonebillede til tre ens kanaler, der derefter kan farves.",
+    "raad": "Brug til en bevidst toning af monokrome billeder. Der kommer ingen målte farver til."
+  },
+  {
+    "id": "createalphachannels",
+    "type": "Proces",
+    "emne": "Billedtyper og transparens",
+    "navn": "CreateAlphaChannels",
+    "beskrivelse": "Tilføjer en eller flere alfakanaler, der fx kan angive gennemsigtighed.",
+    "raad": "Brug en kopi til grafisk arbejde. En almindelig procesmaske tilknyttes særskilt."
+  },
+  {
+    "id": "extractalphachannels",
+    "type": "Proces",
+    "emne": "Billedtyper og transparens",
+    "navn": "ExtractAlphaChannels",
+    "beskrivelse": "Trækker eksisterende alfakanaler ud som selvstændige gråtonebilleder.",
+    "raad": "Kontrollér de grå overgange, inden du genbruger en kanal som maske."
+  },
+  {
+    "id": "sampleformatconversion",
+    "type": "Proces",
+    "emne": "Billedtyper og transparens",
+    "navn": "SampleFormatConversion",
+    "beskrivelse": "Skifter repræsentationen af pixelværdier, fx fra heltal til flydende tal.",
+    "raad": "Behold normalt 32-bit floating point under behandling. Konvertér først til heltal på eksportkopien."
+  },
+  {
+    "id": "newimage",
+    "type": "Proces",
+    "emne": "Billedtyper og transparens",
+    "navn": "NewImage",
+    "beskrivelse": "Opretter et tomt billede med valgte dimensioner, kanaler og startværdier.",
+    "raad": "Brug samme størrelse som målbilledet til en ny maske eller en syntetisk test."
+  },
+  {
+    "id": "statistics",
+    "type": "Proces",
+    "emne": "Måling og fejlfinding",
+    "navn": "Statistics",
+    "beskrivelse": "Viser bl.a. minimum, maksimum, gennemsnit og median for et billede eller udsnit.",
+    "raad": "Sammenlign medianen i flere små, tomme områder for at afsløre en tilbageværende gradient."
+  },
+  {
+    "id": "histogram",
+    "type": "Betjening",
+    "emne": "Måling og fejlfinding",
+    "navn": "Histogram",
+    "beskrivelse": "Viser, hvor mange pixels der ligger ved forskellige lysniveauer.",
+    "raad": "En ophobning helt ude ved venstre kant kan være sorte stakkanter eller klippede skygger. Se på billedet."
+  },
+  {
+    "id": "binarize",
+    "type": "Proces",
+    "emne": "Måling og fejlfinding",
+    "navn": "Binarize",
+    "beskrivelse": "Deler pixels i sort og hvid ud fra en tærskel. Gør meget lyse dele nemme at finde.",
+    "raad": "Brug på en kopi til en enkel maske. Blødgør den bagefter, hvis den skal anvendes på en tåge."
+  },
+  {
+    "id": "invert",
+    "type": "Proces",
+    "emne": "Måling og fejlfinding",
+    "navn": "Invert",
+    "beskrivelse": "Vender lys og mørke om i de faktiske billeddata.",
+    "raad": "Prøv på en kopi for at se svage galaksearme i negativ. Invert Mask ændrer i stedet maskens virkning."
+  },
+  {
+    "id": "rescale",
+    "type": "Proces",
+    "emne": "Måling og fejlfinding",
+    "navn": "Rescale",
+    "beskrivelse": "Fordeler værdier over et nyt interval for at udnytte det tilgængelige toneområde.",
+    "raad": "Kontrollér ekstreme pixels først. En enkelt meget lys pixel kan dominere resultatet."
+  },
+  {
+    "id": "fitsheader",
+    "type": "Proces",
+    "emne": "Måling og fejlfinding",
+    "navn": "FITSHeader",
+    "beskrivelse": "Viser og redigerer oplysninger om fx filter, eksponering, tidspunkt og teleskop.",
+    "raad": "Ret kun fejl, du kan dokumentere. Gem en kopi før ændring af råfilernes oplysninger."
+  },
+  {
+    "id": "clonestamp",
+    "type": "Proces",
+    "emne": "Specielle filtre og reparation",
+    "navn": "CloneStamp",
+    "beskrivelse": "Kopierer pixels fra ét sted til et andet for at retouchere lokale fejl.",
+    "raad": "Brug kun på en præsentationskopi. Undlad kloning i måledata eller ved tvivl om en svag struktur."
+  },
+  {
+    "id": "defectmap",
+    "type": "Proces",
+    "emne": "Specielle filtre og reparation",
+    "navn": "DefectMap",
+    "beskrivelse": "Bruger et kort over fejlbehæftede pixels til at reparere tilbagevendende sensorfejl.",
+    "raad": "Fejlkort og billeder skal have samme størrelse, orientering og binning."
+  },
+  {
+    "id": "superbias",
+    "type": "Proces",
+    "emne": "Specielle filtre og reparation",
+    "navn": "Superbias",
+    "beskrivelse": "Udleder en glat model af det gentagne mønster i et masterbias.",
+    "raad": "Prøv kun hvis sensorens mønster egner sig. Sammenlign med almindeligt masterbias eller matchende dark flats."
+  },
+  {
+    "id": "canonbandingreduction",
+    "type": "Tilføjelse",
+    "emne": "Specielle filtre og reparation",
+    "navn": "CanonBandingReduction",
+    "beskrivelse": "Reducerer vandrette striber i billeder med et passende mønster af rækkevis støj.",
+    "raad": "Brug kun ved synlige bånd. Kontrollér om en stor tåge ændrer lysstyrke langs rækkerne."
+  },
+  {
+    "id": "linearpatternsubtraction",
+    "type": "Script",
+    "emne": "Specielle filtre og reparation",
+    "navn": "LinearPatternSubtraction",
+    "beskrivelse": "Modellerer vedvarende linjemønstre fra sensoren og trækker dem fra.",
+    "raad": "Undersøg først en enkelt uregistreret eksponering, hvor sensorens rækker og kolonner stadig er parallelle."
+  },
+  {
+    "id": "muredenoise",
+    "type": "Script",
+    "emne": "Specielle filtre og reparation",
+    "navn": "MureDenoise",
+    "beskrivelse": "Bruger en model af kameraets signal og støj til støjreduktion på egnede lineære monodata.",
+    "raad": "Kræver korrekte kameradata og oplysninger om stakningen. Undgå på allerede strakte RGB-billeder."
+  },
+  {
+    "id": "fouriertransform",
+    "type": "Proces",
+    "emne": "Frekvenser og matematiske filtre",
+    "navn": "FourierTransform",
+    "beskrivelse": "Omsætter billedet til rumlige frekvenser, hvor gentagne mønstre kan blive tydelige som punkter.",
+    "raad": "Brug en kopi til at undersøge periodisk støj. Gem begge komponenter af transformationen."
+  },
+  {
+    "id": "inversefouriertransform",
+    "type": "Proces",
+    "emne": "Frekvenser og matematiske filtre",
+    "navn": "InverseFourierTransform",
+    "beskrivelse": "Gendanner et almindeligt billede fra det tilhørende par af frekvensbilleder.",
+    "raad": "Test en uændret tur frem og tilbage, før du forsøger at undertrykke et mønster."
+  },
+  {
+    "id": "polarcoordinates",
+    "type": "Tilføjelse",
+    "emne": "Frekvenser og matematiske filtre",
+    "navn": "PolarCoordinates",
+    "beskrivelse": "Omregner et billede til afstand og vinkel fra et centrum, så cirkulære mønstre bliver lettere at undersøge.",
+    "raad": "Centrér motivet nøjagtigt. Brug fx en lys stjerne med koncentriske refleksioner."
+  },
+  {
+    "id": "larsonsekanina",
+    "type": "Proces",
+    "emne": "Frekvenser og matematiske filtre",
+    "navn": "LarsonSekanina",
+    "beskrivelse": "Fremhæver forskelle ved rotation eller radial forskydning omkring et centrum, især i kometers koma.",
+    "raad": "Placér centrum nøjagtigt på kernen. Kontrollér mulige jets på flere uafhængige optagelser."
+  },
+  {
+    "id": "gradienthdrcomposition",
+    "type": "Proces",
+    "emne": "Frekvenser og matematiske filtre",
+    "navn": "GradientHDRComposition",
+    "beskrivelse": "Kombinerer forskellige eksponeringer ved hjælp af lokale lysændringer i billedet.",
+    "raad": "Sammenlign med HDRComposition på samme billeder. Se efter ændret kontrast omkring skarpe kanter."
+  },
+  {
+    "id": "restorationfilter",
+    "type": "Proces",
+    "emne": "Frekvenser og matematiske filtre",
+    "navn": "RestorationFilter",
+    "beskrivelse": "Forsøger at modvirke kendt sløring ved hjælp af et matematisk restaureringsfilter.",
+    "raad": "Prøv med en realistisk stjerneprofil og se efter forstærket støj i de mørke områder."
+  },
+  {
+    "id": "annotateimage",
+    "type": "Script",
+    "emne": "Stjernekort og tekst",
+    "navn": "AnnotateImage",
+    "beskrivelse": "Lægger navne, koordinatnet og objektmarkeringer på et pladeløst billede.",
+    "raad": "Behold en ren original. Vælg få kataloger, så teksterne ikke dækker små galakser."
+  },
+  {
+    "id": "findingchart",
+    "type": "Script",
+    "emne": "Stjernekort og tekst",
+    "navn": "FindingChart",
+    "beskrivelse": "Laver et oversigtskort, der viser hvor dit billedfelt ligger på himlen.",
+    "raad": "Vis et større felt og medtag en kendt stjerne eller et genkendeligt stjernebillede."
+  },
+  {
+    "id": "skychartgenerator",
+    "type": "Script",
+    "emne": "Stjernekort og tekst",
+    "navn": "SkyChartGenerator",
+    "beskrivelse": "Tegner skalerbare himmelkort til fx et foredrag eller en observationsplan.",
+    "raad": "Eksportér som SVG eller PDF til skarp visning på stor skærm."
+  },
+  {
+    "id": "annotation",
+    "type": "Proces",
+    "emne": "Stjernekort og tekst",
+    "navn": "Annotation",
+    "beskrivelse": "Lægger en selvvalgt tekst eller henvisning direkte på et billede.",
+    "raad": "Tilføj teksten efter den endelige skalering. Brug en kopi uden tekst som master."
+  },
+  {
+    "id": "drawsignature",
+    "type": "Script",
+    "emne": "Stjernekort og tekst",
+    "navn": "DrawSignature",
+    "beskrivelse": "Sætter navn eller signatur på en færdig præsentationsversion.",
+    "raad": "Vælg en rolig placering uden for motivet og kontrollér læsbarheden på mobil."
+  },
+  {
+    "id": "aberrationspotter",
+    "type": "Script",
+    "emne": "Stjernekort og tekst",
+    "navn": "AberrationSpotter",
+    "beskrivelse": "Viser forskellige dele af stjernefeltet samlet, så optiske afvigelser bliver lettere at opdage.",
+    "raad": "Sammenlign samme felt før og efter justering og brug samme zoom i begge tilfælde."
+  },
+  {
+    "id": "aperturephotometry",
+    "type": "Script",
+    "emne": "Fotometri og videnskab",
+    "navn": "AperturePhotometry",
+    "beskrivelse": "Måler lys i en cirkel omkring hver stjerne og trækker den lokale himmelbaggrund fra.",
+    "raad": "Brug kalibrerede lineære billeder og undgå mættede stjerner. Kontrollér at nabostjerner ikke rammer målefeltet."
+  },
+  {
+    "id": "photometricanalysis",
+    "type": "Script",
+    "emne": "Fotometri og videnskab",
+    "navn": "PhotometricAnalysis",
+    "beskrivelse": "Sammenligner målte stjerners lysstyrke over tid og kan lave lyskurver.",
+    "raad": "Brug stabile sammenligningsstjerner. En kontrolstjerne bør helst give en flad kurve."
+  },
+  {
+    "id": "exoplanetanalysis",
+    "type": "Script",
+    "emne": "Fotometri og videnskab",
+    "navn": "ExoplanetAnalysis",
+    "beskrivelse": "Analyserer små fald i en stjernes lys under en mulig planetpassage.",
+    "raad": "Medtag målinger både før og efter passagen. Tjek tidsangivelse og skydække."
+  },
+  {
+    "id": "supernovaanalysis",
+    "type": "Script",
+    "emne": "Fotometri og videnskab",
+    "navn": "SupernovaAnalysis",
+    "beskrivelse": "Måler en supernovas lys med mulighed for at tage højde for lyset fra værtsgalaksen.",
+    "raad": "Brug om muligt en reference fra før udbruddet i samme filter."
+  },
+  {
+    "id": "ephemerisgeneration",
+    "type": "Proces",
+    "emne": "Fotometri og videnskab",
+    "navn": "EphemerisGeneration",
+    "beskrivelse": "Beregner banedata for bevægelige objekter som asteroider og kometer.",
+    "raad": "Kontrollér starttid, sluttid og objektnavn. En beregnet bane er kun så god som dens grunddata."
+  },
+  {
+    "id": "ephemerides",
+    "type": "Script",
+    "emne": "Fotometri og videnskab",
+    "navn": "Ephemerides",
+    "beskrivelse": "Viser beregnede positioner for solsystemets objekter på valgte tidspunkter.",
+    "raad": "Indtast observationssted og tidszone korrekt, især ved nærliggende objekter."
+  },
+  {
+    "id": "batchformatconversion",
+    "type": "Script",
+    "emne": "Filer og automatisering",
+    "navn": "BatchFormatConversion",
+    "beskrivelse": "Konverterer en hel samling billeder mellem filformater.",
+    "raad": "Prøvekør på én fil og kontrollér pixeltype, koordinater og filteroplysninger efter konvertering."
+  },
+  {
+    "id": "batchlinearfit",
+    "type": "Script",
+    "emne": "Filer og automatisering",
+    "navn": "BatchLinearFit",
+    "beskrivelse": "Tilpasser flere billeders intensitetsniveau til én reference som samlet opgave.",
+    "raad": "Brug kun en reference, der deler motiv og baggrund med de øvrige billeder."
+  },
+  {
+    "id": "batchstatistics",
+    "type": "Script",
+    "emne": "Filer og automatisering",
+    "navn": "BatchStatistics",
+    "beskrivelse": "Måler statistiske værdier for mange billeder under ét, så afvigende filer kan findes.",
+    "raad": "Sammenlign medianer fra samme filter og eksponering for at finde fx tusmørkebilleder."
+  },
+  {
+    "id": "preferences",
+    "type": "Proces",
+    "emne": "Filer og automatisering",
+    "navn": "Preferences",
+    "beskrivelse": "Indstiller programmets arbejdsmiljø, hukommelse, midlertidige lagring og visning.",
+    "raad": "Sørg for rigelig ledig plads på en hurtig disk til swap og store integrationer."
+  },
+  {
+    "id": "manage-repositories",
+    "type": "Betjening",
+    "emne": "Filer og automatisering",
+    "navn": "Manage Repositories",
+    "beskrivelse": "Administrerer opdateringskilder til ekstra moduler og scripts.",
+    "raad": "Brug udviklerens aktuelle kilde og kontrollér kompatibiliteten med din PixInsight-version."
+  },
+  {
+    "id": "check-for-updates",
+    "type": "Betjening",
+    "emne": "Filer og automatisering",
+    "navn": "Check for Updates",
+    "beskrivelse": "Søger efter opdateringer fra de aktiverede kilder.",
+    "raad": "Gem projektet først. Læs fejl i konsollen, hvis et værktøj mangler efter genstart."
+  },
+  {
+    "id": "workspaces",
+    "type": "Betjening",
+    "emne": "Arbejdsflade og eksport",
+    "navn": "Workspaces",
+    "beskrivelse": "Fordeler åbne billeder og procesikoner på flere arbejdsflader.",
+    "raad": "Brug fx én til masterfiler, én til masker og én til den færdige behandling."
+  },
+  {
+    "id": "process-icons",
+    "type": "Betjening",
+    "emne": "Arbejdsflade og eksport",
+    "navn": "Process Icons",
+    "beskrivelse": "Gemmer konfigurerede procesinstanser, du kan anvende igen senere.",
+    "raad": "Navngiv ikonet efter formål og instrument. Kontrollér filstier og billedreferencer inden genbrug."
+  },
+  {
+    "id": "process-polyhedrons",
+    "type": "Betjening",
+    "emne": "Arbejdsflade og eksport",
+    "navn": "Process Polyhedrons",
+    "beskrivelse": "Organiserer billeder og processer på flader af en rumlig figur i nyere versioner.",
+    "raad": "Saml fx et sæt til hvert filter, hvis du arbejder med mange gentagne trin."
+  },
+  {
+    "id": "libraries",
+    "type": "Betjening",
+    "emne": "Arbejdsflade og eksport",
+    "navn": "Libraries",
+    "beskrivelse": "Samler kopier af billeder, procesikoner og dokumenter i én genanvendelig fil.",
+    "raad": "Gem et gennemprøvet eksempel med noter. Hele billeder og deres historik kan fylde meget."
+  },
+  {
+    "id": "save-as-xisf",
+    "type": "Betjening",
+    "emne": "Arbejdsflade og eksport",
+    "navn": "Save As · XISF",
+    "beskrivelse": "Gemmer et arbejdsbillede med høj præcision og PixInsight-egenskaber.",
+    "raad": "Gem en lineær master og en færdig strakt master hver for sig. STF alene giver ingen permanent lysning."
+  },
+  {
+    "id": "save-as-tiff-png-jpeg",
+    "type": "Betjening",
+    "emne": "Arbejdsflade og eksport",
+    "navn": "Save As · TIFF / PNG / JPEG",
+    "beskrivelse": "Eksporterer en kopi til andre programmer, print eller nettet.",
+    "raad": "Brug fx 16-bit TIFF til videre arbejde og sRGB JPEG til deling. Åbn filen igen uden STF som kontrol."
+  },
+  {
+    "id": "blurxterminator",
+    "type": "Tilføjelse",
+    "emne": "Populære tilføjelser",
+    "navn": "BlurXTerminator · BXT",
+    "beskrivelse": "RC Astros værktøj til korrektion af optiske fejl og skarphed i astronomiske billeder.",
+    "raad": "Brug på lineære data med stjerner bevaret. Se efter falske detaljer i galakser og kraftigt ændrede små stjerner."
+  },
+  {
+    "id": "noisexterminator",
+    "type": "Tilføjelse",
+    "emne": "Populære tilføjelser",
+    "navn": "NoiseXTerminator · NXT",
+    "beskrivelse": "RC Astros støjreduktion til astronomiske billeder, både før og efter stræk.",
+    "raad": "Prøv en moderat behandling én gang. Sammenlign fine støvbånd før du kombinerer med andet støjværktøj."
+  },
+  {
+    "id": "starxterminator",
+    "type": "Tilføjelse",
+    "emne": "Populære tilføjelser",
+    "navn": "StarXTerminator · SXT",
+    "beskrivelse": "RC Astros stjerneadskillelse til separat behandling af stjernefelt og tåge.",
+    "raad": "Gem begge komponenter. Kontrollér at de kan samle originalen igen, inden du ændrer dem."
+  },
+  {
+    "id": "starnet2",
+    "type": "Tilføjelse",
+    "emne": "Populære tilføjelser",
+    "navn": "StarNet2",
+    "beskrivelse": "Fjerner stjerner med en trænet model, så du kan arbejde med det øvrige motiv.",
+    "raad": "Vælg korrekt tilstand for lineære data, hvis modulet understøtter den. Tjek rester ved de klareste stjerner."
+  },
+  {
+    "id": "generalizedhyperbolicstretch",
+    "type": "Tilføjelse",
+    "emne": "Populære tilføjelser",
+    "navn": "GeneralizedHyperbolicStretch · GHS",
+    "beskrivelse": "Styrer, i hvilket lysområde strækket øger kontrasten mest.",
+    "raad": "Placér symmetripunktet nær det signal, du vil fremhæve. Mål igen efter hvert mindre stræk."
+  },
+  {
+    "id": "graxpert",
+    "type": "Tilføjelse",
+    "emne": "Populære tilføjelser",
+    "navn": "GraXpert",
+    "beskrivelse": "Separat program med bl.a. baggrundskorrektion. Integration i PixInsight varierer mellem udgaver.",
+    "raad": "Hvis du bruger det eksternt, så gem i høj præcision og kontrollér bagefter, om WCS er bevaret."
+  },
+  {
+    "id": "splitcfa",
+    "type": "Proces",
+    "emne": "Rådata og sensortest",
+    "navn": "SplitCFA",
+    "beskrivelse": "Deler et råt Bayer-billede i fire mindre billeder, ét for hver position i farvemønstret.",
+    "raad": "Bevar rækkefølgen. De to grønne positioner er forskellige målinger."
+  },
+  {
+    "id": "mergecfa",
+    "type": "Proces",
+    "emne": "Rådata og sensortest",
+    "navn": "MergeCFA",
+    "beskrivelse": "Samler fire delbilleder til ét råt Bayer-mønster igen.",
+    "raad": "Kontrollér de fire positioner med en lille test før Debayer. Forbyttede lag kan give falske farver."
+  },
+  {
+    "id": "noiseevaluation-cfa-bayer",
+    "type": "Script",
+    "emne": "Rådata og sensortest",
+    "navn": "NoiseEvaluation (CFA Bayer)",
+    "beskrivelse": "Måler støj i farvemønstrets enkelte positioner inden farveinterpolation.",
+    "raad": "Brug kun på udebayerede data. Sammenlign samme position ved forskellige gain-indstillinger."
+  },
+  {
+    "id": "basicccdparameters",
+    "type": "Script",
+    "emne": "Rådata og sensortest",
+    "navn": "BasicCCDParameters",
+    "beskrivelse": "Anslår egenskaber som kameraets gain og udlæsningsstøj fra kalibreringsfiler.",
+    "raad": "Brug ensartede, umættede flats og filer fra præcis samme kameratilstand."
+  },
+  {
+    "id": "calculateskylimitedexposure",
+    "type": "Script",
+    "emne": "Rådata og sensortest",
+    "navn": "CalculateSkyLimitedExposure",
+    "beskrivelse": "Estimerer en eksponering, hvor himmelbaggrundens støj dominerer over kameraets udlæsningsstøj.",
+    "raad": "Mål på en relevant nat og med det valgte filter. Tjek også om klare stjerner brænder ud."
+  },
+  {
+    "id": "muredenoisedetectorsettings",
+    "type": "Script",
+    "emne": "Rådata og sensortest",
+    "navn": "MureDenoiseDetectorSettings",
+    "beskrivelse": "Anslår de sensortal, MureDenoise bruger i sin støjmodel.",
+    "raad": "Brug rå kalibreringsfiler med identisk gain, offset og binning."
+  },
+  {
+    "id": "flatcontourplot",
+    "type": "Script",
+    "emne": "Mønstre og optisk kontrol",
+    "navn": "FlatContourPlot",
+    "beskrivelse": "Viser niveaulinjer i et flatbillede og gør ujævn belysning lettere at vurdere.",
+    "raad": "Se om centrum flytter sig ved rotation af kameraet, før du konkluderer, at teleskopet er skævt."
+  },
+  {
+    "id": "lineardefectdetection",
+    "type": "Script",
+    "emne": "Mønstre og optisk kontrol",
+    "navn": "LinearDefectDetection",
+    "beskrivelse": "Leder efter vedvarende defekte rækker eller kolonner i sensordata.",
+    "raad": "Bekræft linjerne i flere darks, før du bruger dem i en korrektion."
+  },
+  {
+    "id": "linearpatterngeneration",
+    "type": "Script",
+    "emne": "Mønstre og optisk kontrol",
+    "navn": "LinearPatternGeneration",
+    "beskrivelse": "Danner et kunstigt linjemønster til afprøvning af korrektioner.",
+    "raad": "Test effekten på syntetiske data og behold dit rigtige billede uændret."
+  },
+  {
+    "id": "wavefrontestimator",
+    "type": "Script",
+    "emne": "Mønstre og optisk kontrol",
+    "navn": "WavefrontEstimator",
+    "beskrivelse": "Estimerer optiske bølgefrontfejl ud fra særlige optagelser på begge sider af fokus.",
+    "raad": "Læs kravene til optagelserne, inden du går ud. En almindelig fokuseret stjerne er utilstrækkelig."
+  },
+  {
+    "id": "extractwaveletlayers",
+    "type": "Script",
+    "emne": "Mønstre og optisk kontrol",
+    "navn": "ExtractWaveletLayers",
+    "beskrivelse": "Deler et billede op i separate billeder fra fine til grove strukturer.",
+    "raad": "Se, hvor støj går over i ægte detaljer, før du vælger lag i en multiskalaproces."
+  },
+  {
+    "id": "3dplot",
+    "type": "Script",
+    "emne": "Mønstre og optisk kontrol",
+    "navn": "3DPlot",
+    "beskrivelse": "Viser billedets lysstyrker som en højdeflade, så toppe og hældninger er lette at finde.",
+    "raad": "Prøv på en lille stjerne eller et nedskaleret baggrundsudsnit."
+  },
+  {
+    "id": "mosaicplanner",
+    "type": "Script",
+    "emne": "Observation og styring",
+    "navn": "MosaicPlanner",
+    "beskrivelse": "Planlægger placeringen af flere billedfelter på himlen for at dække et stort motiv.",
+    "raad": "Start fx med 20 procent overlap og øg det ved usikre kanter eller store forvrængninger."
+  },
+  {
+    "id": "indidevicecontroller",
+    "type": "Proces",
+    "emne": "Observation og styring",
+    "navn": "INDIDeviceController",
+    "beskrivelse": "Forbinder PixInsight med en INDI-server, der giver adgang til astronomisk udstyr.",
+    "raad": "Kontrollér om modulet findes på din platform. Afprøv først forbindelsen med simulatorer."
+  },
+  {
+    "id": "indiccdframe",
+    "type": "Proces",
+    "emne": "Observation og styring",
+    "navn": "INDICCDFrame",
+    "beskrivelse": "Styrer optagelser fra et kamera via INDI.",
+    "raad": "Tag en kort testeksponering og kontrollér lagring, binning og temperatur inden en serie."
+  },
+  {
+    "id": "indimountcontroller",
+    "type": "Proces",
+    "emne": "Observation og styring",
+    "navn": "INDIMountController",
+    "beskrivelse": "Kommunikerer med en teleskopmontering via INDI og kan sende målkoordinater.",
+    "raad": "Bekræft position, parkering og bevægelsesgrænser i monteringens egen styring før brug."
+  },
+  {
+    "id": "batchframeacquisition",
+    "type": "Script",
+    "emne": "Observation og styring",
+    "navn": "BatchFrameAcquisition",
+    "beskrivelse": "Planlægger optagelser i serier med kompatibelt udstyr.",
+    "raad": "Kontrollér filterhjul og filnavne med en kort serie. Spring over hvis ASIAIR styrer optagelserne."
+  },
+  {
+    "id": "pixinsight-benchmark",
+    "type": "Script",
+    "emne": "Observation og styring",
+    "navn": "PixInsight Benchmark",
+    "beskrivelse": "Afprøver computerens ydelse med en standardiseret billedbehandling.",
+    "raad": "Sammenlign samme testversion og luk andre tunge programmer, når du tester en ny disk."
+  },
+  {
+    "id": "noisegenerator",
+    "type": "Proces",
+    "emne": "Klassiske specialværktøjer",
+    "navn": "NoiseGenerator",
+    "beskrivelse": "Tilføjer kontrolleret støj til et testbillede, så du kan sammenligne støjreduktion.",
+    "raad": "Gem støjfri reference og anvend samme støjfyldte kopi til alle forsøg."
+  },
+  {
+    "id": "varyparams",
+    "type": "Tilføjelse",
+    "emne": "Klassiske specialværktøjer",
+    "navn": "VaryParams",
+    "beskrivelse": "Afprøver forskellige parameterindstillinger på samme data for at sammenligne virkningen.",
+    "raad": "Variér én indstilling ad gangen og brug samme skærmstræk til alle resultater."
+  },
+  {
+    "id": "atrouswavelettransform",
+    "type": "Proces",
+    "emne": "Klassiske specialværktøjer",
+    "navn": "ATrousWaveletTransform",
+    "beskrivelse": "Klassisk opdeling af et billede efter detaljestørrelse, brugt i ældre vejledninger.",
+    "raad": "Se også MLT, hvis den gamle proces mangler. Sammenlign effekten frem for at kopiere tal."
+  },
+  {
+    "id": "greycstoration",
+    "type": "Proces",
+    "emne": "Klassiske specialværktøjer",
+    "navn": "GREYCstoration",
+    "beskrivelse": "Reducerer støj ved retningsbestemt udglatning, som søger at bevare kanter.",
+    "raad": "Prøv på et lille udsnit. Se efter kunstige penselstrøg i baggrunden."
+  },
+  {
+    "id": "gradienthdrcompression",
+    "type": "Proces",
+    "emne": "Klassiske specialværktøjer",
+    "navn": "GradientHDRCompression",
+    "beskrivelse": "Dæmper store lysforskelle ved at ændre styrken af lokale overgange.",
+    "raad": "Kontrollér stjerneprofiler og haloer på en kopi. Prøv HDRMT, hvis processen mangler."
+  },
+  {
+    "id": "spherize",
+    "type": "Script",
+    "emne": "Klassiske specialværktøjer",
+    "navn": "Spherize",
+    "beskrivelse": "Omformer et billede, så det ser ud som om det ligger på en kugle.",
+    "raad": "Brug kun til illustration. Efter omformning kan du ikke stole på billedets oprindelige himmelkoordinater."
+  },
+  {
+    "id": "nbrgbcombination",
+    "type": "Tilføjelse",
+    "emne": "Ekstra scripts til billeder",
+    "navn": "NBRGBCombination",
+    "beskrivelse": "Blander smalbåndssignal ind i et bredbåndsbillede, fx Hα i en RGB-optagelse af M33.",
+    "raad": "Justér billederne til samme geometri. Start med et lille bidrag og kontrollér stjernernes farver."
+  },
+  {
+    "id": "correctmagentastars",
+    "type": "Tilføjelse",
+    "emne": "Ekstra scripts til billeder",
+    "navn": "CorrectMagentaStars",
+    "beskrivelse": "Dæmper magentafarvede stjerner, der kan opstå i en smalbåndspalet.",
+    "raad": "Beskyt magentafarvet tågesignal med en maske. Ægte RGB-stjerner er en anden mulighed."
+  },
+  {
+    "id": "starhaloreducer",
+    "type": "Tilføjelse",
+    "emne": "Ekstra scripts til billeder",
+    "navn": "StarHaloReducer",
+    "beskrivelse": "Reducerer tydelige lysringe omkring klare stjerner.",
+    "raad": "Sammenlign med en anden filteroptagelse, så du ikke dæmper en rigtig refleksionståge."
+  },
+  {
+    "id": "previewaggregator",
+    "type": "Tilføjelse",
+    "emne": "Ekstra scripts til billeder",
+    "navn": "PreviewAggregator",
+    "beskrivelse": "Samler valgte udsnit til en fælles visning for hurtig sammenligning.",
+    "raad": "Vælg en stjerne, en svag struktur og baggrund som fast kontrolpanel."
+  },
+  {
+    "id": "propagatepreviews",
+    "type": "Tilføjelse",
+    "emne": "Ekstra scripts til billeder",
+    "navn": "PropagatePreviews",
+    "beskrivelse": "Kopierer placeringen af previews fra ét billede til flere andre.",
+    "raad": "Brug på registrerede kanaler med samme mål for at måle præcis samme himmelområde."
+  },
+  {
+    "id": "startrailsblending",
+    "type": "Tilføjelse",
+    "emne": "Ekstra scripts til billeder",
+    "navn": "StarTrailsBlending",
+    "beskrivelse": "Sammenlægger en serie til synlige stjernespor i et natlandskab.",
+    "raad": "Brug billeder fra et fast stativ uden stjernejustering og tjek for huller i sporene."
+  }
+]

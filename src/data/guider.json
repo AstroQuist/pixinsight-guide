@@ -1,0 +1,102 @@
+[
+  {
+    "titel": "Sådan bruger du kataloget",
+    "trin": [
+      {
+        "titel": "Find funktionen",
+        "tekst": "Sortér efter navn med A–Z, eller søg på et problem som støj, striber, gradient eller haloer. Et opslag forklarer, hvad værktøjet gør, og giver ét praktisk råd."
+      },
+      {
+        "titel": "Hvad har du installeret?",
+        "tekst": "En proces findes typisk i Process Explorer, et script i Script og en betjeningsfunktion i programmets menuer. Tilføjelser kan kræve separat installation eller licens. Ældre scripts kan mangle efter skiftet til V8."
+      },
+      {
+        "titel": "Lineær eller strakt?",
+        "tekst": "I et lineært billede svarer dobbelt så meget lys omtrent til dobbelt så høje signalværdier efter kalibrering. Et permanent stræk løfter de mørke toner mere end de lyse. Slå STF fra for at se de gemte toner."
+      },
+      {
+        "titel": "En god kontrol",
+        "tekst": "Lav en kopi før et større indgreb. Sammenlign med identisk skærmstræk ved 1:1 og med hele billedet synligt. Er støvet forsvundet, stjernerne omgivet af ringe eller himlen kulsort, så gå et trin tilbage."
+      },
+      {
+        "titel": "Omfang · 29. december 2026",
+        "tekst": "Dansk opslagsværk med udgangspunkt i PixInsight 1.9.6 og udvalgte ældre værktøjer. Menunavne kan variere. Oversigten dækker ikke alle knapper, parametre eller eksterne scripts og er ikke afstemt mod din installation."
+      }
+    ]
+  },
+  {
+    "titel": "Fire veje gennem PixInsight",
+    "trin": [
+      {
+        "titel": "ASI2600MC Pro · bredbånd",
+        "tekst": "Sortér med Blink → WBPP med korrekte kalibreringsfiler → beskær stakkanter → kontrollér WCS med ImageSolver → korrigér gradient ved behov → SPCC → mild støjreduktion → MAS eller HT → CurvesTransformation. Gem en lineær kopi før stræk."
+      },
+      {
+        "titel": "ASI294MM Pro · mørke tåger i LRGB",
+        "tekst": "Integrér L, R, G og B hver for sig med fælles reference. Beskær ens. Kontrollér gradienten i hvert filter uden at placere DBE-punkter på støvet. Saml RGB, farvekalibrér og stræk RGB og L hver for sig. Kombinér med LRGBCombination. Se især på svagt støv i LDN 1228."
+      },
+      {
+        "titel": "ALP-T 5 nm · Hα og OIII",
+        "tekst": "Fra et lineært farvebillede kan du prøve MGC med Dual narrowband, hvis versionen understøtter det og referencegrundlaget er på plads. Udtræk R, G og B. Brug R som Hα-estimat. Sammenlign G og B før du blander dem til et OIII-estimat. Start med HOO. Farverne er en valgt fortolkning."
+      },
+      {
+        "titel": "Seestar · færdig stak",
+        "tekst": "Åbn helst den lineære FITS-stak og slå STF til. Kontrollér, om filen er RGB eller rå CFA, inden du overvejer Debayer. Spring ny stakning over. Beskær ujævne kanter og stræk kun én gang. En allerede lysnet JPEG kræver normalt kun slutjusteringer."
+      }
+    ]
+  },
+  {
+    "titel": "Når resultatet ser forkert ud",
+    "trin": [
+      {
+        "titel": "Min gemte fil er næsten sort",
+        "tekst": "Du har måske kun brugt STF. Åbn masteren, stræk en kopi med MAS eller HT, nulstil STF og eksportér kopien. Kontrollér den uden for PixInsight."
+      },
+      {
+        "titel": "Støvskyerne forsvinder",
+        "tekst": "Undersøg baggrundsmodellen og sortpunktet. En model med tydelig tågestruktur kræver nye prøvepunkter eller en bedre reference. Et sortpunkt inde i histogrammets top klipper svagt signal."
+      },
+      {
+        "titel": "Stjernerne er dobbelte eller aflange",
+        "tekst": "Blink gennem råfilerne. Hvis enkeltbillederne ser gode ud, så kontrollér registreringen. Hvis kun hjørnerne er dårlige, så sammenlign dem med AberrationInspector."
+      },
+      {
+        "titel": "SPCC finder for få stjerner",
+        "tekst": "Kontrollér først koordinaterne med AnnotateImage. Tjek derefter spektralkatalog, filterprofil og antallet af umættede stjerner. Kør på et lineært billede med stjernerne bevaret."
+      },
+      {
+        "titel": "Der er ringe efter skarphed",
+        "tekst": "Sammenlign med originalen før Deconvolution eller BXT. Skru ned, tjek stjerneprofilen og undgå at lægge flere kraftige skarphedstrin oven på hinanden."
+      }
+    ]
+  },
+  {
+    "titel": "Ord du møder i vejledninger",
+    "trin": [
+      {
+        "titel": "Lights, darks og bias",
+        "tekst": "Lights er selve optagelserne. Darks optages i mørke for at måle kameraets eget signal. Bias er meget korte mørke optagelser, som beskriver kameraets elektroniske grundniveau."
+      },
+      {
+        "titel": "Flats og dark flats",
+        "tekst": "Flats viser vignettering og støvskygger. Dark flats er mørke optagelser med samme eksponering som dine flats. Sørg for korrekt kalibrering, så grundniveauet ikke trækkes fra to gange."
+      },
+      {
+        "titel": "OSC, CFA og mono",
+        "tekst": "OSC er et farvekamera. CFA er farvemønstret foran sensoren. Mono måler én lysværdi pr. pixel og anvendes ofte med separate filtre. Debayer gælder kun data, hvor farvemønstret endnu ikke er omsat til RGB."
+      },
+      {
+        "titel": "FWHM, eccentricity og SNR",
+        "tekst": "FWHM er stjernens bredde ved halv maksimal lysstyrke. Eccentricity angiver, hvor aflang den er. SNR er forholdet mellem signal og støj. Sammenlign billeder med ens pixelmål, filter og metode."
+      },
+      {
+        "titel": "Dithering, master og rejection",
+        "tekst": "Dithering flytter feltet lidt mellem eksponeringer. En master er et samlet reference- eller slutbillede. Rejection betyder, at afvigende målinger udelades, fx pixels ramt af satellitspor."
+      },
+      {
+        "titel": "Hα, OIII og SII",
+        "tekst": "Filtrene isolerer lys fra brint, ilt og svovl. Bogstaverne i HOO eller SHO viser, hvilke signaler der lægges i rød, grøn og blå kanal. L er lyshed, mens RGB giver farverne."
+      }
+    ]
+  }
+]
