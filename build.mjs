@@ -34,7 +34,7 @@ let script = 'const [data,guides,refs]=' + literal(data) + ';\n'
 const rosette = readFileSync(new URL('src/filer/rosette.webp', import.meta.url)).toString('base64');
 script = insert(script, '{{ROSETTE}}', 'data:image/webp;base64,' + rosette);
 
-const html = insert(insert(text('index.html'), '{{STYLE}}', text('style.css')), '{{SCRIPT}}', script);
+const html = insert(insert(insert(text('index.html'), '{{LOGO}}', text('filer/logo.svg').trim()), '{{STYLE}}', text('style.css')), '{{SCRIPT}}', script);
 
 const dist = new URL('dist/', import.meta.url);
 rmSync(dist, {recursive: true, force: true});
@@ -42,7 +42,7 @@ mkdirSync(dist);
 writeFileSync(new URL('index.html', dist), html);
 // Cacheversionen følger indholdet, så den aldrig skal rettes i hånden.
 const hash = createHash('sha256').update(html);
-for (const name of ['app.webmanifest', '192.png', '512.png', 'deling.png']) {
+for (const name of ['app.webmanifest', '192.png', '512.png', 'maskable.png', 'apple-touch.png', 'favicon.svg', 'deling.png']) {
   const from = new URL('src/filer/' + name, import.meta.url);
   hash.update(readFileSync(from));
   copyFileSync(from, new URL(name, dist));
