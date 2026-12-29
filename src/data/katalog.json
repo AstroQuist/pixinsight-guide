@@ -1294,7 +1294,7 @@
     "emne": "Populære tilføjelser",
     "navn": "StarNet2",
     "beskrivelse": "Fjerner stjerner med en trænet model, så du kan arbejde med det øvrige motiv.",
-    "raad": "Vælg korrekt tilstand for lineære data, hvis modulet understøtter den. Tjek rester ved de klareste stjerner."
+    "raad": "Vælg korrekt tilstand for lineære data, hvis modulet understøtter den. Tjek rester ved de klareste stjerner. Kræver PixInsight 1.9.6. MLStarExtraction er et indbygget alternativ."
   },
   {
     "id": "generalizedhyperbolicstretch",

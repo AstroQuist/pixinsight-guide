@@ -1,5 +1,9 @@
 # Ændringer
 
+## 1.2.1 · 29. december 2026
+
+StarNet2 og DeepSNR: præciseret versionskrav, advarsel mod den udfasede TensorFlow-adresse og henvisning til de indbyggede MLStarExtraction og MLDenoise.
+
 ## 1.2.0 · 29. december 2026
 
 Nyt: Hver fane og hvert opslag har sin egen adresse, så tilbageknap, genindlæsning og delte links virker. Søgningen forstår danske og engelske ord, æøå skrevet som ae, oe og aa samt små stavefejl, og den finder også tilføjelser. Opslag viser vej i PixInsight og relaterede værktøjer. Favoritter kan flyttes med et link eller en fil.

@@ -1,6 +1,6 @@
 # pixinsight-guide
 
-Uafhængig dansk guide med katalog, favoritter, arbejdsgange, før/efter og tilføjelser. Version 1.2.0. Første version var baseret på webappens version 6.
+Uafhængig dansk guide med katalog, favoritter, arbejdsgange, før/efter og tilføjelser. Version 1.2.1. Første version var baseret på webappens version 6.
 
 Planlagt adresse efter første udgivelse er https://astroquist.github.io/pixinsight-guide/
 
