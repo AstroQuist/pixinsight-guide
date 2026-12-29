@@ -1,0 +1,34 @@
+[
+  {
+    "navn": "PixInsight Development · officielle udgivelsesnoter",
+    "url": "https://pixinsight.net/dev/index.php"
+  },
+  {
+    "navn": "Build 1723 · Gaia, Blink og MLStarExtraction",
+    "url": "https://pixinsight.net/dev/index.php?articles/pixinsight-1-9-6-build-1723-released.35/"
+  },
+  {
+    "navn": "Build 1725 · dualband og WBPP",
+    "url": "https://pixinsight.net/dev/index.php?articles/pixinsight-1-9-6-build-1725-released.36/"
+  },
+  {
+    "navn": "Build 1727 · Libraries og forhåndsvisning",
+    "url": "https://pixinsight.net/dev/index.php?articles/pixinsight-1-9-6-build-1727-released.38/"
+  },
+  {
+    "navn": "Astroguide · versionshistorik og arbejdsmetoder",
+    "url": "https://astroguide.starlust.de/html/PixInsightVersionHistory.html"
+  },
+  {
+    "navn": "Astroguide · MGC og forudsætninger",
+    "url": "https://astroguide.starlust.de/html/MultiscaleGradientCorrectionMGC.html"
+  },
+  {
+    "navn": "Deep Sky Colors · værktøjsregister",
+    "url": "https://www.deepskycolors.com/astro/docs/tools/DSPX/main/index.html"
+  },
+  {
+    "navn": "Cloudy Nights · historisk oversigt over scripts ved skiftet til V8",
+    "url": "https://www.cloudynights.com/forums/topic/1000368-pixinsight-194-scripts-status-tracking-thread/"
+  }
+]
