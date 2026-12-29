@@ -136,6 +136,7 @@ case 11:if(x>2&&x<w-3&&y>2&&y<h-3){let z=i+j,l=B[z-8],r=B[z+8],u=B[z-8*w],d=B[z+
 }A[i+j]=v}}
 c.putImageData(b,0,0);out.putImageData(a,0,0)}
 function show(n){
+if(n!==ex)keepRoute(visualHash(n));
 ex=n;sel.value=ex;level=ex===9?0:1;if(!localPic)zoomed=[4,5,11].includes(ex);split(50);
 let [tool,title,look,tryIt,warning,how]=examples[n];if(localPic){look=hints[n];how=extraInfo[n]||how}
 $('#explain').innerHTML='<small>Eksempel '+(n+1)+' af '+examples.length+'</small><h2>'+title+'</h2><button class="tool">'+tool+icon(4)+'</button><p>'+look+'</p><b>'+(n===9?'Farvekanal':n===8?'Nedre grænse':'Eksempelstyrke')+'</b><div class="vbuttons">'+(n===9?['Rød','Grøn','Blå']:['Lav','Normal','Høj']).map((v,i)=>'<button data-l="'+i+'">'+v+'</button>').join('')+'</div><aside><b>Prøv i PixInsight</b>'+tryIt+'</aside><h3>Pas på</h3><p>'+warning+'</p><details><summary>Sådan vises effekten</summary><p>'+how+'</p></details><div class="row"><button id="earlier">← Forrige</button><button id="later">Næste →</button></div>';
@@ -144,6 +145,7 @@ function apply(i){level=i;list.querySelectorAll('[data-l]').forEach(b=>b.setAttr
 list.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>apply(+b.dataset.l));
 $('#earlier').onclick=()=>{show((ex+examples.length-1)%examples.length);$('.vhead').scrollIntoView()};$('#later').onclick=()=>{show((ex+1)%examples.length);$('.vhead').scrollIntoView()};apply(level)}
 sel.onchange=()=>show(+sel.value);show(ex)}
-function enterVisual(i){ex=i;backMode=mode;mode=4;render();window.scrollTo(0,0)}
-$('#showExample').onclick=()=>{dlg.close();enterVisual(examples.findIndex(e=>data[active][2].startsWith(e[0])))};
+const visualHash=i=>'visuel/'+examples[i][0].toLowerCase();
+function enterVisual(i){go(visualHash(i))}
+$('#showExample').onclick=()=>{enterVisual(examples.findIndex(e=>data[active][2].startsWith(e[0])))};
 

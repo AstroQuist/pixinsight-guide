@@ -10,7 +10,9 @@ for(const f of ['index.html','sw.js'])assert(!/\{\{[A-Z]+\}\}/.test(file(f)),f+'
 const manifest=JSON.parse(file('app.webmanifest'));
 assert.equal(manifest.start_url,'./');
 for (const icon of manifest.icons) assert(read('dist/'+icon.src).length>100);
-assert(html.includes('#tilfoejelser'));
+for(const hash of ['tilfoejelser','visuel'])assert(js.includes("['"+hash+"'"),'ældre delte links skal stadig virke: #'+hash);
+for(const m of ['description','og:title','og:image','twitter:card'])assert(html.includes('"'+m+'"'),'mangler '+m);
+assert(read('dist/deling.png').length>1000);
 const start=js.indexOf('const community='), end=js.indexOf('const packLinks=');
 assert(start>=0 && end>start);
 const packs=vm.runInNewContext(js.slice(start,end)+'\npacks',{}, {timeout:2000});
@@ -27,6 +29,7 @@ const src=name=>JSON.parse(read('src/data/'+name,'utf8'));
 const katalog=src('katalog.json'), gamle=src('favoritter-1.0.0.json');
 for(const k of katalog)for(const felt of ['id','type','emne','navn','beskrivelse','raad'])
   assert(typeof k[felt]==='string'&&k[felt].trim(),(k.id||k.navn)+' mangler '+felt);
+for(const k of katalog)assert(['Betjening','Proces','Script','Tilføjelse'].includes(k.type),k.id+' har ukendt type');
 const ids=katalog.map(k=>k.id);
 assert.equal(new Set(ids).size,ids.length,'to opslag har samme id');
 assert(ids.every(id=>/^[a-z0-9-]+$/.test(id)));

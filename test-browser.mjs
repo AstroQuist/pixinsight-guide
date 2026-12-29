@@ -1,0 +1,171 @@
+// Åbner den byggede app i Chrome og bruger den som en besøgende. Kør node build.mjs først.
+import {createServer} from 'node:http';
+import {readFileSync, mkdirSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright-core';
+
+const mime = {html: 'text/html', js: 'text/javascript', png: 'image/png', webmanifest: 'application/manifest+json'};
+const server = createServer((req, res) => {
+  const name = new URL(req.url, 'http://x').pathname.slice(1) || 'index.html';
+  try {
+    if (!/^[\w.-]+$/.test(name)) throw 0;
+    const body = readFileSync(new URL('dist/' + name, import.meta.url));
+    res.writeHead(200, {'content-type': mime[name.split('.').pop()] || 'application/octet-stream'}).end(body);
+  } catch { res.writeHead(404).end(); }
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const url = 'http://127.0.0.1:' + server.address().port + '/';
+const axe = readFileSync(new URL('node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
+const browser = await chromium.launch(process.env.CHROME ? {executablePath: process.env.CHROME} : {channel: 'chrome'});
+const shots = process.env.BILLEDER;
+if (shots) mkdirSync(shots, {recursive: true});
+
+const errors = [];
+async function open(size = {width: 1280, height: 900}, hash = '', before) {
+  const context = await browser.newContext({viewport: size, permissions: ['clipboard-read', 'clipboard-write']});
+  if (before) await context.addInitScript(before);
+  const page = await context.newPage();
+  page.on('pageerror', e => errors.push(String(e)));
+  page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+  await page.goto(url + hash);
+  return page;
+}
+const mobile = {width: 390, height: 844};
+const names = page => page.$$eval('section .name', e => e.map(x => x.textContent));
+const nav = (page, n) => page.click(`nav button:nth-child(${n})`);
+const dialogOpen = page => page.$eval('dialog', d => d.open);
+const at = (page, hash) => page.waitForFunction(h => location.hash === h, hash);
+const tests = {};
+
+tests['tilbageknap, genindlæsning og delte links'] = async () => {
+  const page = await open();
+  await nav(page, 3); await at(page, '#guider');
+  await nav(page, 6); await at(page, '#tilfoejelser');
+  await page.goBack(); await page.waitForSelector('nav .on:nth-child(3)');
+  await page.reload(); assert.equal(await page.textContent('nav .on'), 'Guider');
+  await page.goBack(); await page.waitForSelector('nav .on:nth-child(1)');
+  for (const [hash, n] of [['#visuel', 5], ['#tilfoejelser', 6], ['#trin', 4]]) {
+    const direct = await open(undefined, hash);
+    assert.equal(await direct.$eval('nav .on', b => [...b.parentNode.children].indexOf(b) + 1), n, hash);
+    await direct.context().close();
+  }
+  const item = await open(undefined, '#vaerktoej/pixelmath');
+  assert.equal(await item.textContent('#itemName'), 'PixelMath');
+  await item.click('#close'); await at(item, '#katalog');
+  const example = await open(undefined, '#visuel/scnr');
+  assert.match(await example.textContent('#explain h2'), /grønstik/);
+  const pack = await open(undefined, '#tilfoejelser/ez');
+  assert.equal(await pack.$$eval('.pack', e => e.length), 1);
+  await open(undefined, '#findes/%E0ikke');
+};
+
+tests['opslagsvindue: åbn, relaterede, luk og bevar plads'] = async () => {
+  const page = await open();
+  await page.locator('[data-i="100"]').scrollIntoViewIfNeeded();
+  const y = await page.evaluate(() => scrollY);
+  await page.locator('[data-i="100"]').click();
+  await page.waitForSelector('dialog[open]');
+  assert((await page.$$('#itemRelated button')).length > 0);
+  await page.click('#itemRelated button'); await page.waitForTimeout(100);
+  await page.click('#itemRelated button'); await page.waitForTimeout(100);
+  await page.click('#close'); await page.waitForFunction(() => !document.querySelector('dialog').open && !location.hash.includes('vaerktoej'));
+  assert(Math.abs(await page.evaluate(() => scrollY) - y) < 5, 'listen er rullet');
+  for (const close of [() => page.mouse.click(5, 450), () => page.keyboard.press('Escape'), () => page.goBack()]) {
+    await page.locator('[data-i="100"]').click(); await page.waitForSelector('dialog[open]');
+    await close(); await page.waitForFunction(() => !document.querySelector('dialog').open && !location.hash.includes('vaerktoej'));
+  }
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.i), '100');
+  await page.locator('[data-i="100"]').click(); await page.waitForSelector('dialog[open]');
+  await page.click('#shareItem');
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /#vaerktoej\//);
+};
+
+tests['søgning'] = async () => {
+  const page = await open();
+  const find = async q => { await page.fill('.search input', q); return names(page); };
+  assert.equal((await find('dbe'))[0], 'DynamicBackgroundExtraction · DBE');
+  assert.equal((await find('PixelMath'))[0], 'PixelMath');
+  assert.deepEqual(await find('straek'), await find('stræk'));
+  for (const q of ['sharpen', 'narrowband', 'støj', 'smalbånd']) assert((await find(q)).length > 3, q);
+  assert.equal(await page.$eval('section .kind b', e => e.textContent), 'Proces');
+  assert((await find('gradeint')).length > 3);
+  assert.match(await page.textContent('#note'), /gradient/);
+  assert((await find('DBE stjerner')).length > 0);
+  await find('EZ'); assert.match(await page.textContent('.packHits'), /EZ Processing Suite/);
+  await page.click('.packHits button'); await at(page, '#tilfoejelser/ez');
+  await page.goBack(); await page.waitForSelector('.packHits');
+  assert.equal(await page.inputValue('.search input'), 'EZ');
+  assert.equal((await find('xqzwvk')).length, 0);
+  await find('');
+  await page.click('[data-type=Script]');
+  assert((await page.$$eval('section .kind b', e => new Set(e.map(x => x.textContent)).size)) === 1);
+};
+
+tests['favoritter: gamle numre, fokus og flytning'] = async () => {
+  const page = await open(undefined, '#favoritter', () => { if (!localStorage.pixguideFavoritter) localStorage.pixguide = '[5,48,150]'; });
+  assert.deepEqual(await names(page), ['Readout', 'DynamicBackgroundExtraction · DBE', 'Workspaces']);
+  await page.focus('[data-f="48"]'); await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.f), '150');
+  await nav(page, 1); await page.locator('[data-f="65"]').focus(); await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.f), '65');
+  await nav(page, 2); await page.click('#favLink');
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  const [file] = await Promise.all([page.waitForEvent('download'), page.click('#favSave')]);
+  const other = await open(mobile, link.slice(url.length));
+  await other.click('#favYes'); await at(other, '#favoritter');
+  assert.equal((await names(other)).length, 3);
+  const third = await open(undefined, '#favoritter');
+  await third.setInputFiles('#favTools input', await file.path()); await third.waitForSelector('section .name');
+  assert.equal((await names(third)).length, 3);
+  await third.setInputFiles('#favTools input', {name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"favoritter":["<img>"]}')});
+  await third.waitForFunction(() => /ingen favoritter/.test(document.querySelector('#favTools span').textContent));
+};
+
+tests['arbejdsgang og før/efter'] = async () => {
+  const page = await open(undefined, '#trin');
+  await page.click('#forward'); assert.match(await page.textContent('.work small'), /Trin 2/);
+  await page.click('.tool'); await page.waitForSelector('dialog[open]'); await page.click('#close');
+  await page.waitForFunction(() => location.hash === '#trin');
+  assert.match(await page.textContent('.work small'), /Trin 2/);
+  await nav(page, 5); await page.click('#later'); await page.waitForTimeout(500);
+  assert.match(await page.evaluate(() => location.hash), /^#visuel\//);
+  assert(await page.$eval('#after', c => { const d = c.getContext('2d').getImageData(400, 300, 40, 40).data; return d.some((v, i) => i % 4 < 3 && v > 20); }), 'billedet er ikke tegnet');
+};
+
+tests['kun kendte menustier og henvisninger'] = async () => {
+  const page = await open();
+  const bad = await page.evaluate(() => {
+    const bad = [], has = n => data.some(d => d[2].startsWith(n));
+    examples.forEach(e => has(e[0]) || bad.push(e[0]));
+    for (let m = 0; m < 4; m++) for (let s = 0; s < 7; s++) for (let a = 0; a < 3; a++) stepsFor(m, s, a).forEach(t => has(t[1]) || bad.push(t[1]));
+    Object.entries(packLinks).forEach(([k, v]) => { if (!packs.some(p => p.key === v)) bad.push(k); });
+    data.forEach((d, i) => { if (!related(i).length) bad.push('ingen relaterede: ' + d[2]); });
+    return bad;
+  });
+  assert.deepEqual(bad, []);
+};
+
+for (const [size, label] of [[{width: 1280, height: 900}, 'computer'], [mobile, 'mobil'], [{width: 320, height: 640}, 'lille mobil']])
+  tests['tilgængelighed og bredde · ' + label] = async () => {
+    const page = await open(size);
+    await page.evaluate(axe);
+    for (let n = 1; n <= 7; n++) {
+      if (n < 7) await nav(page, n);
+      else { await nav(page, 1); await page.fill('.search input', 'dbe'); await page.click('section .read'); }
+      await page.waitForTimeout(450);
+      const found = await page.evaluate(async () => (await axe.run()).violations.map(v => v.id + ': ' + v.nodes[0].html.slice(0, 120)));
+      assert.deepEqual(found, [], 'visning ' + n);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'for bred: visning ' + n);
+      if (shots) await page.screenshot({path: `${shots}/${label.replace(' ', '-')}-${n}.png`});
+    }
+  };
+
+let failed = 0;
+for (const [name, run] of Object.entries(tests)) {
+  errors.length = 0;
+  try { await run(); assert.deepEqual(errors, [], 'fejl i browseren'); console.log('✓', name); }
+  catch (e) { failed++; console.error('✗', name + '\n ', e.message.split('\n').slice(0, 14).join('\n  ')); }
+  for (const c of browser.contexts()) await c.close();
+}
+await browser.close(); server.close();
+if (failed) process.exitCode = 1;
