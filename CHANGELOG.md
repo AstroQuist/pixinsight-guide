@@ -1,5 +1,9 @@
 # Ændringer
 
+## 1.3.3 · 29. december 2026
+
+"by AstroQuist" står nu også på delingsbilledet.
+
 ## 1.3.2 · 29. december 2026
 
 "by AstroQuist" står nu under navnet i toppen.
