@@ -1,6 +1,6 @@
 # pixinsight-guide
 
-Uafhængig dansk guide med katalog, favoritter, arbejdsgange, før/efter og tilføjelser. Version 1.1.0. Første version var baseret på webappens version 6.
+Uafhængig dansk guide med katalog, favoritter, arbejdsgange, før/efter og tilføjelser. Version 1.2.0. Første version var baseret på webappens version 6.
 
 Planlagt adresse efter første udgivelse er https://astroquist.github.io/pixinsight-guide/
 
@@ -24,9 +24,20 @@ Byg og test med Node 22 eller nyere:
 
     node build.mjs
     node test.mjs
+    npm ci && node test-browser.mjs
     python -m http.server 8000 --directory dist
 
 Åbn http://localhost:8000/ og prøv søgning, kopiering og filtre. Cacheversionen sættes automatisk ud fra indholdet.
+
+`test-browser.mjs` åbner appen i Chrome og prøver navigation, søgning, favoritter, opslag og tilgængelighed på computer og mobil. Den kører også i GitHub, og appen udgives kun, hvis den består. Sæt `CHROME` til stien, hvis Chrome ikke findes automatisk, og `BILLEDER` til en mappe for at gemme skærmbilleder.
+
+## Adresser
+
+Adressen efter `#` styrer visningen og må ikke ændres, for den bruges i delte links: `#katalog`, `#favoritter`, `#guider`, `#trin`, `#visuel`, `#tilfoejelser`. Et opslag har adressen `#vaerktoej/<id>`, en tilføjelse `#tilfoejelser/<key>` og et eksempel `#visuel/<værktøj>`.
+
+## Menustier og søgeord
+
+Feltet `menu` i `katalog.json` er valgfrit og må kun udfyldes, når stien er bekræftet af en kilde. Uden feltet viser appen en generel henvisning efter type. Relaterede værktøjer findes automatisk ud fra teksterne og emnet. Synonymer til søgningen står øverst i `src/js/1a-soegning.js`.
 
 Hvert opslag i kataloget har et fast `id`, som brugernes favoritter peger på. Et nyt opslag får et nyt `id` og kan stå hvor som helst. Et eksisterende `id` må ikke ændres eller genbruges, heller ikke hvis navnet ændres. `src/data/favoritter-1.0.0.json` oversætter favoritter fra første version og må ikke rettes.
 

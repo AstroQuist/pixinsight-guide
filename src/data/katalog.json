@@ -5,7 +5,8 @@
     "emne": "Find rundt i programmet",
     "navn": "Process Explorer",
     "beskrivelse": "Viser de installerede processer i grupper. Her kan du finde et værktøj, selv om du har glemt menustien.",
-    "raad": "Slå det engelske navn op under All Processes. Scripts har deres egen menu."
+    "raad": "Slå det engelske navn op under All Processes. Scripts har deres egen menu.",
+    "menu": "View → Explorer Windows → Process Explorer"
   },
   {
     "id": "script",
@@ -21,7 +22,8 @@
     "emne": "Find rundt i programmet",
     "navn": "File Explorer",
     "beskrivelse": "Viser filer og forhåndsvisninger, så du kan finde den rigtige optagelse uden at åbne hele serien.",
-    "raad": "Filtrér på filnavn, når du vil se ét filter eller én nat."
+    "raad": "Filtrér på filnavn, når du vil se ét filter eller én nat.",
+    "menu": "View → Explorer Windows → File Explorer"
   },
   {
     "id": "process-console",
@@ -37,7 +39,8 @@
     "emne": "Find rundt i programmet",
     "navn": "History Explorer",
     "beskrivelse": "Viser ændringerne på det aktive billede og lader dig gå tilbage i forløbet.",
-    "raad": "Gem en kopi af en god version, før du prøver en ny gren af behandlingen."
+    "raad": "Gem en kopi af en god version, før du prøver en ny gren af behandlingen.",
+    "menu": "View → Explorer Windows → History Explorer"
   },
   {
     "id": "readout",
@@ -85,7 +88,8 @@
     "emne": "Visning og afprøvning",
     "navn": "Duplicate Image",
     "beskrivelse": "Laver en selvstændig kopi, så to behandlinger kan sammenlignes.",
-    "raad": "Giv kopierne forskellige navne og brug præcis samme STF på begge."
+    "raad": "Giv kopierne forskellige navne og brug præcis samme STF på begge.",
+    "menu": "Image → Duplicate"
   },
   {
     "id": "image-identifier",
@@ -173,7 +177,8 @@
     "emne": "Vælg de bedste optagelser",
     "navn": "FWHMEccentricity",
     "beskrivelse": "Kortlægger stjernernes bredde og afvigelse fra rund form i forskellige dele af billedet.",
-    "raad": "En dårlig side kan pege på tilt. Sammenlign flere optagelser, før du ændrer mekanikken."
+    "raad": "En dårlig side kan pege på tilt. Sammenlign flere optagelser, før du ændrer mekanikken.",
+    "menu": "Script → Image Analysis → FWHMEccentricity"
   },
   {
     "id": "aberrationinspector",
@@ -181,7 +186,8 @@
     "emne": "Vælg de bedste optagelser",
     "navn": "AberrationInspector",
     "beskrivelse": "Samler udsnit fra centrum, sider og hjørner i ét billede til optisk kontrol.",
-    "raad": "Brug et tæt stjernefelt og sammenlign samme hjørner efter ændring af afstanden til reduceren."
+    "raad": "Brug et tæt stjernefelt og sammenlign samme hjørner efter ændring af afstanden til reduceren.",
+    "menu": "Script → Image Analysis → AberrationInspector"
   },
   {
     "id": "noiseevaluation",
@@ -197,7 +203,8 @@
     "emne": "Automatisk forbehandling",
     "navn": "WeightedBatchPreprocessing · WBPP",
     "beskrivelse": "Samler kalibrering, justering og vægtet stakning i ét forløb fra råfiler til masterbilleder.",
-    "raad": "Kontrollér grupperne for filter, binning og eksponering. Se også, hvilke flats der knyttes til hver nat."
+    "raad": "Kontrollér grupperne for filter, binning og eksponering. Se også, hvilke flats der knyttes til hver nat.",
+    "menu": "Script → Batch Processing → WeightedBatchPreprocessing"
   },
   {
     "id": "fastbatchpreprocessing",
@@ -341,7 +348,8 @@
     "emne": "Himmelkoordinater og kataloger",
     "navn": "ImageSolver",
     "beskrivelse": "Finder den præcise placering, rotation og skala på himlen. Resultatet kaldes en astrometrisk løsning eller WCS.",
-    "raad": "Angiv effektiv brændvidde efter reducer og korrekt pixelstørrelse efter binning. Kontrollér med AnnotateImage."
+    "raad": "Angiv effektiv brændvidde efter reducer og korrekt pixelstørrelse efter binning. Kontrollér med AnnotateImage.",
+    "menu": "Script → Image Analysis → ImageSolver"
   },
   {
     "id": "blindsolver",
@@ -381,7 +389,8 @@
     "emne": "Himmelkoordinater og kataloger",
     "navn": "CatalogStarGenerator",
     "beskrivelse": "Danner et kunstigt stjernefelt ud fra katalogdata til sammenligning eller registrering.",
-    "raad": "Match centrum, projektion og skala med dit billede. Hold det syntetiske felt separat fra optagelsen."
+    "raad": "Match centrum, projektion og skala med dit billede. Hold det syntetiske felt separat fra optagelsen.",
+    "menu": "Script → Render → CatalogStarGenerator"
   },
   {
     "id": "dynamicbackgroundextraction",
@@ -653,7 +662,8 @@
     "emne": "Masker og beskyttelse",
     "navn": "Select Mask",
     "beskrivelse": "Knytter et andet billede til målet. Hvid tillader behandling, sort beskytter, grå giver delvis effekt.",
-    "raad": "Brug en monokrom maske i samme pixelmål og med samme beskæring som billedet."
+    "raad": "Brug en monokrom maske i samme pixelmål og med samme beskæring som billedet.",
+    "menu": "Mask → Select Mask"
   },
   {
     "id": "invert-mask",
@@ -661,7 +671,8 @@
     "emne": "Masker og beskyttelse",
     "navn": "Invert Mask",
     "beskrivelse": "Bytter om på de områder, der beskyttes og påvirkes.",
-    "raad": "En hvid stjernemaske skal typisk inverteres, hvis du vil arbejde på tågen og beskytte stjernerne."
+    "raad": "En hvid stjernemaske skal typisk inverteres, hvis du vil arbejde på tågen og beskytte stjernerne.",
+    "menu": "Mask → Invert Mask"
   },
   {
     "id": "show-mask-enable-mask",
@@ -669,7 +680,8 @@
     "emne": "Masker og beskyttelse",
     "navn": "Show Mask / Enable Mask",
     "beskrivelse": "Viser beskyttelsen eller slår selve maskevirkningen til og fra.",
-    "raad": "Et skjult rødt lag kan stadig være aktivt. Tjek Enable Mask, hvis processen næsten intet gør."
+    "raad": "Et skjult rødt lag kan stadig være aktivt. Tjek Enable Mask, hvis processen næsten intet gør.",
+    "menu": "Mask → Show Mask eller Enable Mask"
   },
   {
     "id": "mldenoise",
@@ -1061,7 +1073,8 @@
     "emne": "Stjernekort og tekst",
     "navn": "AnnotateImage",
     "beskrivelse": "Lægger navne, koordinatnet og objektmarkeringer på et pladeløst billede.",
-    "raad": "Behold en ren original. Vælg få kataloger, så teksterne ikke dækker små galakser."
+    "raad": "Behold en ren original. Vælg få kataloger, så teksterne ikke dækker små galakser.",
+    "menu": "Script → Render → AnnotateImage"
   },
   {
     "id": "findingchart",
@@ -1189,7 +1202,8 @@
     "emne": "Filer og automatisering",
     "navn": "Manage Repositories",
     "beskrivelse": "Administrerer opdateringskilder til ekstra moduler og scripts.",
-    "raad": "Brug udviklerens aktuelle kilde og kontrollér kompatibiliteten med din PixInsight-version."
+    "raad": "Brug udviklerens aktuelle kilde og kontrollér kompatibiliteten med din PixInsight-version.",
+    "menu": "Resources → Updates → Manage Repositories"
   },
   {
     "id": "check-for-updates",
@@ -1197,7 +1211,8 @@
     "emne": "Filer og automatisering",
     "navn": "Check for Updates",
     "beskrivelse": "Søger efter opdateringer fra de aktiverede kilder.",
-    "raad": "Gem projektet først. Læs fejl i konsollen, hvis et værktøj mangler efter genstart."
+    "raad": "Gem projektet først. Læs fejl i konsollen, hvis et værktøj mangler efter genstart.",
+    "menu": "Resources → Updates → Check for Updates"
   },
   {
     "id": "workspaces",
@@ -1237,7 +1252,8 @@
     "emne": "Arbejdsflade og eksport",
     "navn": "Save As · XISF",
     "beskrivelse": "Gemmer et arbejdsbillede med høj præcision og PixInsight-egenskaber.",
-    "raad": "Gem en lineær master og en færdig strakt master hver for sig. STF alene giver ingen permanent lysning."
+    "raad": "Gem en lineær master og en færdig strakt master hver for sig. STF alene giver ingen permanent lysning.",
+    "menu": "File → Save As"
   },
   {
     "id": "save-as-tiff-png-jpeg",
@@ -1245,7 +1261,8 @@
     "emne": "Arbejdsflade og eksport",
     "navn": "Save As · TIFF / PNG / JPEG",
     "beskrivelse": "Eksporterer en kopi til andre programmer, print eller nettet.",
-    "raad": "Brug fx 16-bit TIFF til videre arbejde og sRGB JPEG til deling. Åbn filen igen uden STF som kontrol."
+    "raad": "Brug fx 16-bit TIFF til videre arbejde og sRGB JPEG til deling. Åbn filen igen uden STF som kontrol.",
+    "menu": "File → Save As"
   },
   {
     "id": "blurxterminator",
@@ -1357,7 +1374,8 @@
     "emne": "Mønstre og optisk kontrol",
     "navn": "LinearDefectDetection",
     "beskrivelse": "Leder efter vedvarende defekte rækker eller kolonner i sensordata.",
-    "raad": "Bekræft linjerne i flere darks, før du bruger dem i en korrektion."
+    "raad": "Bekræft linjerne i flere darks, før du bruger dem i en korrektion.",
+    "menu": "Script → Utilities → LinearDefectDetection"
   },
   {
     "id": "linearpatterngeneration",
@@ -1517,7 +1535,8 @@
     "emne": "Ekstra scripts til billeder",
     "navn": "PreviewAggregator",
     "beskrivelse": "Samler valgte udsnit til en fælles visning for hurtig sammenligning.",
-    "raad": "Vælg en stjerne, en svag struktur og baggrund som fast kontrolpanel."
+    "raad": "Vælg en stjerne, en svag struktur og baggrund som fast kontrolpanel.",
+    "menu": "Script → Utilities → PreviewAggregator"
   },
   {
     "id": "propagatepreviews",

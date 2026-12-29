@@ -20,8 +20,10 @@ const data = [
 
 // Rækkefølgen er vigtig: filerne deler ét fælles script.
 let script = 'const [data,guides,refs]=' + literal(data) + ';\n'
-  + 'const favIds=' + literal(katalog.map(k => k.id)) + ',oldOrder=' + literal(json('favoritter-1.0.0.json')) + ';\n' + [
+  + 'const favIds=' + literal(katalog.map(k => k.id)) + ',oldOrder=' + literal(json('favoritter-1.0.0.json')) + ',menus=' + literal(katalog.map(k => k.menu || '')) + ';\n' + [
   'js/1-grundlag.js',
+  'js/1a-soegning.js',
+  'js/1b-opslag.js',
   'js/2-trin-for-trin.js',
   'js/3-foer-efter-eksempler.js',
   'js/4-foer-efter.js',
@@ -40,7 +42,7 @@ mkdirSync(dist);
 writeFileSync(new URL('index.html', dist), html);
 // Cacheversionen følger indholdet, så den aldrig skal rettes i hånden.
 const hash = createHash('sha256').update(html);
-for (const name of ['app.webmanifest', '192.png', '512.png']) {
+for (const name of ['app.webmanifest', '192.png', '512.png', 'deling.png']) {
   const from = new URL('src/filer/' + name, import.meta.url);
   hash.update(readFileSync(from));
   copyFileSync(from, new URL(name, dist));

@@ -16,6 +16,8 @@ jobs:
           persist-credentials: false
       - run: node build.mjs
       - run: node test.mjs
+      - run: npm ci --ignore-scripts
+      - run: node test-browser.mjs
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
