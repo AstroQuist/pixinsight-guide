@@ -32,7 +32,6 @@ const objectGuides={
   ['NGC 7129 Rosenknoptågen · hele forløbet','https://cosgrovescosmos.com/image-processing/ngc7129','artikel','mono','2026-08','Blå refleksionståge i støv med kolde og varme farvemasker. Bruger RC Astro og Photoshop.'],
   ['MARS og MultiscaleGradientCorrection','https://www.youtube.com/watch?v=YcIWuOyH-n8','video','begge','2025-03','Vist på IC 447 med LRGB og Hα.'],
   ['Iristågen med HDRMultiscaleTransform','https://www.youtube.com/watch?v=cRuMcRjeZG0','video','begge','2021-07','Ældre video om at få detaljer frem i den lyse, blå kerne.'],
-  ['Ultimate Reflection Nebula Processing','https://telescope.live/tutorials/ultimate-reflection-nebula-processing-pixinsight','artikel','mono','','Masterclass med Warren Keller. Ligger hos Telescope Live og kan kræve abonnement.'],
   ['PixInsight OSC Core Workflow','https://brettjoastro.co.uk/pdf/pixinsight-osc-core-workflow.pdf','artikel','farve','','Grundforløb til farvekamera med råd om blødt støv. Bruger RC Astro.']],
  supernovarest:[
   ['Stjernehaloer i Slørtågen','https://www.youtube.com/watch?v=_xd-cyYeRdM','video','begge','','Retter en kraftig halo i Slørtågen.'],
