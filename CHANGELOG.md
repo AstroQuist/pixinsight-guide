@@ -1,5 +1,11 @@
 # Ændringer
 
+## 1.4.0 · 30. december 2026
+
+Trin for trin er skrevet forfra med særskilte forløb til galakser, emissionståger, planetariske tåger, mørke tåger, refleksionståger og supernovarester. Hvert forløb findes til farvekamera og monokamera og med eller uden betalte moduler. Gratis, betalte og indbyggede værktøjer er mærket. Udvalgte artikler og videoer ligger under hvert motiv. Forløbene bruger teknikkerne fra PixInsight 1.9.6 build 1727.
+
+Nyt opslag: LocalContrastTransformation. Rådene til MLDenoise, MLStarExtraction og HDRMultiscaleTransform er opdateret. Tidligere gemt fremdrift i Trin for trin begynder forfra.
+
 ## 1.3.3 · 29. december 2026
 
 "by AstroQuist" står nu også på delingsbilledet.

@@ -13,6 +13,9 @@ export function collect() {
     links.get(key).steder.push(sted);
   };
   for (const k of JSON.parse(src('data/kilder.json'))) add(k.url, 'Kilder', 'side');
+  const guides = vm.runInNewContext(src('data/objektguider.js') + '\n;({objectGuides,newsGuides})', {}, {timeout: 2000});
+  for (const [motiv, liste] of Object.entries(guides.objectGuides)) for (const g of liste) add(g[1], 'Trin · ' + motiv, g[1].includes('youtube.com/watch') ? 'video' : 'side');
+  for (const [navn, url] of guides.newsGuides) add(url, navn, url.includes('youtube.com/watch') ? 'video' : 'side');
   const packs = vm.runInNewContext(src('data/tilfoejelser.js') + '\npacks', {}, {timeout: 2000});
   for (const p of packs) {
     add(p.site, p.title, 'side');

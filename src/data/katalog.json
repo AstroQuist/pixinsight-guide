@@ -601,12 +601,20 @@
     "raad": "Brug lav styrke og beskyt baggrunden. Sammenlign små og store radier ved samme zoom."
   },
   {
+    "id": "localcontrasttransformation",
+    "type": "Proces",
+    "emne": "Kontrast og dynamik",
+    "navn": "LocalContrastTransformation",
+    "beskrivelse": "Øger eller dæmper lokal kontrast på flere skalaer uden ringe om stjernerne. Ny i build 1727.",
+    "raad": "Start med lav styrke, og hold øje med støj i baggrunden. Slå Linear til, hvis billedet ikke er strakt. Brug LHE, hvis din version er ældre."
+  },
+  {
     "id": "hdrmultiscaletransform",
     "type": "Proces",
     "emne": "Kontrast og dynamik",
     "navn": "HDRMultiscaleTransform · HDRMT",
     "beskrivelse": "Komprimerer forskelle mellem lyse og mørke strukturer, fx i M42 eller en galaksekerne.",
-    "raad": "Test to lagantal på kopier. Stop hvis kernen får en mørk ring eller ser flad ud."
+    "raad": "Test to lagantal på kopier. Stop hvis kernen får en mørk ring eller ser flad ud. Fra build 1727 kan du slå Linear til og dæmpe kernen før strækket."
   },
   {
     "id": "hdrcomposition",
@@ -689,7 +697,7 @@
     "emne": "Støj i baggrund og farver",
     "navn": "MLDenoise",
     "beskrivelse": "Bruger en trænet model til at reducere støj i billedet.",
-    "raad": "Se især på mørke tåger ved 1:1. Bevar lidt naturlig struktur og sammenlign med en ubehandlet kopi."
+    "raad": "Virker bedst på det lineære billede. Beskær sorte kanter først. Svage detaljer kan være opfundet af modellen, så sammenlign mørke tåger med en ubehandlet kopi ved 1:1."
   },
   {
     "id": "multiscaletgvdenoise",
@@ -777,7 +785,7 @@
     "emne": "Skarphed og stjerner",
     "navn": "MLStarExtraction",
     "beskrivelse": "Adskiller stjerner fra resten af motivet med en trænet model, så lagene kan behandles hver for sig.",
-    "raad": "Gennemse begge lag for kompakte galakser og små tågeknuder. Gem originalen til kontrol."
+    "raad": "Brug den på det lineære billede, efter gradient og farvekalibrering, men før strækket. Beskær sorte kanter først, og hent den nyeste model. Se efter små galakser i stjernebilledet."
   },
   {
     "id": "dynamiccrop",
