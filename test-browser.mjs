@@ -105,7 +105,7 @@ tests['favoritter: gamle numre, fokus og flytning'] = async () => {
   const page = await open(undefined, '#favoritter', () => { if (!localStorage.pixguideFavoritter) localStorage.pixguide = '[5,48,150]'; });
   assert.deepEqual(await names(page), ['Readout', 'DynamicBackgroundExtraction · DBE', 'Workspaces']);
   await page.focus('[data-f="48"]'); await page.keyboard.press('Enter');
-  assert.equal(await page.evaluate(() => document.activeElement.dataset.f), '150');
+  assert.equal(await page.evaluate(() => favIds[document.activeElement.dataset.f]), 'workspaces');
   await nav(page, 1); await page.locator('[data-f="65"]').focus(); await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement.dataset.f), '65');
   await nav(page, 2); await page.click('#favLink');
@@ -121,12 +121,26 @@ tests['favoritter: gamle numre, fokus og flytning'] = async () => {
   await third.waitForFunction(() => /ingen favoritter/.test(document.querySelector('#favTools span').textContent));
 };
 
-tests['arbejdsgang og før/efter'] = async () => {
-  const page = await open(undefined, '#trin');
+tests['forløb pr. motiv og før/efter'] = async () => {
+  const page = await open(undefined, '#trin/planetarisk-hoo');
+  assert.equal(await page.inputValue('[data-pick=motiv]'), 'planetarisk');
+  assert.equal(await page.inputValue('[data-pick=kamera]'), 'mono');
   await page.click('#forward'); assert.match(await page.textContent('.work small'), /Trin 2/);
   await page.click('.tool'); await page.waitForSelector('dialog[open]'); await page.click('#close');
-  await page.waitForFunction(() => location.hash === '#trin');
+  await page.waitForFunction(() => location.hash === '#trin/planetarisk-hoo');
   assert.match(await page.textContent('.work small'), /Trin 2/);
+  await page.selectOption('[data-pick=kamera]', 'farve');
+  assert.equal(await page.evaluate(() => location.hash), '#trin/planetarisk-dual');
+  await page.selectOption('[data-pick=motiv]', 'moerk');
+  assert.equal(await page.evaluate(() => location.hash), '#trin/moerk-osc');
+  assert((await page.$$('.guides a')).length >= 3);
+  await page.selectOption('[data-pick=vaerktoej]', 'rc');
+  await page.click('.rail button:has-text("skarpere")');
+  assert.match(await page.textContent('.work article'), /Betalt modul/);
+  await page.reload(); assert.match(await page.textContent('.work article'), /Betalt modul/);
+  await page.click('.rail button:has-text("Stræk det")');
+  await page.click('.alts button:has-text("Generalized")'); await at(page, '#tilfoejelser/ghs');
+  await page.goBack(); await page.waitForSelector('.flow');
   await nav(page, 5); await page.click('#later'); await page.waitForTimeout(500);
   assert.match(await page.evaluate(() => location.hash), /^#visuel\//);
   assert(await page.$eval('#after', c => { const d = c.getContext('2d').getImageData(400, 300, 40, 40).data; return d.some((v, i) => i % 4 < 3 && v > 20); }), 'billedet er ikke tegnet');
@@ -137,7 +151,23 @@ tests['kun kendte menustier og henvisninger'] = async () => {
   const bad = await page.evaluate(() => {
     const bad = [], has = n => data.some(d => d[2].startsWith(n));
     examples.forEach(e => has(e[0]) || bad.push(e[0]));
-    for (let m = 0; m < 4; m++) for (let s = 0; s < 7; s++) for (let a = 0; a < 3; a++) stepsFor(m, s, a).forEach(t => has(t[1]) || bad.push(t[1]));
+    for (const m of motifs) {
+      if (!objectGuides[m.id]) bad.push('ingen guider: ' + m.id);
+      for (const k of ['farve', 'mono']) if (objectGuides[m.id].filter(g => g[3] === k || g[3] === 'begge').length < 3) bad.push('for få guider: ' + m.id + ' ' + k);
+      for (const f of m.filtre) for (const start of Object.keys(startsAt)) for (const v of Object.keys(toolsets)) {
+        const steps = stepsFor(m.id, f, start, v), where = [m.id, f, start, v].join('-');
+        if (steps.length < 5) bad.push(where + ' er for kort');
+        for (const t of steps) {
+          if (!favIds.includes(t.tool)) bad.push(where + ': ' + t.tool);
+          if (v === 'ind' && /xterminator/.test(t.tool)) bad.push(where + ' bruger betalt modul');
+          if (/undefined|null/.test([t.titel, t.tekst, t.forslag, t.kontrol].join())) bad.push(where + ': tom tekst i ' + t.titel);
+          for (const [navn, art, til] of t.alt) {
+            if (!badge[art]) bad.push(navn + ' mangler art');
+            if (til.startsWith('pack:') ? !packs.some(p => p.key === til.slice(5)) : !til.startsWith('https://') && !favIds.includes(til)) bad.push(where + ': ' + navn);
+          }
+        }
+      }
+    }
     Object.entries(packLinks).forEach(([k, v]) => { if (!packs.some(p => p.key === v)) bad.push(k); });
     data.forEach((d, i) => { if (!related(i).length) bad.push('ingen relaterede: ' + d[2]); });
     return bad;

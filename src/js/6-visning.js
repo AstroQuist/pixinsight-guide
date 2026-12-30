@@ -96,7 +96,7 @@ function go(hash){
 }
 function replaceRoute(hash){setState({depth:history.state?.depth||0},'#'+hash);route()}
 // Ny adresse uden ny historikpost, når man bladrer mellem eksempler.
-function keepRoute(hash){if(hashNow().startsWith('visuel')){setState(history.state,'#'+hash);shown=hashNow()}}
+function keepRoute(hash){if(/^(visuel|trin)/.test(hashNow())){setState(history.state,'#'+hash);shown=hashNow()}}
 function openView(hash){
  if(hashNow()!==hash)return go(hash);
  setState({depth:history.state?.depth||0});route();
@@ -126,6 +126,10 @@ function route(){
  if(next===4){
   if(mode!==4)backMode=mode;
   const i=examples.findIndex(e=>e[0].toLowerCase()===arg);if(i>=0)ex=i;
+ }
+ if(next===3&&arg){
+  const [motiv,filter]=arg.split('-');
+  if(motifs.some(m=>m.id===motiv)){trail.motiv=motiv;if(captures[filter])trail.filter=filter;fixTrail();saveTrail()}
  }
  mode=next;shown=hash;
  input.value=state.q||'';group.value=state.g||'';typeFilter=state.t||'';az=!!state.az;
