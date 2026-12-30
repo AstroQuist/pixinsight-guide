@@ -1,45 +1,150 @@
-const themes=['Galakse','Emissionståge','Mørk tåge','Smalbånd'],sources=['RGB · ASI2600MC Pro','LRGB · ASI294MM Pro','Dualband · ALP-T 5 nm','HOO · mono','SHO · mono','Seestar · bredbånd','Seestar · dualband'],starts=['Rå optagelser','Lineær stak','Allerede strakt RGB'];
-let choice=[0,0,1],memory={},persist=true;
-try{memory=JSON.parse(localStorage.piPaths||'{}');if(memory.last)choice=memory.last}catch{persist=false}
-function savePath(){memory.last=choice;try{localStorage.piPaths=JSON.stringify(memory)}catch{persist=false}}
-function stepsFor(m,s,a){
-const steps=[],add=(...args)=>steps.push(args),mono=[1,3,4].includes(s),dual=s===2||s===6,narrow=dual||s===3||s===4,lrgb=s===1,sea=s>=5;
-const filters=['RGB','L, R, G og B','RGB','Hα og OIII','SII, Hα og OIII','RGB','RGB'][s];
-if(a===0){
-add('Vælg de bedste enkeltbilleder','Blink','Gennemse én nat og ét filter ad gangen ved samme skærmstræk. Sortér kraftige skyer og spor efter rystelser fra.','Start ved 1:1 på stjernerne i midten og i to modsatte hjørner.','Enkeltstående satellitspor kan ofte fjernes under integrationen.');
-add('Kalibrér og stak','WeightedBatchPreprocessing',mono?'Gruppér efter filter og binning. Brug samme registreringsreference for alle filtre. Til ASI294MM skal darks passe til optagetilstand, temperatur, gain og eksponering.':'Kontrollér flats, darks og grupperingen i WBPP. Brug kun Debayer på rå CFA-data og kontrollér kameramønstret.',mono?'Debayer fra. Lav én master pr. filter.':'Start uden drizzle. Brug kameraets dokumenterede Bayer-mønster ved rå CFA.', 'Tjek at du har '+filters+' og at rejection-kortene ikke indeholder tydelige kopier af motivet.')}
-if(a!==2){
-add('Kontrollér din lineære stak','ScreenTransferFunction',(sea?'Åbn helst den lineære FITS-stak fra Seestar. Spring WBPP over. Hvis filen er rå CFA, skal den debayeres én gang. ':'Åbn '+filters+'. ')+(mono?'Kontrollér at kanalerne ligger præcist oven på hinanden. Brug StarAlignment ved behov.':'Undgå ny Debayer på et færdigt RGB-billede.'),'Brug Auto STF som midlertidig visning. Slå kanalernes sammenkædning til ved vurdering af RGB-farver.','Slå STF fra et øjeblik. Hvis du har fået en færdig strakt fil, så vælg den som udgangspunkt ovenfor.');
-add('Fjern ujævne kanter','DynamicCrop','Skær sorte kanter og områder med lav dækning væk.'+(mono?' Brug præcis samme beskæring på alle registrerede kanaler.':''),'Behold vinklen på 0°, hvis rotation ikke er nødvendig.','Se efter mørke kiler langs kanterne med STF slået til.');
-add('Tjek himmelkoordinaterne','ImageSolver','Kontrollér en eksisterende løsning med AnnotateImage. Kør kun ImageSolver, hvis løsningen mangler eller er forkert.',sea?'Brug koordinater og billedskala fra FITS-filen. Ved mosaikker kan du prøve BlindSolver med passende indeks.':'Brug effektiv brændvidde og pixelstørrelse efter binning. TSA-120 med 0,7× reducer er ca. 630 mm. RedCat 51 er 250 mm.','Katalogets stjerner skal passe både i centrum og ved kanten. Spring over hvis de næste trin ikke kræver koordinater.');
-add('Bevar det svage signal',dual?'MultiscaleGradientCorrection':'DynamicBackgroundExtraction',dual?'Hvis der er en gradient, og din version understøtter det, kan du prøve MGC med en passende himmelreference. Kontrollér først WCS og fluxkalibrering med SPFC. Alternativt kan du bruge DBE på tom himmel.':(m===2?'På fx LDN 1228 kan selv meget mørke områder være støv. Placér kun punkter på troværdig fri himmel. Hvis hele feltet er dækket, så undlad DBE eller brug en egnet ekstern reference.':'Placér DBE-punkter på tom himmel uden stjerner, '+(m===0?'galaksens svage yderarme eller halo.':'svag emission eller refleksionståge.'))+(mono?' Vurdér hvert filter separat.':''),dual?'Vælg Dual narrowband til Hα/OIII. Undlad ekstra korrektion, hvis WBPP allerede har fjernet gradienten.':'Vælg Subtraction ved tilført lys, behold baggrundsmodellen og arbejd på en kopi.','Hvis modellen indeholder genkendelig tåge eller galaksestruktur, så fortryd og justér. Spring trinnet over ved jævn baggrund.');
-if(lrgb)add('Byg farvebilledet','ChannelCombination','Saml de registrerede farvekanaler. Lad luminansen ligge separat.','Vælg RGB og tildel R → rød, G → grøn, B → blå.','Zoom ind på en lys stjerne. Farvekanterne skal falde sammen.');
-if(!narrow)add('Kalibrér farverne','SpectrophotometricColorCalibration','Brug et lineært RGB-billede med stjerner og gyldig himmelløsning. Vælg de faktiske filtre og sensorens følsomhed.','Start med Average Spiral Galaxy som hvidreference, hvis den findes. Undgå at neutralisere på støv eller tåge.','Kontrollér grafer og stjernefarver. Hvis filterdata mangler, så undlad at gætte på præcise profiler.');
-if(dual)add('Adskil signalet fra dit farvekamera','ChannelExtraction','Udtræk R, G og B. Brug rød som estimat for Hα. Sammenlign grøn og blå som mulige kilder til OIII.','Giv kanalerne navnene R, G og B. Afprøv (G+B)/2 i PixelMath som nyt gråtonebillede med navnet OIII.','Er B meget støjende, så sammenlign med G alene. Et dualbandfilter leverer ikke en separat SII-kanal.');
-if(narrow)add('Sammensæt '+(s===4?'SHO':'HOO'),'ChannelCombination','Saml dine registrerede signaler som RGB. Paletten viser fordelingen af emissionslinjer i valgte farver.',s===4?'Rød = SII, grøn = Hα, blå = OIII.':'Rød = '+(dual?'R (Hα-estimat)':'Hα')+', grøn = OIII, blå = OIII.','Undgå almindelig bredbåndskalibrering på den kunstige palet. Grøn i SHO kan være ægte brintsignal.');
-add('Dæmp kun synlig støj','MultiscaleLinearTransform','Gem en lineær XISF-kopi først. Sammenlign en preview med svag struktur og en med tom baggrund.','Som forsøg kan du aktivere Noise Reduction på lag 1 med Threshold 2,0 σ, Amount 0,35 og én iteration. Lad de øvrige lag være.','Hvis støv eller små stjerner forsvinder, så sænk Amount eller spring over.');
-add('Stræk billedet','HistogramTransformation','Slå STF fra. Træk mellemtonerne mod venstre i små trin.'+(lrgb?' Stræk L og RGB hver for sig, til deres lysfordeling er sammenlignelig.':''),'Lad sortpunkt og hvidpunkt stå ved 0 og 1. Afprøv en mellemtoneværdi på 0,25 på lineære data. Nulstil processen efter anvendelse og vurdér på ny.','Bevar plads til højlys og svagt signal. Gentag efter behov med en mildere justering mod 0,5.');
-if(lrgb)add('Læg luminansen på','LRGBCombination','Brug det strakte RGB-billede som mål, og vælg den tilsvarende strakte luminans som kilde.','Aktivér kun L. Start med standardindstillingerne for lyshed og farvemætning.','Hvis farverne bliver blege, så kontrollér især om L er strakt for hårdt.');
-}else add('Bevar den eksisterende behandling','ScreenTransferFunction','Åbn en kopi af dit allerede strakte RGB-billede. Spring kalibrering, stakning, SPCC og nyt grundstræk over.','Nulstil STF. Brug 1:1 til detaljer og tilpas derefter visningen til hele billedet.','Hvis billedet kun kan ses med STF, så undersøg om du faktisk har en lineær stak.');
-add(...[
-['Fremhæv galaksens støvbånd','LocalHistogramEqualization','Beskyt baggrund og stjerner med en blød maske. Prøv på et udsnit med både kerne og spiralarm.','Prøv Kernel Radius 64 px, Contrast Limit 1,5 og Amount 0,15. Sammenlign med 128 px på et stort motiv.','Kernen må ikke få en mørk ring. Udbrændte områder kræver kortere eksponeringer.'],
-['Få struktur i tågen','LocalHistogramEqualization','Beskyt tom himmel og klare stjerner med en maske. Sammenlign filamenter og mere diffus emission.','Prøv Kernel Radius 48 px, Contrast Limit 1,5 og Amount 0,12.','Hvis tågen ser grynet ud, så sænk styrken. Bevar de svage yderområder.'],
-['Løft støvet uden at lukke skyggerne','CurvesTransformation','Vælg en preview med både mørkt støv og svag baggrund. Prøv en meget lille justering af lysheden.','På RGB/K kan du prøve et punkt fra 0,25 til 0,27 og fastholde 0,5 ved 0,5. Justér efter hvor støvet faktisk ligger.','Sammenlign med originalen ved samme zoom. Støvet skal stadig have flere nuancer end sort.'],
-['Finjustér emissionsfarverne','CurvesTransformation','Beskyt stjernerne. Sammenlign farven med de oprindelige kanaler, før du fremhæver kontrasten mellem signalerne.','Prøv en svag justering på S-kurven for mætning fra 0,50 til 0,53.','Hold øje med små farvepletter i de svage områder. Fjern ikke automatisk grøn i SHO.']
-][m]);
-add('Gem master og delingskopi','Save As · XISF','Gem en strakt XISF-master. Opret en separat kopi til deling og konvertér den til sRGB.','Brug fx 16-bit TIFF til videre redigering eller JPEG i høj kvalitet til deling.','Åbn delingskopien uden STF. Sammenlign både farver og skygger med masteren.');
-return steps}
+// Forløb pr. motiv og kamera. Værktøjer er id'er fra kataloget, så knapper og links altid passer.
+const motifs=[
+ {id:'galakse',navn:'Galakse',filtre:['osc','lrgb','halrgb']},
+ {id:'emission',navn:'Emissionståge',filtre:['dual','osc','sho','hoo']},
+ {id:'planetarisk',navn:'Planetarisk tåge',filtre:['dual','osc','hoo','sho']},
+ {id:'moerk',navn:'Mørk tåge',filtre:['osc','lrgb']},
+ {id:'refleksion',navn:'Refleksionståge',filtre:['osc','lrgb']},
+ {id:'supernovarest',navn:'Supernovarest',filtre:['dual','hoo','sho']}];
+const captures={
+ osc:{kamera:'farve',navn:'Bredbånd (RGB)'},
+ dual:{kamera:'farve',navn:'Dualband (Hα og OIII)'},
+ lrgb:{kamera:'mono',navn:'LRGB'},
+ halrgb:{kamera:'mono',navn:'LRGB og Hα'},
+ hoo:{kamera:'mono',navn:'HOO (Hα, OIII)'},
+ sho:{kamera:'mono',navn:'SHO (SII, Hα, OIII)'}};
+const cameras={farve:'Farvekamera',mono:'Monokamera'},startsAt={raa:'Rå optagelser',stak:'Lineær stak',strakt:'Strakt billede'},toolsets={ind:'Kun gratis',rc:'Også betalte'};
+// Alternativer: [navn, art, mål]. Mål er et katalog-id, en tilføjelse som pack:key eller en adresse.
+const paid='betalt',free='gratis',built='indbygget';
+const RC={bxt:['BlurXTerminator',paid,'pack:rc'],nxt:['NoiseXTerminator',paid,'pack:rc'],sxt:['StarXTerminator',paid,'pack:rc']};
+
+let trail={motiv:'galakse',filter:'osc',start:'stak',vaerktoej:'ind',naaet:{}},persist=true;
+try{Object.assign(trail,JSON.parse(localStorage.pixguideTrin||'{}'))}catch{persist=false}
+function saveTrail(){try{localStorage.pixguideTrin=JSON.stringify(trail)}catch{persist=false}}
+function fixTrail(){
+ const m=motifs.find(x=>x.id===trail.motiv)||motifs[0];trail.motiv=m.id;
+ if(!m.filtre.includes(trail.filter))trail.filter=m.filtre.find(f=>captures[f].kamera===captures[trail.filter]?.kamera)||m.filtre[0];
+ if(!startsAt[trail.start])trail.start='stak';if(!toolsets[trail.vaerktoej])trail.vaerktoej='ind';
+ if(!trail.naaet||typeof trail.naaet!=='object')trail.naaet={};
+}
+
+function stepsFor(motiv,filter,start,vaerktoej){
+ const out=[],mono=captures[filter].kamera==='mono',smal=['dual','hoo','sho'].includes(filter),lum=filter==='lrgb'||filter==='halrgb',rc=vaerktoej==='rc';
+ const add=(titel,tool,tekst,forslag,kontrol,alt=[])=>out.push({titel,tool,tekst,forslag,kontrol,alt});
+ const stoev=motiv==='moerk'||motiv==='refleksion',lysKerne=['galakse','planetarisk'].includes(motiv)||motiv==='refleksion',filament=motiv==='supernovarest';
+ const maal={galakse:'galaksen',emission:'tågen',planetarisk:'den planetariske tåge',moerk:'støvet',refleksion:'refleksionstågen',supernovarest:'filamenterne'}[motiv];
+
+ if(start==='raa'){
+  add('Sortér optagelserne','imageanalysis','Fjern billeder med skyer, slørede stjerner og fejl i følgningen. Se dem først igennem med Blink, og brug derefter målingerne.','Sortér efter stjernestørrelse (FWHM), stjernernes form og signal. '+(mono?'Vurdér hvert filter for sig.':'Vurdér hver nat for sig.'),'Enkelte satellitspor må gerne blive. De fjernes normalt under stakningen.',[['Blink',built,'blink'],['SubframeSelector (ældre)',built,'subframeselector']]);
+  add('Kalibrér og stak','weightedbatchpreprocessing',mono?'WBPP laver én master pr. filter. Brug samme referencebillede til alle filtre.':'WBPP kalibrerer, omsætter farverne og stakker. Kontrollér, at kameraets Bayer-mønster er fundet rigtigt.','Slå Autocrop til. '+(motiv==='planetarisk'?'Små motiver har glæde af 2× drizzle, hvis du har mange billeder med dither.':'Drizzle er kun nødvendigt ved undersamplede billeder med dither.'),'Se rejection-kortene igennem. De må ikke vise en tydelig kopi af motivet.',[['FastBatchPreprocessing',built,'fastbatchpreprocessing']]);
+  if(motiv==='planetarisk')add('Stak korte optagelser for sig','imageintegration','En lys planetarisk kerne brænder let ud. Hvis du også har korte optagelser, så lav en særskilt master af dem.','Fx 10–60 sekunder til kernen og de lange til haloen.','Kontrollér i den lange master, om kernen er mættet. Er den ikke det, kan du springe over.');
+ }
+ if(start!=='strakt'){
+  add('Beskær kanterne','dynamiccrop','Fjern sorte og ujævne kanter. Både støjreduktion og stjernefjernelse kan lave fejl ved områder uden data.',mono?'Brug præcis samme beskæring på alle mastere.':'Skær kun det nødvendige væk.','Slå Auto STF til, og se efter mørke kiler langs kanterne.');
+  add('Find himmelkoordinaterne','imagesolver','Farvekalibrering og MGC skal vide, hvor billedet peger hen. Har WBPP allerede løst billedet, kan du springe over.','PixInsight 1.9.6 kan løse billedet uden at kende positionen (blind solving).','Kør AnnotateImage. Navnene skal passe med objekterne.',[['BlindSolver',built,'blindsolver']]);
+  if(lum)add('Saml R, G og B','channelcombination','Lav ét farvebillede af R, G og B. Hold luminansen'+(filter==='halrgb'?' og Hα':'')+' for sig selv.','RGB, med R, G og B i hver sin kanal.','Stjernerne må ikke have farvede kanter.');
+  if(motiv==='planetarisk'&&mono)add('Kombinér korte og lange optagelser','hdrcomposition','Har du både korte og lange mastere, så saml dem, mens de er lineære. Så får du detaljer i både kerne og halo.','Gør det for hvert filter. Spring over, hvis kernen ikke er mættet.','Der må ikke være en synlig kant om kernen.');
+
+  if(stoev||filament||motiv==='emission')add('Fjern gradienter uden at fjerne signal','multiscalegradientcorrection',(stoev?'Støvet fylder ofte hele billedet, så der er ingen tom himmel at måle på.':'Når tågen fylder billedet, er der ofte ingen tom himmel at måle på.')+' MGC sammenligner med en himmelreference i stedet. Kør SPFC først.',(filter==='dual'?'Vælg Dual narrowband. ':'')+'Kræver MARS-data, og at dit område er dækket.'+(mono&&smal?' Behandl hvert filter for sig.':''),'Kig på gradientmodellen. Ligner den '+maal+', så fortryd. Har WBPP allerede rettet gradienten, skal du ikke gøre det igen.',[['SPFC (køres først)',built,'spectrophotometricfluxcalibration'],['DBE med få punkter',built,'dynamicbackgroundextraction'],['GradientCorrection',built,'gradientcorrection']]);
+  else add('Fjern gradienter','dynamicbackgroundextraction','Sæt cirka et dusin punkter på tom himmel. Hold dem væk fra '+(motiv==='galakse'?'galaksens svage yderarme og halo':'tågens svage ydre halo')+' og fra klare stjerner.'+(mono?' Genbrug de samme punkter på alle mastere.':''),'Vælg Subtraction. Start med Tolerance 1, og gå mod 2, hvis punkter bliver afvist.','Kig på baggrundsmodellen. Den skal være jævn og uden spor af motivet.',[['GradientCorrection',built,'gradientcorrection'],['MGC med MARS-data',built,'multiscalegradientcorrection']]);
+
+  if(!smal)add('Kalibrér farverne','spectrophotometriccolorcalibration','SPCC bruger stjernernes kendte farver. Vælg '+(mono?'dine rigtige filtre og sensoren':'dit kamera og eventuelle filter')+'.',motiv==='galakse'?'Average Spiral Galaxy som hvidreference.':'Average Spiral Galaxy er et godt udgangspunkt. Vælg selv et baggrundsudsnit'+(stoev?' i det mørkeste område uden støv.':'.'),'Stjernerne skal gå fra blå over hvid til orange. '+(stoev?'Støvet må gerne være brunligt.':'Baggrunden skal være neutral.'));
+  if(filter==='dual'){
+   add('Del i Hα og OIII','channelextraction','Dualbandfilteret lægger Hα i rød og OIII i grøn og blå. Træk kanalerne ud, og lav OIII af grøn og blå.','PixelMath: Hα = R. OIII = (G+B)/2. Er blå meget støjende, så prøv G alene.','Sammenlign Hα og OIII. De skal vise forskellige strukturer. Du får ikke SII uden et ekstra filter.',[['NB Extract',free,'https://www.lighthousesuite.org/'],['DBXtract',free,'pack:db'],['PixelMath',built,'pixelmath']]);
+  }
+  if(smal)add('Saml farvepaletten','channelcombination',filter==='sho'?'Læg SII i rød, Hα i grøn og OIII i blå. Det er udgangspunktet for Hubble-paletten.':'Læg Hα i rød og OIII i både grøn og blå.','Gem de enkelte kanaler, så du altid kan sammenligne.','SHO ser ofte meget grøn ud her. Det retter du i et senere trin. Brug ikke almindelig SPCC på den kunstige palet.'.replace(filter==='sho'?'':'SHO ser ofte meget grøn ud her. Det retter du i et senere trin. ',''));
+
+  const skarp=filament?'Hold skarpheden på 0,50–0,60. Hårde filamenter bliver let overbehandlet.':motiv==='galakse'?'Sharpen Nonstellar 0,70–0,90. Hold øje med ringe om kernen.':stoev?'Blødt støv kan tåle 0,90.':'Start ved 0,50–0,90, og sammenlign med originalen.';
+  if(rc)add('Ret stjernerne og gør billedet skarpere','blurxterminator','Kør først Correct Only på det lineære billede. Kør derefter igen med skarphed. '+(lum?'Behandl både L og RGB.':''),skarp+' Automatic PSF slået til.','Zoom til 1:1. Falske tråde eller ringe betyder, at værdien er for høj.',[['Deconvolution',built,'deconvolution']]);
+  else if(motiv!=='moerk')add('Gør billedet skarpere (kan springes over)','deconvolution','Mål stjernerne med DynamicPSF, og brug målingen i Deconvolution på '+(lum?'den lineære luminans':'det lineære billede')+'. Det kræver et godt signal og en maske.','Få iterationer, fx 10–20, og beskyt baggrund og klare stjerner.','Spring over, hvis der kommer mørke ringe om stjernerne. Den betalte BlurXTerminator er langt nemmere.',[['DynamicPSF',built,'dynamicpsf'],RC.bxt]);
+
+  add('Dæmp støjen, mens billedet er lineært',rc?'noisexterminator':'mldenoise',(rc?'NoiseXTerminator virker både før og efter strækket.':'MLDenoise er indbygget og har fået en ny model i december 2026. Den virker bedst på lineære billeder.')+(lum?' Behandl både L og RGB.':''),rc?'Start med omkring 0,90 på fin støj og lavt på grov støj.':'Beskær kanterne først, og hent den nyeste model med Check for Updates.','Svage strukturer kan være opfundet af modellen. Tro kun på detaljer, der også ses i det ubehandlede billede.',rc?[['MLDenoise',built,'mldenoise'],['DeepSNR',free,'pack:deep']]:[RC.nxt,['DeepSNR',free,'pack:deep'],['MultiscaleTGVDenoise',built,'multiscaletgvdenoise']]);
+
+  add('Skil stjerner og motiv ad',rc?'starxterminator':'mlstarextraction',(rc?'Lav både et stjerneløst billede og et stjernebillede.':'MLStarExtraction er indbygget og lavet til lineære billeder. Kør den efter gradient og farver, men før strækket.')+(motiv==='galakse'?' Små galakser og lyse Hα-områder kan blive taget for stjerner.':''),(rc?'Slå Unscreen fra, når billedet er lineært. ':'Gem stjernebilledet. ')+(smal?'De flotteste stjernefarver får du fra en kort RGB-serie. Har du en, så brug dens stjerner.':''),'Se stjernebilledet igennem. Ligger der dele af '+maal+' i det, så behandl uden stjernefjernelse.',rc?[['MLStarExtraction',built,'mlstarextraction'],['StarNet2',free,'pack:sn']]:[RC.sxt,['StarNet2',free,'pack:sn']]);
+
+  if(smal)add('Afbalancér farverne i smalbånd','linearfit','Hα er næsten altid stærkest. Det nemmeste valg er det gratis modul NarrowbandNormalization, som løfter OIII'+(filter==='sho'?' og SII':'')+' direkte på farvebilledet. Vil du kun bruge indbyggede værktøjer, så tilpas de enkelte kanaler med LinearFit, og saml dem igen.',filter==='sho'?'I NarrowbandNormalization: palet SHO, OIII- og SII-boost omkring 1,2 og SCNR omkring 0,9.':'I NarrowbandNormalization: palet HOO, og løft OIII gradvist.','Sammenlign med OIII-kanalen alene. Du må ikke løfte ren støj.',[['NarrowbandNormalization',free,'pack:nbn'],['PixelMath',built,'pixelmath'],['Foraxx-palet',free,'pack:foraxx']]);
+  if(filter==='halrgb')add('Find den rene Hα','pixelmath','Hα-filteret fanger også almindeligt stjernelys. Træk det røde signal fra, så kun de lyserøde stjernedannende områder bliver tilbage.','Scripts gør det nemmest. I PixelMath: Ha - k*(R - med(R)), hvor k justeres, til galaksekernen forsvinder.','Kernen skal være næsten væk. Ellers bliver hele galaksen rødlig.',[['Automatic Continuum Subtraction',free,'pack:seti'],['Continuum Subtraction',free,'pack:toolbox']]);
+
+  if(lysKerne)add('Dæmp den lyse kerne før strækket','hdrmultiscaletransform','Nyt i build 1727: HDRMultiscaleTransform har valget Linear og kan bruges, før billedet strækkes. Så brænder kernen ikke ud.',motiv==='planetarisk'?'Slå Linear til, og prøv 5–7 lag på det stjerneløse billede.':'Slå Linear til, og start med 7 lag.','Kernen skal have detaljer, men stadig være det lyseste. En grå, flad kerne er for meget.',[['HDRComposition af korte og lange',built,'hdrcomposition']]);
+
+  const straek={galakse:'Hæv Dynamic Range Compression, hvis kernen er lys. Target Background omkring 0,10–0,20.',emission:'Dynamic Range Compression 0 og Target Background 0,10–0,20.',planetarisk:'Stræk forsigtigt. Den ydre halo løftes for sig i næste trin.',moerk:'Hold baggrunden lysere end normalt, så støvet får plads under den. Prøv Target Background 0,15–0,25.',refleksion:'Target Background 0,12–0,20. Hold farvemætningen lav nu, og øg den senere.',supernovarest:'Dynamic Range Compression 0. Target Background omkring 0,10–0,15 giver filamenterne kontrast.'}[motiv];
+  add('Stræk '+(lum?'L og RGB hver for sig':'det stjerneløse billede'),'multiscaleadaptivestretch','MultiscaleAdaptiveStretch er PixInsights nyere strækværktøj og et godt førstevalg. Slå skærmstrækket (STF) fra først.',straek,'Histogrammet må ikke være klippet i skyggerne. Gem en kopi, før du går videre.',[['GeneralizedHyperbolicStretch',free,'pack:ghs'],['Statistical Stretch',free,'pack:seti'],['HistogramTransformation',built,'histogramtransformation']]);
+  if(motiv==='planetarisk')add('Løft den svage ydre halo','rangeselection','Lav en maske, der beskytter den lyse kerne. Løft derefter kun de svage ydre dele'+(smal?', især i OIII':'')+' med CurvesTransformation.','Blød masken godt op, så overgangen ikke kan ses.','Sammenlign med den lineære master. Haloen skal kunne anes der også.',[['CurvesTransformation',built,'curvestransformation'],['GeneralizedHyperbolicStretch',free,'pack:ghs']]);
+ }else{
+  add('Begynd med en kopi','duplicate-image','Åbn en kopi af det strakte billede. Trinene til lineære billeder er sprunget over, fordi de ikke passer til et strakt billede.','Vil du have det bedste resultat, så find den lineære stak frem og vælg den ovenfor.','Nulstil STF, så du ser billedet, som det er.');
+  add('Dæmp støj, hvis det er nødvendigt',rc?'noisexterminator':'mldenoise','Støjværktøjerne kan også bruges på strakte billeder, selv om de virker bedst på lineære. Spring over, hvis billedet allerede er støjdæmpet.','Brug lav styrke.','Sammenlign svage detaljer med originalen ved 1:1. Støv og tåge må ikke komme til at se voksagtige ud.',rc?[['MLDenoise',built,'mldenoise']]:[RC.nxt,['MultiscaleLinearTransform',built,'multiscalelineartransform']]);
+ }
+
+ const kontrast={
+  galakse:['Fremhæv støvbånd og spiralarme','Beskyt baggrunden med en maske.','LHE: Kernel Radius 36–50, Contrast Limit 2,0 og Amount omkring 0,16–0,20.','Kernen må ikke få en mørk ring.'],
+  emission:['Giv tågen struktur','Arbejd på det stjerneløse billede. Brug gerne en farvemaske, så kun de lyse gasområder påvirkes.','LHE: først Kernel Radius 64 med Amount op til 0,4 gennem en maske, derefter 216 med cirka 0,3.','Se efter grynet struktur i de svage områder. Så er styrken for høj.'],
+  planetarisk:['Fremhæv skaller og tråde','Arbejd kun på selve tågen med en maske.','LHE: Kernel Radius 64, Contrast Limit 2,0 og Amount 0,2–0,4. Mindre radius til små tåger.','Skallerne skal være tydelige uden lyse rande.'],
+  moerk:['Få støvet til at træde frem','Brug en stor skala. Det er formen på støvet, der skal frem, ikke små detaljer.','LHE: Kernel Radius omkring 230, Contrast Limit 2,0 og Amount 0,25.','De mørkeste dele må ikke blive helt sorte. Der er stadig støv i dem.'],
+  refleksion:['Giv støv og blå tåge dybde','Brug en stor skala til støvet og en mindre til det blå område om stjernen.','LHE: Kernel Radius omkring 230 og Amount 0,25 til støvet.','Overgangen mellem den blå tåge og støvet skal være blød.'],
+  supernovarest:['Gør filamenterne tydelige','Arbejd på det stjerneløse billede med en maske om filamenterne.','LHE: Kernel Radius 48–64, Contrast Limit 2,0 og Amount omkring 0,2.','Filamenterne må ikke få mørke kanter.']}[motiv];
+ add(kontrast[0],'localcontrasttransformation','LocalContrastTransformation er helt nyt i build 1727 og giver lokal kontrast uden ringe om stjerner. '+kontrast[1],'Start svagt, og brug realtidsvisningen. Har du en ældre version, så brug '+kontrast[2],kontrast[3],[['LocalHistogramEqualization (LHE)',built,'localhistogramequalization'],['HDRMultiscaleTransform',built,'hdrmultiscaletransform']]);
+
+ const farve={galakse:'Øg mætningen lidt. Kernen er gullig, armene blålige og stjernedannende områder lyserøde.',emission:smal?'Brug en varm og en kold farvemaske, og justér hver farve for sig med CurvesTransformation.':'Hα er rød. Øg mætningen i små trin, og undgå at alt bliver ensfarvet rødt.',planetarisk:'OIII er blågrøn og Hα rød. Bevar forskellen mellem den indre og ydre del.',moerk:'Støvet er brunt og gråligt. Løft mætningen forsigtigt gennem en maske for de varme farver.',refleksion:'Brug en maske for de kolde farver til det blå og en for de varme til støvet.',supernovarest:'Hold de røde og blågrønne filamenter adskilt med hver sin farvemaske.'}[motiv];
+ add('Finjustér farverne','curvestransformation',farve,'Brug S-kurven til mætning. Små ryk på 0,02–0,05 ad gangen.',filter==='sho'?'Fjern kun grøn med måde. En del af den er ægte Hα.':'Baggrunden skal stadig være næsten neutral.',[['ColourMask',free,'pack:mask'],['ColorSaturation',built,'colorsaturation'],['SCNR',built,'scnr']]);
+ if(motiv==='moerk'||motiv==='galakse')add('Forstærk de mørke bånd','darkstructureenhance','Et lille script, der gør mørke støvbånd lidt mørkere. Brug det med måde.','Start med Amount omkring 0,2–0,3.','Støvbåndene skal have dybde og må ikke se malede ud.');
+
+ if(start!=='strakt'){
+  if(lum)add('Læg luminansen på farverne','lrgbcombination','L giver detaljerne, og RGB giver farverne. Begge skal være strakte og stjerneløse.','Vælg kun L, og brug den på RGB-billedet. L og RGB skal have nogenlunde samme lysstyrke.','Bliver farverne blege, er L strakt for hårdt i forhold til RGB.');
+  if(filter==='halrgb')add('Tilføj Hα til galaksen','pixelmath','Bland den rene Hα ind i farvebilledet, så stjernedannende områder lyser op.','Læg den kun til den røde kanal, fx R + 0,3*Ha, på det strakte billede. Start med et lille bidrag.','Kernen og stjernerne må ikke blive røde.',[['NBColourMapper',free,'pack:nbcm'],['Combine Ha with RGB',free,'pack:toolbox'],['NBRGBCombination',free,'nbrgbcombination']]);
+  add('Stræk stjernerne og læg dem på igen','pixelmath','Stræk stjernebilledet for sig, og mindre end motivet. Læg det derefter oven på det færdige stjerneløse billede.','PixelMath: ~(~stjerneloes*~stjerner), med navnene på dine to billeder. Slå Rescale result fra.',motiv==='moerk'?'Tætte stjernefelter kan overdøve støvet. Prøv svagere stjerner.':'Stjernerne skal have farve og må ikke dominere.',[['Star Stretch',free,'pack:seti'],['ImageBlend',free,'https://cosmicphotons.com/scripts/'],['ArcsinhStretch',built,'arcsinhstretch']]);
+  if(motiv==='planetarisk'||filament)add('Fjern haloer om klare stjerner (ved behov)','starhaloreducer','OIII-filtre giver ofte ringe om klare stjerner. Ret kun de stjerner, der forstyrrer.','Arbejd på en kopi af stjernebilledet, eller ret haloen i den lineære OIII-kanal med HalolessAI.','Der må ikke være mørke huller efter haloen.',[['HalolessAI',paid,'https://www.lighthousesuite.org/'],['Halo-B-Gon',free,'pack:seti']]);
+ }
+ add('Gem master og delingskopi','save-as-xisf','Gem en XISF-master og et projekt, så du kan vende tilbage. Lav derefter en kopi til deling.','16-bit TIFF til videre redigering og JPEG i sRGB til deling.','Åbn kopien uden for PixInsight, og se efter farver og for mørke skygger.',[['TIFF, PNG og JPEG',built,'save-as-tiff-png-jpeg'],['Save Project',built,'save-project']]);
+ return out;
+}
+
+const guideLinks=()=>[...Object.values(objectGuides).flat().map(g=>g[1]),...newsGuides.map(g=>g[1])];
+const trailHash=()=>'trin/'+trail.motiv+'-'+trail.filter;
+const badge={betalt:'Betalt',gratis:'Gratis tilføjelse',indbygget:'Indbygget'};
+const months=['jan.','feb.','marts','april','maj','juni','juli','aug.','sep.','okt.','nov.','dec.'];
+const when=d=>d?months[+d.slice(5)-1]+' '+d.slice(0,4):'dato ikke oplyst';
+
 function workflow(){
-let [m,s,a]=choice,key=choice.join('-'),steps=stepsFor(m,s,a),n=memory[key]||0,total=steps.length,end=n===total;
-const opts=(arr,v,allow)=>arr.map((t,i)=>allow(i)?'<option value="'+i+'" '+(v===i?'selected':'')+'>'+t+'</option>':'').join('');
-let allowed=i=>m===3?[2,3,4,6].includes(i):m===1||[0,1,5].includes(i);
-$('strong').textContent='Vælg dit udgangspunkt';
-list.innerHTML='<div class="flow"><div class="choices">'+[themes,sources,starts].map((arr,j)=>'<label>'+['Motiv','Optagelse','Start med'][j]+'<select>'+opts(arr,choice[j],i=>j===1?allowed(i):j===2&&s>=5?i!==0:true)+'</select></label>').join('')+'</div><div class="progress"><span>'+n+' af '+total+' trin gennemgået</span><progress max="'+total+'" value="'+n+'"></progress></div><div class="work"><article tabindex="-1">'+(end?'<small>Gennemført</small><h2>Din arbejdsgang er færdig</h2><p>Du kan gå tilbage til et trin, eller vælge et nyt motiv ovenfor.</p>':'<small>Trin '+(n+1)+' af '+total+'</small><h2>'+steps[n][0]+'</h2><button class="tool">'+steps[n][1]+' '+icon(4)+'</button><p>'+steps[n][2]+'</p><aside><b>Forslag til start</b>'+steps[n][3]+'</aside><h3>Kontrollér resultatet</h3><p>'+steps[n][4]+'</p>')+'<div class="row"><button id="prev" '+(!n?'disabled':'')+'>Tilbage</button><button id="forward">'+(end?'Start forfra':n===total-1?'Afslut':'Næste trin')+'</button></div></article><div class="rail">'+steps.map((d,i)=>'<button data-step="'+i+'" class="'+(i===n?'current':'')+'"><b>'+(i<n?'✓':i+1)+'</b>'+d[0]+'</button>').join('')+'</div></div><p>'+(persist?'Din placering gemmes i denne browser for hver kombination.':'Lagring er slået fra. Din placering huskes kun i denne fane.')+' Brug tallene som forsøg på en kopi. Spring over, hvis billedet ikke har gavn af trinnet.</p></div>';
-list.querySelectorAll('select').forEach((el,j)=>el.onchange=()=>{choice[j]=+el.value;if(j===0&&!(choice[0]===3?[2,3,4,6].includes(s):choice[0]===1||[0,1,5].includes(s)))choice[1]=choice[0]===3?2:0;if(choice[1]>=5&&!choice[2])choice[2]=1;savePath();workflow()});
-function move(i){memory[key]=i;savePath();workflow();$('.work article').focus({preventScroll:true});$('.progress').scrollIntoView({block:'start'})}
-$('#prev').onclick=()=>move(n-1);$('#forward').onclick=()=>move(end?0:n+1);
-list.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>move(+b.dataset.step));
-if(!end){let idx=examples.findIndex(e=>steps[n][1]===e[0]);if(idx>=0){$('.work aside').insertAdjacentHTML('beforebegin','<button id="see">Se før og efter →</button>');$('#see').onclick=()=>enterVisual(idx)}}
-if(!end)$('.tool').onclick=()=>openItem(data.findIndex(d=>d[2].startsWith(steps[n][1])))}
+ fixTrail();
+ const {motiv,filter,start,vaerktoej}=trail,m=motifs.find(x=>x.id===motiv),kamera=captures[filter].kamera;
+ const steps=stepsFor(motiv,filter,start,vaerktoej),key=[motiv,filter,start,vaerktoej].join('-'),total=steps.length,n=Math.min(Math.max(+trail.naaet[key]||0,0),total),end=n===total,s=steps[n];
+ const i=end?-1:favIds.indexOf(s.tool),pro=!end&&/xterminator/.test(s.tool),extraScript=!end&&!pro&&data[i][0]==='Tilføjelse';
+ const pick=(name,label,options,value)=>'<label>'+label+'<select data-pick="'+name+'">'+options.map(([v,t])=>'<option value="'+v+'"'+(v===value?' selected':'')+'>'+t+'</option>').join('')+'</select></label>';
+ const kameraer=Object.entries(cameras).filter(([k])=>m.filtre.some(f=>captures[f].kamera===k));
+ const guides=objectGuides[motiv].filter(g=>g[3]==='begge'||g[3]===kamera);
+ $('strong').textContent=m.navn+' · '+cameras[kamera].toLowerCase();
+ list.innerHTML='<div class="flow"><div class="choices">'
+  +pick('motiv','Motiv',motifs.map(x=>[x.id,x.navn]),motiv)+pick('kamera','Kamera',kameraer,kamera)
+  +pick('filter','Filtre',m.filtre.filter(f=>captures[f].kamera===kamera).map(f=>[f,captures[f].navn]),filter)
+  +pick('start','Start med',Object.entries(startsAt),start)+pick('vaerktoej','Moduler',Object.entries(toolsets),vaerktoej)
+  +'</div><div class="progress"><span>'+n+' af '+total+' trin gennemgået</span><progress max="'+total+'" value="'+n+'" aria-label="Fremdrift"></progress></div><div class="work"><article tabindex="-1">'
+  +(end?'<small>Gennemført</small><h2>Dit billede er færdigt</h2><p>Du kan gå tilbage til et trin eller vælge et nyt motiv ovenfor.</p>'
+   :'<small>Trin '+(n+1)+' af '+total+'</small><h2>'+s.titel+'</h2><button class="tool">'+breakable(baseName(i))+' '+icon(4)+'</button>'+(pro?'<span class="art betalt">Betalt modul fra RC Astro</span>':extraScript?'<span class="art gratis">Ekstra script</span>':'')
+   +'<p>'+s.tekst+'</p><aside><b>Forslag til start</b>'+s.forslag+'</aside><h3>Kontrollér resultatet</h3><p>'+s.kontrol+'</p>'
+   +(s.alt.length?'<h3>Andre værktøjer</h3><div class="alts">'+s.alt.map((a,j)=>'<button data-alt="'+j+'">'+a[0]+'<span class="art '+a[1]+'">'+badge[a[1]]+'</span></button>').join('')+'</div>':''))
+  +'<div class="row"><button id="prev"'+(n?'':' disabled')+'>Tilbage</button><button id="forward">'+(end?'Start forfra':n===total-1?'Afslut':'Næste trin')+'</button></div></article><div class="rail">'
+  +steps.map((d,j)=>'<button data-step="'+j+'" class="'+(j===n?'current':'')+'"'+(j===n?' aria-current="step"':'')+'><b>'+(j<n?'✓':j+1)+'</b>'+d.titel+'</button>').join('')+'</div></div>'
+  +'<h2 class="gh">De bedste vejledninger · '+m.navn.toLowerCase()+'</h2><p class="gn">Udvalgt '+guidesChecked+' til '+cameras[kamera].toLowerCase()+'. De fleste er på engelsk. Nogle bruger betalte moduler.</p><div class="guides">'
+  +guides.map(g=>'<a href="'+g[1]+'" target="_blank" rel="noopener"><small>'+(g[2]==='video'?'Video':'Artikel')+' · '+when(g[4])+'</small><b>'+g[0]+'</b><span>'+g[5]+'</span></a>').join('')+'</div>'
+  +'<details class="news"><summary><h2>Nyt i PixInsight siden sidste år</h2></summary><ul><li><b>Stræk:</b> MultiscaleAdaptiveStretch er et nyt førstevalg.</li><li><b>Støj:</b> MLDenoise er indbygget og fik ny model i december 2026.</li><li><b>Stjerner:</b> MLStarExtraction er indbygget. Den første model fik kritik, så brug den nyeste (v517).</li><li><b>Lyse kerner:</b> HDRMultiscaleTransform kan nu bruges på lineære billeder.</li><li><b>Lokal kontrast:</b> LocalContrastTransformation er helt ny.</li><li><b>Gradienter:</b> MGC kan nu rette dualbandbilleder fra farvekamera.</li></ul><p>Trinene er skrevet til PixInsight 1.9.6 build 1727 fra december 2026. Hent den og de nye modeller, før du begynder.</p><div class="pref">'+newsGuides.map(g=>'<a href="'+g[1]+'" target="_blank" rel="noopener">'+g[0]+'</a>').join('')+'</div></details>'
+  +'<p>'+(persist?'Din placering gemmes i denne browser.':'Lagring er slået fra. Din placering huskes kun i denne fane.')+' Tallene er udgangspunkter. Prøv dem på en kopi, og spring et trin over, hvis billedet ikke bliver bedre.</p></div>';
+
+ list.querySelectorAll('[data-pick]').forEach(el=>el.onchange=()=>{
+  const name=el.dataset.pick;
+  if(name==='kamera')trail.filter=m.filtre.find(f=>captures[f].kamera===el.value);else trail[name]=el.value;
+  fixTrail();saveTrail();keepRoute(trailHash());workflow();list.querySelector('[data-pick="'+name+'"]').focus();
+ });
+ const move=to=>{trail.naaet[key]=to;saveTrail();workflow();$('.work article').focus({preventScroll:true});$('.progress').scrollIntoView({block:'start'})};
+ $('#prev').onclick=()=>move(n-1);$('#forward').onclick=()=>move(end?0:n+1);
+ list.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>move(+b.dataset.step));
+ if(end)return;
+ $('.tool').onclick=()=>openItem(i);
+ list.querySelectorAll('[data-alt]').forEach(b=>b.onclick=()=>{
+  const to=s.alt[+b.dataset.alt][2];
+  to.startsWith('pack:')?go('tilfoejelser/'+to.slice(5)):to.startsWith('http')?window.open(to,'_blank','noopener'):openItem(favIds.indexOf(to));
+ });
+ const ex=examples.findIndex(e=>baseName(i)===e[0]);
+ if(ex>=0){$('.work aside').insertAdjacentHTML('beforebegin','<button id="see">Se før og efter →</button>');$('#see').onclick=()=>enterVisual(ex)}
+}
 
 $('#startflow').onclick=()=>openView('trin');

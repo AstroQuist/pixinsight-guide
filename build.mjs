@@ -24,6 +24,7 @@ let script = 'const [data,guides,refs]=' + literal(data) + ';\n'
   'js/1-grundlag.js',
   'js/1a-soegning.js',
   'js/1b-opslag.js',
+  'data/objektguider.js',
   'js/2-trin-for-trin.js',
   'js/3-foer-efter-eksempler.js',
   'js/4-foer-efter.js',
