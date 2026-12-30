@@ -8,6 +8,7 @@ const objectGuides={
   ['M51 med Hα og LRGB','https://www.youtube.com/watch?v=FXKmnJLW8hk','video','mono','2025-07','Fuldt HaLRGB-forløb i PixInsight.'],
   ['M31 fra bunden','https://www.youtube.com/watch?v=AXPzTjWtVvA','video','begge','','Næsten to timers gennemgang fra holdet bag Lighthouse.'],
   ['OSC Processing Workflow · Galaxies','https://www.youtube.com/watch?v=WuUSyD9Gtek','video','farve','2024-04','Ældre, men målrettet farvekamera. Brug de nyere værktøjer fra trinene her.'],
+  ['MultiscaleAdaptiveStretch forklaret','https://www.youtube.com/watch?v=ljqHHCXpWh4','video','begge','','Om det nyere strækværktøj, som trinene bruger.'],
   ['Hα-udtræk til M31 og M33','https://www.youtube.com/watch?v=m1rGPlA389E','video','farve','2026-03','Kontinuumsubtraktion med Seestar-data.']],
  emission:[
   ['OSC Hubble Palette med dualbandfiltre','https://www.youtube.com/watch?v=t_hU3cHkKHI','video','farve','2025-09','SHO med farvekamera og to dualbandfiltre.'],
@@ -40,10 +41,3 @@ const objectGuides={
   ['OSC Hubble Palette med dualbandfiltre','https://www.youtube.com/watch?v=t_hU3cHkKHI','video','farve','2025-09','SHO med farvekamera og to dualbandfiltre.'],
   ['Sådan fjerner du OIII-haloer','https://www.youtube.com/watch?v=42i8v1PYyio','video','mono','2026-01','Haloer om klare stjerner i smalbånd.']]
 };
-const newsGuides=[
- ['Officielt: PixInsight 1.9.6 build 1727','https://pixinsight.net/dev/index.php?articles/pixinsight-1-9-6-build-1727-released.38/'],
- ['Officielt: MLDenoise v58.1','https://pixinsight.net/dev/index.php?articles/mldenoise-v58-1.37/'],
- ['Officielt: MLStarExtraction v517','https://pixinsight.net/dev/index.php?articles/mlstarextraction-v517.39/'],
- ['Gennemgang af build 1727','https://scopetrader.com/pixinsight-1.9.6-build-1727/'],
- ['Video: MultiscaleAdaptiveStretch','https://www.youtube.com/watch?v=ljqHHCXpWh4']
-];

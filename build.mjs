@@ -30,6 +30,8 @@ let script = 'const [data,guides,refs]=' + literal(data) + ';\n'
   'js/4-foer-efter.js',
   'data/tilfoejelser.js',
   'js/5-tilfoejelser.js',
+  'data/nyheder.js',
+  'js/5a-nyt.js',
   'js/6-visning.js',
 ].map(text).join('');
 const rosette = readFileSync(new URL('src/filer/rosette.webp', import.meta.url)).toString('base64');

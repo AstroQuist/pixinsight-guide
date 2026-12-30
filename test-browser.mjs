@@ -146,6 +146,24 @@ tests['forløb pr. motiv og før/efter'] = async () => {
   assert(await page.$eval('#after', c => { const d = c.getContext('2d').getImageData(400, 300, 40, 40).data; return d.some((v, i) => i % 4 < 3 && v > 20); }), 'billedet er ikke tegnet');
 };
 
+tests['nyheder'] = async () => {
+  const page = await open(undefined, '#nyt');
+  assert.match(await page.textContent('.nbuild[open] h2'), /Nyeste/);
+  await page.click('.nitem [data-tool=localcontrasttransformation]'); await page.waitForSelector('dialog[open]');
+  await page.click('#close'); await page.waitForFunction(() => location.hash === '#nyt');
+  await page.click('[data-area=himmel]');
+  assert.deepEqual(await page.$$eval('.nitem small', e => [...new Set(e.map(x => x.textContent))]), ['Koordinater og måling']);
+  const old = await open(undefined, '#nyt/1713');
+  assert.equal(await old.$eval('.nbuild[open]', d => d.dataset.build), '1713');
+  const bad = await page.evaluate(() => {
+    const bad = [], builds = news.map(b => +b.build);
+    if (String(builds) !== String([...builds].sort((a, b) => b - a))) bad.push('nyeste build skal stå øverst');
+    for (const b of news) for (const [area, titel, hvad, trin, , id] of b.punkter) if (!newsAreas[area] || !titel || !hvad || !Array.isArray(trin) || id && !favIds.includes(id)) bad.push(b.build + ': ' + titel);
+    return bad;
+  });
+  assert.deepEqual(bad, []);
+};
+
 tests['kun kendte menustier og henvisninger'] = async () => {
   const page = await open();
   const bad = await page.evaluate(() => {
@@ -179,8 +197,8 @@ for (const [size, label] of [[{width: 1280, height: 900}, 'computer'], [mobile, 
   tests['tilgængelighed og bredde · ' + label] = async () => {
     const page = await open(size);
     await page.evaluate(axe);
-    for (let n = 1; n <= 7; n++) {
-      if (n < 7) await nav(page, n);
+    for (let n = 1; n <= 8; n++) {
+      if (n < 8) await nav(page, n);
       else { await nav(page, 1); await page.fill('.search input', 'dbe'); await page.click('section .read'); }
       await page.waitForTimeout(450);
       const found = await page.evaluate(async () => (await axe.run()).violations.map(v => v.id + ': ' + v.nodes[0].html.slice(0, 120)));
