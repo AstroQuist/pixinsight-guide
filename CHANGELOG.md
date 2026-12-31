@@ -1,5 +1,11 @@
 # Ændringer
 
+## 1.5.0 · 30. december 2026
+
+Nyt menupunkt: Nyt i PixInsight. Det beskriver, hvad der er kommet i hvert build af 1.9.6, og hvordan det bruges, og viser, hvordan programmet opdateres.
+
+Rettet: Trin for trin skrev, at nye modeller hentes med Check for Updates. De hentes på PixInsights downloadside.
+
 ## 1.4.0 · 30. december 2026
 
 Trin for trin er skrevet forfra med særskilte forløb til galakser, emissionståger, planetariske tåger, mørke tåger, refleksionståger og supernovarester. Hvert forløb findes til farvekamera og monokamera og med eller uden betalte moduler. Gratis, betalte og indbyggede værktøjer er mærket. Udvalgte artikler og videoer ligger under hvert motiv. Forløbene bruger teknikkerne fra PixInsight 1.9.6 build 1727.

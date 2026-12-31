@@ -34,22 +34,23 @@ function catalogue(){
  if(mode)favTools();
 }
 
-function setTitle(){document.title=mode?['','Favoritter','Guider','Trin for trin','Før og efter','Moduler og scripts'][mode]+' · PixGuide':'PixGuide · Dansk håndbog til PixInsight'}
+function setTitle(){document.title=mode?['','Favoritter','Guider','Trin for trin','Før og efter','Moduler og scripts','Nyt i PixInsight'][mode]+' · PixGuide':'PixGuide · Dansk håndbog til PixInsight'}
 function render(){
  document.body.classList.toggle('addons',mode===5);
  document.body.classList.toggle('visual',mode===4);
- document.body.classList.toggle('slim',mode===2||mode===3);
+ document.body.classList.toggle('slim',mode===2||mode===3||mode===6);
  [...$('nav').children].forEach((b,i)=>{b.classList.toggle('on',i===mode);i===mode?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
  $('.filters').hidden=$('.search').hidden=$('#startflow').hidden=$('#types').hidden=mode>=2;
  $('#note').textContent='';
  const title=['Find dit værktøj','Dine favoritter','Guider og arbejdsgange','Trin for trin'][mode];
  if(title)$('h1').textContent=title;
  setTitle();
+ if(mode===6)return newsView(hashNow().split('/')[1]);
  if(mode===5)return addons();
  if(mode===4){
   visualGuide();
   if(backMode!==4){
-   list.insertAdjacentHTML('beforeend','<button class="sq" id="vback">← Tilbage til '+['kataloget','favoritter','guider','din arbejdsgang','billedguiden','tilføjelser'][backMode]+'</button>');
+   list.insertAdjacentHTML('beforeend','<button class="sq" id="vback">← Tilbage til '+['kataloget','favoritter','guider','din arbejdsgang','billedguiden','tilføjelser','nyhederne'][backMode]+'</button>');
    $('#vback').onclick=()=>history.state?.depth?history.back():go(views[backMode][0]);
   }
   return;

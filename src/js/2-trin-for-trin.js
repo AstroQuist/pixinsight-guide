@@ -58,7 +58,7 @@ function stepsFor(motiv,filter,start,vaerktoej){
   if(rc)add('Ret stjernerne og gør billedet skarpere','blurxterminator','Kør først Correct Only på det lineære billede. Kør derefter igen med skarphed. '+(lum?'Behandl både L og RGB.':''),skarp+' Automatic PSF slået til.','Zoom til 1:1. Falske tråde eller ringe betyder, at værdien er for høj.',[['Deconvolution',built,'deconvolution']]);
   else if(motiv!=='moerk')add('Gør billedet skarpere (kan springes over)','deconvolution','Mål stjernerne med DynamicPSF, og brug målingen i Deconvolution på '+(lum?'den lineære luminans':'det lineære billede')+'. Det kræver et godt signal og en maske.','Få iterationer, fx 10–20, og beskyt baggrund og klare stjerner.','Spring over, hvis der kommer mørke ringe om stjernerne. Den betalte BlurXTerminator er langt nemmere.',[['DynamicPSF',built,'dynamicpsf'],RC.bxt]);
 
-  add('Dæmp støjen, mens billedet er lineært',rc?'noisexterminator':'mldenoise',(rc?'NoiseXTerminator virker både før og efter strækket.':'MLDenoise er indbygget og har fået en ny model i december 2026. Den virker bedst på lineære billeder.')+(lum?' Behandl både L og RGB.':''),rc?'Start med omkring 0,90 på fin støj og lavt på grov støj.':'Beskær kanterne først, og hent den nyeste model med Check for Updates.','Svage strukturer kan være opfundet af modellen. Tro kun på detaljer, der også ses i det ubehandlede billede.',rc?[['MLDenoise',built,'mldenoise'],['DeepSNR',free,'pack:deep']]:[RC.nxt,['DeepSNR',free,'pack:deep'],['MultiscaleTGVDenoise',built,'multiscaletgvdenoise']]);
+  add('Dæmp støjen, mens billedet er lineært',rc?'noisexterminator':'mldenoise',(rc?'NoiseXTerminator virker både før og efter strækket.':'MLDenoise er indbygget og har fået en ny model i december 2026. Den virker bedst på lineære billeder.')+(lum?' Behandl både L og RGB.':''),rc?'Start med omkring 0,90 på fin støj og lavt på grov støj.':'Beskær kanterne først, og brug den nyeste model (v58.1). Den hentes på PixInsights downloadside.','Svage strukturer kan være opfundet af modellen. Tro kun på detaljer, der også ses i det ubehandlede billede.',rc?[['MLDenoise',built,'mldenoise'],['DeepSNR',free,'pack:deep']]:[RC.nxt,['DeepSNR',free,'pack:deep'],['MultiscaleTGVDenoise',built,'multiscaletgvdenoise']]);
 
   add('Skil stjerner og motiv ad',rc?'starxterminator':'mlstarextraction',(rc?'Lav både et stjerneløst billede og et stjernebillede.':'MLStarExtraction er indbygget og lavet til lineære billeder. Kør den efter gradient og farver, men før strækket.')+(motiv==='galakse'?' Små galakser og lyse Hα-områder kan blive taget for stjerner.':''),(rc?'Slå Unscreen fra, når billedet er lineært. ':'Gem stjernebilledet. ')+(smal?'De flotteste stjernefarver får du fra en kort RGB-serie. Har du en, så brug dens stjerner.':''),'Se stjernebilledet igennem. Ligger der dele af '+maal+' i det, så behandl uden stjernefjernelse.',rc?[['MLStarExtraction',built,'mlstarextraction'],['StarNet2',free,'pack:sn']]:[RC.sxt,['StarNet2',free,'pack:sn']]);
 
@@ -98,7 +98,6 @@ function stepsFor(motiv,filter,start,vaerktoej){
  return out;
 }
 
-const guideLinks=()=>[...Object.values(objectGuides).flat().map(g=>g[1]),...newsGuides.map(g=>g[1])];
 const trailHash=()=>'trin/'+trail.motiv+'-'+trail.filter;
 const badge={betalt:'Betalt',gratis:'Gratis tilføjelse',indbygget:'Indbygget'};
 const months=['jan.','feb.','marts','april','maj','juni','juli','aug.','sep.','okt.','nov.','dec.'];
@@ -126,7 +125,7 @@ function workflow(){
   +steps.map((d,j)=>'<button data-step="'+j+'" class="'+(j===n?'current':'')+'"'+(j===n?' aria-current="step"':'')+'><b>'+(j<n?'✓':j+1)+'</b>'+d.titel+'</button>').join('')+'</div></div>'
   +'<h2 class="gh">De bedste vejledninger · '+m.navn.toLowerCase()+'</h2><p class="gn">Udvalgt '+guidesChecked+' til '+cameras[kamera].toLowerCase()+'. De fleste er på engelsk. Nogle bruger betalte moduler.</p><div class="guides">'
   +guides.map(g=>'<a href="'+g[1]+'" target="_blank" rel="noopener"><small>'+(g[2]==='video'?'Video':'Artikel')+' · '+when(g[4])+'</small><b>'+g[0]+'</b><span>'+g[5]+'</span></a>').join('')+'</div>'
-  +'<details class="news"><summary><h2>Nyt i PixInsight siden sidste år</h2></summary><ul><li><b>Stræk:</b> MultiscaleAdaptiveStretch er et nyt førstevalg.</li><li><b>Støj:</b> MLDenoise er indbygget og fik ny model i december 2026.</li><li><b>Stjerner:</b> MLStarExtraction er indbygget. Den første model fik kritik, så brug den nyeste (v517).</li><li><b>Lyse kerner:</b> HDRMultiscaleTransform kan nu bruges på lineære billeder.</li><li><b>Lokal kontrast:</b> LocalContrastTransformation er helt ny.</li><li><b>Gradienter:</b> MGC kan nu rette dualbandbilleder fra farvekamera.</li></ul><p>Trinene er skrevet til PixInsight 1.9.6 build 1727 fra december 2026. Hent den og de nye modeller, før du begynder.</p><div class="pref">'+newsGuides.map(g=>'<a href="'+g[1]+'" target="_blank" rel="noopener">'+g[0]+'</a>').join('')+'</div></details>'
+  +'<div class="newsbox"><h2>Bruger du den nyeste PixInsight?</h2><p>Trinene er skrevet til 1.9.6 build '+news[0].build+'. Modellerne til MLDenoise og MLStarExtraction hentes særskilt.</p><button class="sq" id="seeNews">Se nyheder og opdatering</button></div>'
   +'<p>'+(persist?'Din placering gemmes i denne browser.':'Lagring er slået fra. Din placering huskes kun i denne fane.')+' Tallene er udgangspunkter. Prøv dem på en kopi, og spring et trin over, hvis billedet ikke bliver bedre.</p></div>';
 
  list.querySelectorAll('[data-pick]').forEach(el=>el.onchange=()=>{
@@ -135,6 +134,7 @@ function workflow(){
   fixTrail();saveTrail();keepRoute(trailHash());workflow();list.querySelector('[data-pick="'+name+'"]').focus();
  });
  const move=to=>{trail.naaet[key]=to;saveTrail();workflow();$('.work article').focus({preventScroll:true});$('.progress').scrollIntoView({block:'start'})};
+ $('#seeNews').onclick=()=>go('nyt');
  $('#prev').onclick=()=>move(n-1);$('#forward').onclick=()=>move(end?0:n+1);
  list.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>move(+b.dataset.step));
  if(end)return;
