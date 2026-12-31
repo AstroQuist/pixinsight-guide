@@ -1,6 +1,6 @@
 # pixinsight-guide
 
-Uafhængig dansk guide med katalog, favoritter, arbejdsgange, før/efter og tilføjelser. Version 1.4.0. Første version var baseret på webappens version 6.
+Uafhængig dansk guide med katalog, favoritter, arbejdsgange, før/efter og tilføjelser. Version 1.5.0. Første version var baseret på webappens version 6.
 
 Planlagt adresse efter første udgivelse er https://astroquist.github.io/pixinsight-guide/
 
@@ -18,6 +18,7 @@ Ret altid i `src/`. Mappen `dist/` bygges automatisk og ligger ikke i Git.
 | Guider og kilder | `src/data/guider.json`, `src/data/kilder.json` |
 | Tilføjelser, videoer og installationsadresser | `src/data/tilfoejelser.js` |
 | Vejledninger pr. motiv | `src/data/objektguider.js` (ret også `guidesChecked`) |
+| Nyheder i PixInsight | `src/data/nyheder.js` (nyt build øverst, ret også `newsChecked`) |
 | Forløbenes trin | `src/js/2-trin-for-trin.js` |
 | Kode, udseende og side | `src/js/`, `src/style.css`, `src/index.html` |
 | Logo, ikoner og eksempelbillede | `src/filer/` (`logo.svg` i toppen, `favicon.svg` er en forenklet udgave til små størrelser) |
@@ -35,7 +36,7 @@ Byg og test med Node 22 eller nyere:
 
 ## Adresser
 
-Adressen efter `#` styrer visningen og må ikke ændres, for den bruges i delte links: `#katalog`, `#favoritter`, `#guider`, `#trin`, `#visuel`, `#tilfoejelser`. Et opslag har adressen `#vaerktoej/<id>`, en tilføjelse `#tilfoejelser/<key>` og et eksempel `#visuel/<værktøj>`. Et forløb har adressen `#trin/<motiv>-<filter>`, fx `#trin/planetarisk-hoo`.
+Adressen efter `#` styrer visningen og må ikke ændres, for den bruges i delte links: `#katalog`, `#favoritter`, `#guider`, `#trin`, `#visuel`, `#tilfoejelser`, `#nyt`. Et bestemt build har adressen `#nyt/<build>`. Et opslag har adressen `#vaerktoej/<id>`, en tilføjelse `#tilfoejelser/<key>` og et eksempel `#visuel/<værktøj>`. Et forløb har adressen `#trin/<motiv>-<filter>`, fx `#trin/planetarisk-hoo`.
 
 ## Menustier og søgeord
 
