@@ -1,5 +1,9 @@
 # Ændringer
 
+## Katalog · 1. januar 2027
+
+Tilføjet SHORGB-AIP 3.1, tre videovejledninger og søgbare værktøjer i Lighthouse, Astrocitas, HVB, VeraLux og RC Astro. Præciseret versionskrav og pakkepris. Tilføjet oplysninger om manglende signaturfelter i pakkelisterne fra MKScripts og HVB.
+
 ## 1.5.0 · 30. december 2026
 
 Nyt menupunkt: Nyt i PixInsight. Det beskriver, hvad der er kommet i hvert build af 1.9.6, og hvordan det bruges, og viser, hvordan programmet opdateres.
