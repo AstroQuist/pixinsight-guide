@@ -13,7 +13,7 @@ const captures={
  halrgb:{kamera:'mono',navn:'LRGB og Hα'},
  hoo:{kamera:'mono',navn:'HOO (Hα, OIII)'},
  sho:{kamera:'mono',navn:'SHO (SII, Hα, OIII)'}};
-const cameras={farve:'Farvekamera',mono:'Monokamera'},startsAt={raa:'Rå optagelser',stak:'Lineær stak',strakt:'Strakt billede'},toolsets={ind:'Kun gratis',rc:'Også betalte'};
+const cameras={farve:'Farvekamera',mono:'Monokamera'},startsAt={raa:'Rå optagelser',stak:'Lineær stak',strakt:'Non-Linear'},toolsets={ind:'Kun gratis',rc:'Også betalte'};
 // Alternativer: [navn, art, mål]. Mål er et katalog-id, en tilføjelse som pack:key eller en adresse.
 const paid='betalt',free='gratis',built='indbygget';
 const RC={bxt:['BlurXTerminator',paid,'pack:rc'],nxt:['NoiseXTerminator',paid,'pack:rc'],sxt:['StarXTerminator',paid,'pack:rc']};
@@ -84,8 +84,8 @@ function stepsFor(motiv,filter,start,vaerktoej){
   if(motiv==='planetarisk')add('Løft den svage ydre halo','rangeselection','Lav en maske, der beskytter den lyse kerne. Løft derefter kun de svage ydre dele'+(smal?', især i OIII':'')+' med CurvesTransformation.','Blød masken godt op, så overgangen ikke kan ses.','Sammenlign med den lineære master. Haloen skal kunne anes der også.',[['CurvesTransformation',built,'curvestransformation'],['GeneralizedHyperbolicStretch',free,'pack:ghs']]);
  }else{
   fase='klar';
-  add('Begynd med en kopi','duplicate-image','Åbn en kopi af det strakte billede. Trinene til lineære billeder er sprunget over, fordi de ikke passer til et strakt billede.','Vil du have det bedste resultat, så find den lineære stak frem og vælg den ovenfor.','Nulstil STF, så du ser billedet, som det er.');
-  add('Dæmp støj, hvis det er nødvendigt',rc?'noisexterminator':'mldenoise','Støjværktøjerne kan også bruges på strakte billeder, selv om de virker bedst på lineære. Spring over, hvis billedet allerede er støjdæmpet.','Brug lav styrke.','Sammenlign svage detaljer med originalen ved 1:1. Støv og tåge må ikke komme til at se voksagtige ud.',rc?[['MLDenoise',built,'mldenoise']]:[RC.nxt,['MultiscaleLinearTransform',built,'multiscalelineartransform']]);
+  add('Begynd med en kopi','duplicate-image','Åbn en kopi af dit Non-Linear billede. Trinene til lineære billeder er sprunget over, fordi de ikke passer til et Non-Linear billede.','Vil du have det bedste resultat, så find den lineære stak frem og vælg den ovenfor.','Nulstil STF, så du ser billedet, som det er.');
+  add('Dæmp støj, hvis det er nødvendigt',rc?'noisexterminator':'mldenoise','Støjværktøjerne kan også bruges på Non-Linear billeder, selv om de virker bedst på lineære. Spring over, hvis billedet allerede er støjdæmpet.','Brug lav styrke.','Sammenlign svage detaljer med originalen ved 1:1. Støv og tåge må ikke komme til at se voksagtige ud.',rc?[['MLDenoise',built,'mldenoise']]:[RC.nxt,['MultiscaleLinearTransform',built,'multiscalelineartransform']]);
  }
 
  fase='kontrast';
@@ -103,9 +103,9 @@ function stepsFor(motiv,filter,start,vaerktoej){
  if(motiv==='moerk'||motiv==='galakse')add('Forstærk de mørke bånd','darkstructureenhance','Et lille script, der gør mørke støvbånd lidt mørkere. Brug det med måde.','Start med Amount omkring 0,2–0,3.','Støvbåndene skal have dybde og må ikke se malede ud.');
 
  if(start!=='strakt'){
-  if(lum)add('Læg luminansen på farverne','lrgbcombination','L giver detaljerne, og RGB giver farverne. Begge skal være strakte og stjerneløse.','Vælg kun L, og brug den på RGB-billedet. L og RGB skal have nogenlunde samme lysstyrke.','Bliver farverne blege, er L strakt for hårdt i forhold til RGB.');
+  if(lum)add('Læg luminansen på farverne','lrgbcombination','L giver detaljerne, og RGB giver farverne. Begge skal være Non-Linear og stjerneløse.','Vælg kun L, og brug den på RGB-billedet. L og RGB skal have nogenlunde samme lysstyrke.','Bliver farverne blege, er L strakt for hårdt i forhold til RGB.');
   if(lum)spor('ind','L');
-  if(filter==='halrgb')add('Tilføj Hα til galaksen','pixelmath','Bland den rene Hα ind i farvebilledet, så stjernedannende områder lyser op.','Læg den kun til den røde kanal, fx R + 0,3*Ha, på det strakte billede. Start med et lille bidrag.','Kernen og stjernerne må ikke blive røde.',[['NBColourMapper',free,'pack:nbcm'],['Combine Ha with RGB',free,'pack:toolbox'],['NBRGBCombination',free,'nbrgbcombination']]);
+  if(filter==='halrgb')add('Tilføj Hα til galaksen','pixelmath','Bland den rene Hα ind i farvebilledet, så stjernedannende områder lyser op.','Læg den kun til den røde kanal, fx R + 0,3*Ha, på dit Non-Linear billede. Start med et lille bidrag.','Kernen og stjernerne må ikke blive røde.',[['NBColourMapper',free,'pack:nbcm'],['Combine Ha with RGB',free,'pack:toolbox'],['NBRGBCombination',free,'nbrgbcombination']]);
   if(filter==='halrgb')spor('ind','Ha');
   fase='slut';
   add('Stræk stjernerne og læg dem på igen','pixelmath','Stræk stjernebilledet for sig, og mindre end motivet. Læg det derefter oven på det færdige stjerneløse billede.','PixelMath: ~(~stjerneloes*~stjerner), med navnene på dine to billeder. Slå Rescale result fra.',motiv==='moerk'?'Tætte stjernefelter kan overdøve støvet. Prøv svagere stjerner.':'Stjernerne skal have farve og må ikke dominere.',[['Star Stretch',free,'pack:seti'],['ImageBlend',free,'https://cosmicphotons.com/scripts/'],['ArcsinhStretch',built,'arcsinhstretch']]);
@@ -129,8 +129,8 @@ function flowMap(steps,n){
  const tag=(t,ud)=>'<i class="spor '+t+'">'+(ud?'↓ ':'↑ ')+tracks[t][0]+(ud?' for sig':' på igen')+'</i>';
  const lanes=Object.keys(tracks).map(t=>[t,steps.find(s=>s.ud.includes(t)),steps.find(s=>s.ind.includes(t))]).filter(l=>l[1]&&l[2]);
  return '<div class="kort-flow" id="flowMap" style="--n:'+used.length+'">'
-  +(cut?'<p class="band" style="grid-column:1/'+cut+'">Lineært billede</p><p class="band strakt" style="grid-column:'+cut+'/-1">Strakt billede</p>':'')
-  +'<ol>'+used.map((p,c)=>'<li'+(p===steps[n]?.fase?' class="her"':'')+'><h2>'+phases[p]+'</h2>'+(p==='straek'?'<p class="skift">Herfra er billedet strakt</p>':'')+'<ol>'
+  +(cut?'<p class="band" style="grid-column:1/'+cut+'">Lineært</p><p class="band strakt" style="grid-column:'+cut+'/-1">Non-Linear</p>':'')
+  +'<ol>'+used.map((p,c)=>'<li'+(p===steps[n]?.fase?' class="her"':'')+'><h2>'+phases[p]+'</h2>'+(p==='straek'?'<p class="skift">Herfra er billedet Non-Linear</p>':'')+'<ol>'
    +steps.map((s,j)=>s.fase!==p?'':'<li><button data-step="'+j+'" class="'+(j===n?'current':j<n?'done':'')+'"'+(j===n?' aria-current="step"':'')+'><b>'+(j<n?'✓':j+1)+'</b><span>'+s.titel+'<small>'+breakable(baseName(favIds.indexOf(s.tool)))+'</small>'+s.ud.map(t=>tag(t,1)).join('')+s.ind.map(t=>tag(t,0)).join('')+'</span></button></li>').join('')+'</ol></li>').join('')+'</ol>'
   +lanes.map(([t,a,b])=>'<p class="bane '+t+'" style="grid-column:'+col(a)+'/'+(col(b)+1)+'"><span>'+tracks[t][1]+'</span></p>').join('')+'</div>';
 }

@@ -606,7 +606,7 @@
     "emne": "Kontrast og dynamik",
     "navn": "LocalContrastTransformation",
     "beskrivelse": "Øger eller dæmper lokal kontrast på flere skalaer uden ringe om stjernerne. Ny i build 1727.",
-    "raad": "Start med lav styrke, og hold øje med støj i baggrunden. Slå Linear til, hvis billedet ikke er strakt. Brug LHE, hvis din version er ældre."
+    "raad": "Start med lav styrke, og hold øje med støj i baggrunden. Slå Linear til, hvis billedet stadig er lineært. Brug LHE, hvis din version er ældre."
   },
   {
     "id": "hdrmultiscaletransform",
@@ -1025,7 +1025,7 @@
     "emne": "Specielle filtre og reparation",
     "navn": "MureDenoise",
     "beskrivelse": "Bruger en model af kameraets signal og støj til støjreduktion på egnede lineære monodata.",
-    "raad": "Kræver korrekte kameradata og oplysninger om stakningen. Undgå på allerede strakte RGB-billeder."
+    "raad": "Kræver korrekte kameradata og oplysninger om stakningen. Undgå på Non-Linear RGB-billeder."
   },
   {
     "id": "fouriertransform",
@@ -1260,7 +1260,7 @@
     "emne": "Arbejdsflade og eksport",
     "navn": "Save As · XISF",
     "beskrivelse": "Gemmer et arbejdsbillede med høj præcision og PixInsight-egenskaber.",
-    "raad": "Gem en lineær master og en færdig strakt master hver for sig. STF alene giver ingen permanent lysning.",
+    "raad": "Gem en lineær master og en færdig Non-Linear master hver for sig. STF alene giver ingen permanent lysning.",
     "menu": "File → Save As"
   },
   {

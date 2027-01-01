@@ -11,8 +11,8 @@
         "tekst": "En proces findes typisk i Process Explorer, et script i Script og en betjeningsfunktion i programmets menuer. Tilføjelser kan kræve separat installation eller licens. Ældre scripts kan mangle efter skiftet til V8."
       },
       {
-        "titel": "Lineær eller strakt?",
-        "tekst": "I et lineært billede svarer dobbelt så meget lys omtrent til dobbelt så høje signalværdier efter kalibrering. Et permanent stræk løfter de mørke toner mere end de lyse. Slå STF fra for at se de gemte toner."
+        "titel": "Lineær eller Non-Linear?",
+        "tekst": "I et lineært billede svarer dobbelt så meget lys omtrent til dobbelt så høje signalværdier efter kalibrering. Et permanent stræk gør billedet Non-Linear og løfter de mørke toner mere end de lyse. Slå STF fra for at se de gemte toner."
       },
       {
         "titel": "En god kontrol",
