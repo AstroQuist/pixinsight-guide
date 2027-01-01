@@ -1,5 +1,11 @@
 # Ændringer
 
+## 1.7.1 · 1. januar 2027
+
+Rettet: Før og efter viste ingen forskel i tre eksempler på iPhone og iPad. Flueben i Trin for trin sættes nu kun på trin, man har markeret som færdige, og følger trinet, selv om forløbet ændres.
+
+Trin for trin viser et kort overblik, så vejledningen kan ses samtidig. Hele kortet kan stadig foldes ud. Appen starter hurtigere, og offline viser den gemte udgave efter to sekunder, når nettet er langsomt. Alle test køres nu også i Safaris motor.
+
 ## 1.7.0 · 1. januar 2027
 
 Når man går videre fra Trin for trin til et opslag, en tilføjelse, før/efter eller Nyt, viser en knap vejen tilbage til det trin, man kom fra. Knappen bliver på skærmen, når man ruller. Værktøjer, der åbner i en ny fane, er mærket med ↗.

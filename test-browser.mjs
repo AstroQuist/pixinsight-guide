@@ -1,8 +1,9 @@
-// Åbner den byggede app i Chrome og bruger den som en besøgende. Kør node build.mjs først.
+// Åbner den byggede app og bruger den som en besøgende. Kør node build.mjs først.
+// BROWSER=webkit kører de samme test i Safaris motor.
 import {createServer} from 'node:http';
 import {readFileSync, mkdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {chromium} from 'playwright-core';
+import {chromium, webkit} from 'playwright-core';
 
 const mime = {html: 'text/html', js: 'text/javascript', png: 'image/png', svg: 'image/svg+xml', webmanifest: 'application/manifest+json'};
 const server = createServer((req, res) => {
@@ -16,13 +17,14 @@ const server = createServer((req, res) => {
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const url = 'http://127.0.0.1:' + server.address().port + '/';
 const axe = readFileSync(new URL('node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
-const browser = await chromium.launch(process.env.CHROME ? {executablePath: process.env.CHROME} : {channel: 'chrome'});
+const safari = process.env.BROWSER === 'webkit';
+const browser = safari ? await webkit.launch() : await chromium.launch(process.env.CHROME ? {executablePath: process.env.CHROME} : {channel: 'chrome'});
 const shots = process.env.BILLEDER;
 if (shots) mkdirSync(shots, {recursive: true});
 
 const errors = [];
 async function open(size = {width: 1280, height: 900}, hash = '', before) {
-  const context = await browser.newContext({viewport: size, permissions: ['clipboard-read', 'clipboard-write']});
+  const context = await browser.newContext({viewport: size, ...(safari ? {} : {permissions: ['clipboard-read', 'clipboard-write']})});
   if (before) await context.addInitScript(before);
   const page = await context.newPage();
   page.on('pageerror', e => errors.push(String(e)));
@@ -77,7 +79,7 @@ tests['opslagsvindue: åbn, relaterede, luk og bevar plads'] = async () => {
   assert.equal(await page.evaluate(() => document.activeElement.dataset.i), '100');
   await page.locator('[data-i="100"]').click(); await page.waitForSelector('dialog[open]');
   await page.click('#shareItem');
-  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /#vaerktoej\//);
+  if (!safari) assert.match(await page.evaluate(() => navigator.clipboard.readText()), /#vaerktoej\//);
 };
 
 tests['søgning'] = async () => {
@@ -109,7 +111,7 @@ tests['favoritter: gamle numre, fokus og flytning'] = async () => {
   await nav(page, 1); await page.locator('[data-f="65"]').focus(); await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement.dataset.f), '65');
   await nav(page, 2); await page.click('#favLink');
-  const link = await page.evaluate(() => navigator.clipboard.readText());
+  const link = safari ? url + '#hent/readout,dynamicbackgroundextraction,workspaces' : await page.evaluate(() => navigator.clipboard.readText());
   const [file] = await Promise.all([page.waitForEvent('download'), page.click('#favSave')]);
   const other = await open(mobile, link.slice(url.length));
   await other.click('#favYes'); await at(other, '#favoritter');
@@ -135,12 +137,14 @@ tests['forløb pr. motiv og før/efter'] = async () => {
   assert.equal(await page.evaluate(() => location.hash), '#trin/moerk-osc');
   assert((await page.$$('.guides a')).length >= 3);
   await page.selectOption('[data-pick=vaerktoej]', 'rc');
-  // Overblikket viser alle trin, kan klikkes og kan foldes sammen
-  assert.equal((await page.$$('#flowMap [data-step]')).length, await page.$eval('progress', p => p.max));
-  await page.click('#flowMap button:has-text("Gem master")');
-  assert.match(await page.textContent('.work h2'), /Gem master/);
-  assert.match(await page.textContent('#flowMap [aria-current=step]'), /Gem master/);
-  await page.click('#mapToggle'); assert.equal(await page.$('#flowMap'), null);
+  // Begge overblik viser alle trin og kan klikkes
+  for (const map of ['#miniMap', '#flowMap']) {
+    assert.equal((await page.$$(map + ' [data-step]')).length, await page.$eval('progress', p => p.max), map);
+    await page.click(map + ' [data-step]:last-child >> nth=-1');
+    assert.match(await page.textContent('.work h2'), /Gem master/);
+    await page.click('#mapToggle');
+  }
+  assert(await page.$('#miniMap'));
   await page.click('.rail button:has-text("skarpere")');
   assert.match(await page.textContent('.work article'), /Betalt modul/);
   await page.reload(); assert.match(await page.textContent('.work article'), /Betalt modul/);
@@ -187,6 +191,38 @@ tests['tilbage til trinet'] = async () => {
   }
 };
 
+tests['flueben følger trinene'] = async () => {
+  const page = await open(undefined, '#trin/galakse-osc');
+  const state = () => page.evaluate(() => [document.querySelectorAll('#miniMap .done').length, document.querySelector('.work small').textContent.split(' · ')[0]]);
+  await page.click('#miniMap [data-step="11"]'); assert.deepEqual(await state(), [0, 'Trin 12 af 14'], 'et klik må ikke give flueben');
+  await page.click('#miniMap [data-step="0"]'); await page.click('#forward'); await page.click('#skip'); await page.click('#forward');
+  assert.deepEqual(await state(), [2, 'Trin 4 af 14']);
+  await page.reload(); assert.deepEqual(await state(), [2, 'Trin 4 af 14']);
+  await page.click('#miniMap [data-step="0"]'); await page.click('#undo'); assert.deepEqual(await state(), [1, 'Trin 1 af 14']);
+  // Vejledningen skal kunne ses uden at rulle
+  const small = await open({width: 1280, height: 800}, '#trin/galakse-osc');
+  assert(await small.$eval('.work h2', e => e.getBoundingClientRect().bottom < 700), 'trinets overskrift er under skærmkanten');
+  // Gemt fremdrift fra 1.7.0
+  const old = await open(undefined, '#trin/galakse-osc', () => { if (!localStorage.pixguideTrin) localStorage.pixguideTrin = '{"motiv":"galakse","filter":"osc","start":"stak","vaerktoej":"ind","naaet":{"galakse-osc-stak-ind":3}}'; });
+  assert.equal(await old.textContent('.work small'), 'Trin 4 af 14'); assert.equal((await old.$$('#miniMap .done')).length, 3);
+  // Alle trin færdige
+  for (let i = 3; i < 14; i++) await old.click('#forward');
+  assert.match(await old.textContent('.work h2'), /færdigt/);
+};
+
+tests['før og efter viser en forskel'] = async () => {
+  const page = await open(undefined, '#visuel', () => { delete CanvasRenderingContext2D.prototype.filter; });
+  await page.waitForFunction(() => document.querySelector('#after').getContext('2d').getImageData(400, 300, 1, 1).data[3]);
+  for (let n = 0; n < 12; n++) {
+    await page.selectOption('.vhead select', String(n)); await page.waitForTimeout(150);
+    const diff = await page.evaluate(() => {
+      const px = id => document.querySelector(id).getContext('2d').getImageData(200, 200, 400, 400).data, a = px('#before'), b = px('#after');
+      let most = 0; for (let i = 0; i < a.length; i++) most = Math.max(most, Math.abs(a[i] - b[i])); return most;
+    });
+    assert(diff > 8, 'eksempel ' + (n + 1) + ' viser ingen effekt: ' + diff);
+  }
+};
+
 tests['nyheder'] = async () => {
   const page = await open(undefined, '#nyt');
   assert.match(await page.textContent('.nbuild[open] h2'), /Nyeste/);
@@ -216,6 +252,7 @@ tests['kun kendte menustier og henvisninger'] = async () => {
       for (const f of m.filtre) for (const start of Object.keys(startsAt)) for (const v of Object.keys(toolsets)) {
         const steps = stepsFor(m.id, f, start, v), where = [m.id, f, start, v].join('-');
         if (steps.length < 5) bad.push(where + ' er for kort');
+        if (new Set(steps.map(t => t.id)).size !== steps.length || steps.some(t => !/^[a-z-]+$/.test(t.id))) bad.push(where + ': trin-id mangler eller bruges to gange');
         const order = steps.map(t => Object.keys(phases).indexOf(t.fase));
         if (order.some((o, i) => o < 0 || i && o < order[i - 1])) bad.push(where + ': trinene følger ikke faserne');
         for (const spor of Object.keys(tracks)) {

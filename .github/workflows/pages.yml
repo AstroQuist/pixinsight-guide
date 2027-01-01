@@ -22,8 +22,20 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
+  safari:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts
+      - run: node build.mjs
+      - run: npx playwright-core install --with-deps webkit
+      - run: node test-browser.mjs
+        env:
+          BROWSER: webkit
   deploy:
-    needs: test
+    needs: [test, safari]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     concurrency: pages
