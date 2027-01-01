@@ -48,4 +48,4 @@ Hvert opslag i kataloget har et fast `id`, som brugernes favoritter peger på. E
 
 Kontrollér udviklernes kilder, priser, signaturer og videoer ved ændringer, og ret kontroldatoen. Send ændringer som pull request til develop og derfra til main. Kontrollér testresultatet før sammenfletning. Kun main udgiver. Beskyt main i GitHub hvis godkendelse skal håndhæves. Brug Revert på en flettet pull request ved tilbageførsel.
 
-GitHub Actions tester og udgiver. Den månedlige research i ChatGPT skal tilknyttes dette repository separat efter første vellykkede udgivelse. Undgå parallel vedligeholdelse af to versioner. Lokale favoritter fra det gamle domæne flyttes ikke automatisk.
+GitHub Actions tester og udgiver. Indholdet holdes ajour efter [VEDLIGEHOLDELSE.md](VEDLIGEHOLDELSE.md). Kun ét værktøj må vedligeholde det ad gangen. Lokale favoritter fra det gamle domæne flyttes ikke automatisk.
