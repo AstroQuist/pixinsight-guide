@@ -86,7 +86,7 @@ const setState=(state,hash)=>{try{history.replaceState(state,'',hash)}catch{hist
 const snapshot=()=>setState({...history.state,y:scrollY,q:input.value,g:group.value,t:typeFilter,az});
 const isItem=hash=>hash.startsWith('vaerktoej/');
 const hashNow=()=>location.hash.slice(1)||'katalog';
-let pending=null,shown='',fromItem=false;
+let shown='',fromItem=false;
 
 // Vejen tilbage til Trin for trin følger med, indtil man vælger et nyt sted i menuen. n er antal skridt tilbage.
 function trinBehind(state){
@@ -103,9 +103,11 @@ function go(hash,fromMenu){
  if(hashNow()===hash)return route();
  const state=history.state||{};
  if(!isItem(hashNow()))snapshot();
- pending={depth:(state.depth||0)+1,items:isItem(hash)?(state.items||0)+1:0};
- const trin=!fromMenu&&!hash.startsWith('trin')&&trinBehind(state);if(trin)pending.trin=trin;
+ const next={depth:(state.depth||0)+1,items:isItem(hash)?(state.items||0)+1:0};
+ const trin=!fromMenu&&!hash.startsWith('trin')&&trinBehind(state);if(trin)next.trin=trin;
  location.hash=hash;
+ // Gemmes straks, så det også overlever en genindlæsning, før siden er tegnet.
+ setState(next,'#'+hash);
 }
 function replaceRoute(hash){setState({depth:history.state?.depth||0},'#'+hash);route()}
 // Ny adresse uden ny historikpost, når man bladrer mellem eksempler.
@@ -121,8 +123,8 @@ function closeItem(){
 }
 
 function route(){
- if(!history.state)setState(pending||{depth:0,items:0});
- pending=null;showWayBack();
+ if(!history.state)setState({depth:0,items:0});
+ showWayBack();
  const state=history.state,hash=hashNow(),[view,arg='']=hash.split('/');
  const item=view==='vaerktoej'?favIds.indexOf(arg):-1;
  if(item>=0){

@@ -179,6 +179,8 @@ tests['tilbage til trinet'] = async () => {
     await page.click('#itemBack'); await igen();
     await page.click('.alts button:has-text("Generalized")'); await at(page, '#tilfoejelser/ghs');
     await page.reload(); await page.click('#backTrin'); await igen();
+    assert.equal(await page.evaluate(() => { go('tilfoejelser/ghs'); return history.state?.trin?.n; }), 1, 'vejen tilbage skal gemmes straks');
+    await page.click('#backTrin'); await igen();
     await page.click('#seeNews'); await at(page, '#nyt'); await page.click('#backTrin'); await igen();
     // Et valg i menuen er ikke et sidespring
     await nav(page, 1); await page.waitForTimeout(100); assert(await page.$eval('#backTrin', b => b.hidden));
