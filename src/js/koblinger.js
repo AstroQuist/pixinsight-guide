@@ -1,7 +1,7 @@
 // Koblinger mellem værktøjer, trin og nyheder.
-import {captures, motifs, startsAt, stepsFor, toolsets} from '../data/forloeb.js';
+import {captures, motifs, startsAt, toolsets} from '../data/forloeb.js';
 import {news} from '../data/nyheder.js';
-import {trail} from './trin.js';
+import {stepsOf, trail} from './trin.js';
 
 // Alle forløb. Det valgte forløb og den valgte slags moduler kommer først, så links peger på det, man er i gang med.
 export function flows(){
@@ -9,14 +9,15 @@ export function flows(){
  for(const start of first(Object.keys(startsAt),trail.start))for(const motiv of first(motifs.map(m=>m.id),trail.motiv)){
   const filtre=motifs.find(m=>m.id===motiv).filtre;
   for(const filter of first(filtre,filtre.includes(trail.filter)?trail.filter:filtre.find(f=>captures[f].kamera===captures[trail.filter]?.kamera)||filtre[0]))
-   for(const vaerktoej of first(Object.keys(toolsets),trail.vaerktoej))out.push({motiv,filter,start,vaerktoej});
+   for(const vaerktoej of first(Object.keys(toolsets).filter(t=>t!=='mit'||trail.vaerktoej==='mit'),trail.vaerktoej))out.push({motiv,filter,start,vaerktoej});
  }
  return out;
 }
 let cache={};
+export const resetCache=()=>{cache={}};
 function allSteps(){
  const key=[trail.motiv,trail.filter,trail.start,trail.vaerktoej].join('-');
- if(cache.key!==key)cache={key,steps:flows().flatMap(f=>stepsFor(f.motiv,f.filter,f.start,f.vaerktoej).map(s=>({s,f})))};
+ if(cache.key!==key)cache={key,steps:flows().flatMap(f=>stepsOf(f).map(s=>({s,f})))};
  return cache.steps;
 }
 export const stepHash=(f,id)=>'trin/'+f.motiv+'-'+f.filter+'/'+id;

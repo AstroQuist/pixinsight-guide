@@ -4,6 +4,7 @@ import {packs} from '../data/tilfoejelser.js';
 import {motifs, phases} from '../data/forloeb.js';
 import {objectGuides} from '../data/objektguider.js';
 import {news, newsAreas} from '../data/nyheder.js';
+import {faults} from '../data/fejl.js';
 import {examples} from '../data/eksempler.js';
 import {addDocs, makeDoc, search} from './soegning.js';
 import {findSteps, stepHash} from './koblinger.js';
@@ -16,6 +17,7 @@ let groups;
 function build(){
  const all=findSteps(()=>true);
  groups={
+  'Find fejl':faults.map(f=>[f.navn,f.tegn,'fejl/'+f.id,[f.hvorfor,...f.goer].join(' ')]),
   'Trin for trin':[...motifs.map(m=>[m.navn,'Hele forløbet trin for trin','trin/'+m.id+'-'+m.filtre[0],'forløb guide workflow '+m.id]),
    ...all.map(({s,f})=>[s.titel,phases[s.fase]+' · '+s.tekst,stepHash(f,s.id),[s.forslag,s.kontrol,s.tool,...s.alt.map(a=>a[0])].join(' ')])],
   'Vejledninger':[...new Map(motifs.flatMap(m=>objectGuides[m.id].map(g=>[g[1],[g[0],(g[2]==='video'?'Video':'Artikel')+' · '+g[5],g[1],m.navn]]))).values()],

@@ -9,5 +9,6 @@ export const app={
  zoomed:false,
  level:1,
  backMode:0,
+ faultGroup:'',
  packFilters:['','','','']
 };

@@ -15,6 +15,7 @@ Kun ét værktøj må vedligeholde indholdet ad gangen.
 
 - **Tilføjelser** (`src/data/tilfoejelser.js`): Kontrollér hos udviklerne licens, pris og valuta, versionskrav, installationsvejledning, website, signatur og præcis installationsadresse. Søg efter nye moduler og scripts, som flere uafhængige kilder bruger, fx AstroBin, Cloudy Nights og PixInsight-fora. Prioritér deep-sky, mono/LRGB, dualband og smalbånd. Gennemgå også enkeltværktøjer i pakker, så de kan findes i søgningen. Ret `packsChecked` nederst i filen.
 - **Vejledninger pr. motiv** (`src/data/objektguider.js`): Find nyere og bedre artikler og videoer til farve- og monokamera. Fjern døde links, og markér ældre vejledninger. Mindst tre pr. motiv og kamera. Ret `guidesChecked`.
+- **Find fejl** (`src/data/fejl.js`): Ret råd, som nye værktøjer gør forældede. Et `id` må ikke ændres.
 - **Videoer:** Kontrollér, at de findes, og markér ældre versioner.
 - **Links:** Læs seneste kørsel af Linktjek i GitHub, og ret døde og flyttede links.
 

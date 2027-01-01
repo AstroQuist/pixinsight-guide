@@ -7,6 +7,7 @@ import {motifs,startsAt,toolsets,stepsFor,phases,tracks} from './src/data/forloe
 import {objectGuides} from './src/data/objektguider.js';
 import {news,newsAreas,newsUpdate} from './src/data/nyheder.js';
 import {examples} from './src/data/eksempler.js';
+import {faults,faultGroups} from './src/data/fejl.js';
 import {readFav as readFavRaw} from './src/js/lager.js';
 const file = name => read('dist/'+name,'utf8');
 const html=file('index.html');
@@ -59,7 +60,7 @@ const strenge=(v,sti,ud=[])=>{
   return ud;
 };
 const forloeb=motifs.flatMap(m=>m.filtre.flatMap(f=>Object.keys(startsAt).flatMap(a=>Object.keys(toolsets).map(t=>stepsFor(m.id,f,a,t)))));
-const indhold={katalog,packs,forloeb,objectGuides,news,newsUpdate,examples,guider:src('guider.json'),kilder:src('kilder.json')};
+const indhold={katalog,packs,forloeb,objectGuides,news,newsUpdate,examples,faults,guider:src('guider.json'),kilder:src('kilder.json')};
 for(const [sti,t] of Object.entries(indhold).flatMap(([n,v])=>strenge(v,n))){
   assert(!/[<>]/.test(t.replace(/<\/?b>/g,'').replace(/ [<>]=? /g,'')),'uventet HTML i '+sti+': '+t.slice(0,80));
   assert(!/javascript:|undefined|\[object/i.test(t),'forkert tekst i '+sti);
@@ -83,6 +84,11 @@ for(const b of news){assert(/^\d{4}$/.test(b.build)&&b.kilder.length,'build '+b.
 for(const m of motifs)for(const g of objectGuides[m.id])assert(g.length===6&&['video','artikel'].includes(g[2])&&['farve','mono','begge'].includes(g[3])&&/^(\d{4}-\d\d)?$/.test(g[4]),g[0]);
 for(const [navn,key] of Object.entries(packLinks))assert(packs.some(p=>p.key===key)&&katalog.some(k=>k.navn.startsWith(navn)),navn);
 for(const e of examples)assert(e.length===6&&katalog.some(k=>k.navn.startsWith(e[0])),e[0]);
+assert.equal(new Set(faults.map(f=>f.id)).size,faults.length);
+for(const f of faults)assert(/^[a-z-]+$/.test(f.id)&&faultGroups[f.gruppe]&&f.navn&&f.tegn&&f.hvorfor&&f.goer.length&&f.trin.length&&f.trin.every(t=>brugte.has(t))&&f.vaerktoej.every(v=>ids.includes(v)),f.id);
+// Mine moduler: kun det modul, man har, skifter trinet ud.
+const medBxt=stepsFor('galakse','osc','stak','mit',['bxt']);
+assert.equal(medBxt.find(t=>t.id==='skarphed').tool,'blurxterminator');assert.equal(medBxt.find(t=>t.id==='stoej').tool,'mldenoise');
 console.log('Indhold:',forloeb.length,'forløb,',news.length,'builds,',examples.length,'eksempler. OK');
 
 // Linktjek: afprøves uden netværk.

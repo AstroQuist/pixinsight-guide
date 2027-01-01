@@ -3,6 +3,7 @@ import {parseQuery, search} from './soegning.js';
 import {packDocs} from './indeks.js';
 import {stepHash, usedIn} from './koblinger.js';
 import {$, icon, list} from './grundlag.js';
+import {ownsPack} from './udstyr.js';
 import {app} from './tilstand.js';
 
 const packLink=(label,url)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>';
@@ -10,7 +11,7 @@ const packLink=(label,url)=>'<a target="_blank" rel="noopener noreferrer" href="
 // Det vigtigste står på kortet. Resten foldes ud, så listen er til at overskue på en telefon.
 function packCard(p,open){
  const section=(titel,html)=>html?'<h3>'+titel+'</h3>'+html:'',links=l=>'<div class="pref">'+l.map(([n,u])=>packLink(n,u)).join('')+'</div>',used=usedIn('pack:'+p.key).slice(0,5);
- return '<article class="pack"><div class="ptop"><span class="fee '+(p.paid?'paid':'')+'">'+p.label+'</span><span>'+p.kind+'</span></div><h2>'+p.title+'</h2><div class="maker">'+p.maker+'</div>'
+ return '<article class="pack"><div class="ptop"><span class="fee '+(p.paid?'paid':'')+'">'+p.label+'</span><span>'+(ownsPack(p.key)?'Har du · ':'')+p.kind+'</span></div><h2>'+p.title+'</h2><div class="maker">'+p.maker+'</div>'
   +'<p>'+p.why+'</p>'+(p.warn?'<div class="pwarning">'+p.warn+'</div>':'')
   +'<button class="copyRepo" data-key="'+p.key+'">'+icon(2)+' Kopiér adresse</button><span class="copyStatus" role="status"></span>'
   +'<details'+(open?' open':'')+'><summary>Brug, videoer og links</summary>'

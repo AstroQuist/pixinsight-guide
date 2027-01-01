@@ -37,7 +37,7 @@ aside{background:var(--acc-flade);padding:18px;border-radius:var(--r1);color:#dc
 select,.sq,footer button{border-radius:var(--r1);border:1px solid var(--kant2);background:var(--flade);padding:0 12px;font-size:var(--s)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 /* Hovedknap, rækker af små knapper og rækker, der fører videre */
-.main,#forward,#favYes{background:var(--acc);color:var(--paa-acc);padding:8px 17px;font-weight:650}:is(.main,#forward,#favYes):hover{background:#9af0e5;color:var(--paa-acc)}
+.main,#forward,#favYes{background:var(--acc);color:var(--paa-acc);padding:8px 17px;font-weight:650;justify-content:center}:is(.main,#forward,#favYes):hover{background:#9af0e5;color:var(--paa-acc)}
 .tool,#see,#showExample,#findPack,#installHelp,.copyRepo{align-self:flex-start;background:var(--acc-flade2);color:#9ffff1;padding:8px 14px;max-width:100%}
 :is(#installHelp,.copyRepo,#findPack){font-weight:600}
 .alts,.links,.nchips,#plinks,#types,#itemUse,#itemRelated,.itemLinks,.itemActions,.pref{display:flex;flex-wrap:wrap;gap:8px}
@@ -53,11 +53,11 @@ header{position:sticky;top:0;z-index:5;height:72px;display:flex;align-items:cent
 #nav button.on,.sq:hover{background:var(--acc-flade);color:var(--acc)}
 .hero{position:relative;border-radius:var(--r3);padding:24px 4%;background:#10213b url('{{BANNER}}') center/100% 100%;border:1px solid var(--kant)}
 .search{display:flex;align-items:center;gap:10px;max-width:min(570px,65%);background:#f4f8ff;color:#20314a;border-radius:var(--r2);padding:0 17px;height:54px}.search:focus-within{box-shadow:0 0 0 3px var(--acc)}
-#startflow{position:absolute;right:4%;top:calc(50% - 22px);padding:0 16px;background:#10213be8;border:1px solid var(--acc)}
+#startflow{position:absolute;right:4%;top:calc(50% - 34px);padding:0 16px;background:#10213be8;border:1px solid var(--acc)}
 .slim .hero{padding:16px 4%}.slim h1{margin:2px 0 4px;font-size:clamp(22px,2.4vw,30px)}
 :is(.visual,.addons) :is(.hero,.bar){display:none}:is(.visual,.addons) #list{display:block}
 #tabs{display:flex;gap:4px;margin:14px 0 -8px;border-bottom:1px solid var(--kant);overflow-x:auto;scrollbar-width:none}
-#tabs button{padding:0 14px;border-radius:0;color:var(--svag);white-space:nowrap;border-bottom:3px solid transparent}#tabs button:hover{color:var(--acc)}
+#tabs button{flex:none;padding:0 14px;border-radius:0;color:var(--svag);white-space:nowrap;border-bottom:3px solid transparent}#tabs button:hover{color:var(--acc)}
 #tabs [aria-current]{color:#fff;border-color:var(--acc)}#tabs i{font-size:var(--xs);color:var(--gul)}
 .bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:24px 0 16px}#status{font-size:var(--xl);letter-spacing:-.5px;font-weight:700}
 .filters{display:flex;gap:9px;min-width:0}.filters select{max-width:260px}
@@ -110,6 +110,16 @@ dialog h2{font-size:24px}dialog p{font-size:17px}dialog>.row{margin:-8px -8px 8p
 .guides a{display:block;border:1px solid var(--kant);background:var(--flade);border-radius:var(--r2);padding:14px 16px;text-decoration:none;color:var(--svag);font-size:var(--s)}.guides a:hover{border-color:var(--acc)}
 :is(.guides,.nitem) small{letter-spacing:0;text-transform:none;font-weight:500}.guides b{display:block;color:var(--tekst);font-size:var(--m);line-height:1.35;margin:4px 0}
 .newsbox{margin-top:22px}.newsbox p{margin:4px 0 12px}
+/* Mine billeder, Mit udstyr og Find fejl */
+#tools:empty{display:none}#tools{min-width:0;max-width:100%}.working{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}.working>span{color:var(--svag);overflow-wrap:anywhere;margin-right:6px}.working b{color:#fff}.working form{display:flex;gap:8px}.working form button{flex:none}
+:is(.working,#newProject,.projects) input,.note textarea{border:1px solid var(--kant2);border-radius:var(--r1);background:var(--flade);color:#fff;padding:0 12px;height:44px;font-size:var(--m);width:100%}:is(.working,#newProject,.projects) input:focus{outline:2px solid var(--acc)}:is(.working,#newProject) input::placeholder,.note textarea::placeholder{color:var(--svag);opacity:1}
+.note{display:block;margin-top:14px;font-size:var(--s);color:var(--svag)}.note textarea{display:block;height:auto;margin-top:6px;padding:10px 12px;resize:vertical}
+#newProject{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:end}#newProject label{font-size:var(--s);color:var(--svag)}#newProject input{margin-top:6px}#newProject p{grid-column:1/-1;margin:0;font-size:var(--s)}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin:16px 0}.projects h2{font-size:var(--xl);margin:4px 0}.projects p{margin:4px 0 12px;font-size:var(--s)}.projects progress{width:100%;flex:none}.projects .alts{margin:14px 0 0}#list .projects .main{color:var(--paa-acc);border-color:var(--acc)}#list .projects .sure{border-color:var(--roed);color:var(--roed)}
+fieldset{border:1px solid var(--kant);border-radius:var(--r2);background:var(--flade);margin:0 0 14px;padding:10px 16px 14px;min-width:0}legend{padding:0 8px;font-weight:650;color:var(--acc)}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:4px 14px}.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.check input{width:22px;height:22px;flex:none;accent-color:var(--acc)}.check input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.check small{display:block;color:var(--svag);letter-spacing:0;text-transform:none;font-weight:400}.gearEnd{color:var(--svag);flex-wrap:wrap}
+.fault{margin-bottom:10px;padding:14px 18px;scroll-margin-top:90px}.fault summary span{display:block;margin:2px 0 0 18px;font-size:var(--s);font-weight:400;color:var(--svag)}.fault p{margin:2px 0}.fault ol{margin:4px 0;padding-left:22px;color:#dbe5f5}.fault li{margin:4px 0}.links button svg{width:18px;height:18px;color:var(--acc)}.links{margin-top:6px}
+#whatswrong{position:absolute;right:4%;top:calc(50% + 28px);padding:0 16px;color:#dbe5f5;text-decoration:underline;text-underline-offset:4px}
 /* Kort overblik */
 .mini{list-style:none;margin:0 0 20px;padding:12px 14px;display:flex;gap:8px 16px;border:1px solid var(--kant);border-radius:var(--r2);background:var(--dyb)}
 .mini li{flex:1 1 auto;min-width:0;border-top:3px solid #33507a;padding-top:8px}.mini li.strakt{border-color:#8a6a33}
@@ -175,7 +185,7 @@ dialog h2{font-size:24px}dialog p{font-size:17px}dialog>.row{margin:-8px -8px 8p
  #nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:#0d1626;border-top:1px solid var(--kant2);padding:4px 3px calc(4px + env(safe-area-inset-bottom))}
  #nav button{flex-direction:column;justify-content:center;gap:3px;padding:4px 0;font-size:var(--xs);line-height:1.15;min-height:54px;letter-spacing:-.2px;white-space:normal;text-align:center;overflow-wrap:normal}#nav svg{display:block}
  .hero,.slim .hero{padding:13px 16px 15px}h1,.slim h1{margin:2px 0 10px;font-size:24px;text-shadow:0 2px 6px #000}.slim h1{margin:0;font-size:22px}
- .search{max-width:none;height:50px;padding:0 12px}#startflow{display:none}
+ .search{max-width:none;height:50px;padding:0 12px}#startflow{display:none}#whatswrong{position:static;padding:0;min-height:36px;margin:6px 0 -8px;font-size:var(--s)}#newProject{grid-template-columns:100%}#tools{width:100%}.working{justify-content:flex-start}.working form{flex:1 1 100%}.working>span{flex-basis:100%}
  .bar{margin:18px 0 12px}.filters{width:100%}.filters select{flex:1;max-width:none}#status{font-size:var(--l)}
  #tabs{margin:8px 0 -6px}#types{flex-wrap:nowrap;overflow-x:auto;margin:0 -4.5vw 12px;padding:2px 4.5vw;scrollbar-width:none}#types button{white-space:nowrap;flex:none}
  #list,.grid{grid-template-columns:100%;gap:8px}.pgrid{grid-template-columns:100%}.pfilter{gap:8px}
@@ -187,3 +197,10 @@ dialog h2{font-size:24px}dialog p{font-size:17px}dialog>.row{margin:-8px -8px 8p
  .vhead{margin:4px 0 14px}.vhead select{width:100%}.photoBox :is(label,button){flex:1}.vtools button{padding:0 9px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Udskrift: kun tjeklisten, sort på hvidt */
+@media print{
+ @page{margin:14mm}
+ body{background:#fff;color:#000;font-size:11pt;padding:0}header,main,footer{display:none!important}#print{display:block!important}#print h1{font-size:20pt;letter-spacing:0;text-shadow:none;margin:0}#print p{color:#333;margin:4pt 0 10pt;font-size:10pt}
+ #print table{width:calc(100% - 2px);table-layout:fixed;border-collapse:collapse;font-size:9.5pt}#print :is(th,td){border:1px solid #999;padding:5pt 6pt;text-align:left;vertical-align:top;overflow-wrap:anywhere}#print th:first-child{width:8mm}#print th:nth-child(2){width:25%}#print td:first-child{font-size:14pt;line-height:1}#print tr{break-inside:avoid}#print thead{display:table-header-group}
+}
