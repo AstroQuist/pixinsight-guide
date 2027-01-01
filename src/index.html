@@ -1,4 +1,5 @@
 <!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090f1d"><title>PixGuide · Dansk håndbog til PixInsight</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '{{SCRIPTHASH}}'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Uafhængig dansk håndbog til PixInsight: over 190 værktøjer forklaret, trinvise forløb til galakser og tåger, før/efter-eksempler og udvalgte moduler og scripts.">
 <meta property="og:type" content="website"><meta property="og:locale" content="da_DK"><meta property="og:site_name" content="PixGuide">
 <meta property="og:title" content="PixGuide · Dansk håndbog til PixInsight">
@@ -9,13 +10,12 @@
 <link rel="icon" type="image/png" sizes="192x192" href="192.png"><link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch.png"><link rel="manifest" href="app.webmanifest">
 <style>
 {{STYLE}}</style>
-<header><div class="logo">{{LOGO}}<div class="brand">PixGuide<span>by AstroQuist</span></div></div><nav aria-label="Hovedmenu"></nav></header>
-<main><button id="backTrin" hidden></button><div class="hero"><small>Dansk håndbog til PixInsight 1.9.6</small><h1>Find dit værktøj</h1><label class="search"><input type="search" placeholder="Søg fx på støj, DBE eller stjerner" aria-label="Søg i kataloget"></label><button id="startflow">Start trinvis guide →</button></div>
-<div class="bar"><strong aria-live="polite"></strong><div class="filters"><select aria-label="Emne"><option value="">Alle emner</option></select><button class="sq" id="sort">A–Z</button></div></div><div id="types" role="group" aria-label="Type"></div><p id="note" role="status"></p><section></section>
-<dialog aria-labelledby="itemName"><button id="itemBack" hidden></button><div class="row"><span id="itemType"></span><button aria-label="Luk" id="close">✕</button></div>
+<header><div class="logo">{{LOGO}}<div class="brand">PixGuide<span>by AstroQuist</span></div></div><nav id="nav" aria-label="Hovedmenu"></nav></header>
+<main><button id="backTrin" hidden></button><div class="hero"><small>Dansk håndbog til PixInsight 1.9.6</small><h1 id="title">Find dit værktøj</h1><label class="search"><input id="q" type="search" placeholder="Søg i hele appen" aria-label="Søg i hele appen"></label><button id="startflow">Start trinvis guide →</button></div>
+<div id="tabs" role="navigation" aria-label="Undersider"></div><div class="bar"><strong id="status" aria-live="polite"></strong><div class="filters"><select id="emne" aria-label="Emne"><option value="">Alle emner</option></select><button class="sq" id="sort">A–Z</button></div></div><div id="types" role="group" aria-label="Type"></div><p id="note" role="status"></p><section id="list"></section>
+<dialog id="item" aria-labelledby="itemName"><button id="itemBack" hidden></button><div class="row"><span id="itemType"></span><button aria-label="Luk" id="close">✕</button></div>
 <h2 id="itemName"></h2><p id="itemInfo"></p><div id="itemMenu"></div><aside id="itemTip"></aside>
 <div class="itemLinks"><button id="showExample">Se før og efter →</button><button id="findPack">Website og installation →</button></div>
-<div id="itemRelated"></div><div class="itemActions"><button id="save"></button><button id="shareItem">Kopiér link</button></div></dialog></main>
+<div id="itemUse"></div><div id="itemRelated"></div><div class="itemActions"><button id="save"></button><button id="shareItem">Kopiér link</button></div></dialog></main>
 <footer><span>Uafhængig håndbog uden tilknytning til Pleiades Astrophoto · Favoritter gemmes lokalt i din browser.</span><button id="install" hidden>Installér app</button><button id="offline">Gem offlinekopi</button></footer>
-<script>
-{{SCRIPT}}</script></html>
+<script>{{SCRIPT}}</script></html>

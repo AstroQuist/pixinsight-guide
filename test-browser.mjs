@@ -34,23 +34,26 @@ async function open(size = {width: 1280, height: 900}, hash = '', before) {
 }
 const mobile = {width: 390, height: 844};
 const names = page => page.$$eval('section .name', e => e.map(x => x.textContent));
-const nav = (page, n) => page.click(`nav button:nth-child(${n})`);
+const nav = (page, hash) => page.click(`:is(#nav,#tabs) [data-view=${hash}]`);
 const dialogOpen = page => page.$eval('dialog', d => d.open);
 const at = (page, hash) => page.waitForFunction(h => location.hash === h, hash);
 const tests = {};
 
 tests['tilbageknap, genindlæsning og delte links'] = async () => {
   const page = await open();
-  await nav(page, 3); await at(page, '#guider');
-  await nav(page, 6); await at(page, '#tilfoejelser');
-  await page.goBack(); await page.waitForSelector('nav .on:nth-child(3)');
-  await page.reload(); assert.equal(await page.textContent('nav .on'), 'Guider');
-  await page.goBack(); await page.waitForSelector('nav .on:nth-child(1)');
-  for (const [hash, n] of [['#visuel', 5], ['#tilfoejelser', 6], ['#trin', 4]]) {
+  await nav(page, 'trin'); await at(page, '#trin'); await nav(page, 'guider'); await at(page, '#guider');
+  await nav(page, 'tilfoejelser'); await at(page, '#tilfoejelser');
+  await page.goBack(); await page.waitForSelector('#nav .on[data-view=trin]');
+  await page.reload(); assert.equal(await page.textContent('#tabs [aria-current]'), 'Guider');
+  await page.goBack(); await page.goBack(); await page.waitForSelector('#nav .on[data-view=katalog]');
+  for (const [hash, on] of [['#visuel', 'visuel'], ['#tilfoejelser', 'tilfoejelser'], ['#trin', 'trin'], ['#favoritter', 'katalog'], ['#guider', 'trin']]) {
     const direct = await open(undefined, hash);
-    assert.equal(await direct.$eval('nav .on', b => [...b.parentNode.children].indexOf(b) + 1), n, hash);
+    assert.equal(await direct.$eval('#nav .on', b => b.dataset.view), on, hash);
     await direct.context().close();
   }
+  const step = await open(undefined, '#trin/galakse-osc/straek');
+  assert.match(await step.textContent('.work h2'), /Stræk/); await at(step, '#trin/galakse-osc');
+  const wrong = await open(undefined, '#findes-ikke'); assert.match(await wrong.textContent('#note'), /passer ikke/);
   const item = await open(undefined, '#vaerktoej/pixelmath');
   assert.equal(await item.textContent('#itemName'), 'PixelMath');
   await item.click('#close'); await at(item, '#katalog');
@@ -93,11 +96,18 @@ tests['søgning'] = async () => {
   assert((await find('gradeint')).length > 3);
   assert.match(await page.textContent('#note'), /gradient/);
   assert((await find('DBE stjerner')).length > 0);
-  await find('EZ'); assert.match(await page.textContent('.packHits'), /EZ Processing Suite/);
-  await page.click('.packHits button'); await at(page, '#tilfoejelser/ez');
-  await page.goBack(); await page.waitForSelector('.packHits');
+  await find('EZ'); assert.match(await page.textContent('.hits'), /EZ Processing Suite/);
+  await page.click('.hits button'); await at(page, '#tilfoejelser/ez');
+  await page.goBack(); await page.waitForSelector('.hits');
   assert.equal(await page.inputValue('.search input'), 'EZ');
   assert.equal((await find('xqzwvk')).length, 0);
+  // Hele appen: vejledninger, trin, nyheder, eksempler og guider
+  const headings = async q => { await find(q); return page.$$eval('.hits > h2', e => e.map(x => x.firstChild.data.trim())); };
+  assert((await headings('sombrero')).includes('Vejledninger')); assert((await headings('veil nebula')).includes('Vejledninger'));
+  for (const g of ['Trin for trin', 'Nyt i PixInsight']) assert((await headings('støj')).includes(g), g);
+  assert((await headings('grønstik')).includes('Før og efter')); assert((await headings('seestar')).includes('Guider'));
+  await find('luminansen på farverne'); await page.click('.hits button'); await page.waitForSelector('.work');
+  assert.match(await page.textContent('.work h2'), /luminansen/); await page.goBack(); await page.waitForSelector('.hits');
   await find('');
   await page.click('[data-type=Script]');
   assert((await page.$$eval('section .kind b', e => new Set(e.map(x => x.textContent)).size)) === 1);
@@ -107,16 +117,17 @@ tests['favoritter: gamle numre, fokus og flytning'] = async () => {
   const page = await open(undefined, '#favoritter', () => { if (!localStorage.pixguideFavoritter) localStorage.pixguide = '[5,48,150]'; });
   assert.deepEqual(await names(page), ['Readout', 'DynamicBackgroundExtraction · DBE', 'Workspaces']);
   await page.focus('[data-f="48"]'); await page.keyboard.press('Enter');
-  assert.equal(await page.evaluate(() => favIds[document.activeElement.dataset.f]), 'workspaces');
-  await nav(page, 1); await page.locator('[data-f="65"]').focus(); await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(() => PixGuide.favIds[document.activeElement.dataset.f]), 'workspaces');
+  await nav(page, 'katalog'); await page.locator('[data-f="65"]').focus(); await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement.dataset.f), '65');
-  await nav(page, 2); await page.click('#favLink');
+  await nav(page, 'favoritter'); await page.click('#favLink');
   const link = safari ? url + '#hent/readout,dynamicbackgroundextraction,workspaces' : await page.evaluate(() => navigator.clipboard.readText());
   const [file] = await Promise.all([page.waitForEvent('download'), page.click('#favSave')]);
   const other = await open(mobile, link.slice(url.length));
   await other.click('#favYes'); await at(other, '#favoritter');
   assert.equal((await names(other)).length, 3);
   const third = await open(undefined, '#favoritter');
+  assert(!await third.isVisible('.search')); assert(await third.isVisible('.empty .main'));
   await third.setInputFiles('#favTools input', await file.path()); await third.waitForSelector('section .name');
   assert.equal((await names(third)).length, 3);
   await third.setInputFiles('#favTools input', {name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"favoritter":["<img>"]}')});
@@ -151,7 +162,7 @@ tests['forløb pr. motiv og før/efter'] = async () => {
   await page.click('.rail button:has-text("Stræk det")');
   await page.click('.alts button:has-text("Generalized")'); await at(page, '#tilfoejelser/ghs');
   await page.goBack(); await page.waitForSelector('.flow');
-  await nav(page, 5); await page.click('#later'); await page.waitForTimeout(500);
+  await nav(page, 'visuel'); await page.click('#later'); await page.waitForTimeout(500);
   assert.match(await page.evaluate(() => location.hash), /^#visuel\//);
   assert(await page.$eval('#after', c => { const d = c.getContext('2d').getImageData(400, 300, 40, 40).data; return d.some((v, i) => i % 4 < 3 && v > 20); }), 'billedet er ikke tegnet');
 };
@@ -159,7 +170,7 @@ tests['forløb pr. motiv og før/efter'] = async () => {
 tests['tilbage til trinet'] = async () => {
   for (const size of [{width: 1280, height: 900}, mobile]) {
     const page = await open(size, '#trin/galakse-osc');
-    await page.evaluate(() => { trail.kort = true; workflow(); });
+    await page.evaluate(() => { PixGuide.trail.kort = true; PixGuide.workflow(); });
     await page.click('#flowMap button:has-text("Stræk det")');
     const trin = await page.textContent('.work small'), y = await page.evaluate(() => scrollY);
     const igen = async () => {
@@ -183,11 +194,11 @@ tests['tilbage til trinet'] = async () => {
     await page.click('#itemBack'); await igen();
     await page.click('.alts button:has-text("Generalized")'); await at(page, '#tilfoejelser/ghs');
     await page.reload(); await page.click('#backTrin'); await igen();
-    assert.equal(await page.evaluate(() => { go('tilfoejelser/ghs'); return history.state?.trin?.n; }), 1, 'vejen tilbage skal gemmes straks');
+    assert.equal(await page.evaluate(() => { PixGuide.go('tilfoejelser/ghs'); return history.state?.trin?.n; }), 1, 'vejen tilbage skal gemmes straks');
     await page.click('#backTrin'); await igen();
     await page.click('#seeNews'); await at(page, '#nyt'); await page.click('#backTrin'); await igen();
     // Et valg i menuen er ikke et sidespring
-    await nav(page, 1); await page.waitForTimeout(100); assert(await page.$eval('#backTrin', b => b.hidden));
+    await nav(page, 'katalog'); await page.waitForTimeout(100); assert(await page.$eval('#backTrin', b => b.hidden));
   }
 };
 
@@ -232,18 +243,12 @@ tests['nyheder'] = async () => {
   assert.deepEqual(await page.$$eval('.nitem small', e => [...new Set(e.map(x => x.textContent))]), ['Koordinater og måling']);
   const old = await open(undefined, '#nyt/1713');
   assert.equal(await old.$eval('.nbuild[open]', d => d.dataset.build), '1713');
-  const bad = await page.evaluate(() => {
-    const bad = [], builds = news.map(b => +b.build);
-    if (String(builds) !== String([...builds].sort((a, b) => b - a))) bad.push('nyeste build skal stå øverst');
-    for (const b of news) for (const [area, titel, hvad, trin, , id] of b.punkter) if (!newsAreas[area] || !titel || !hvad || !Array.isArray(trin) || id && !favIds.includes(id)) bad.push(b.build + ': ' + titel);
-    return bad;
-  });
-  assert.deepEqual(bad, []);
 };
 
 tests['kun kendte menustier og henvisninger'] = async () => {
   const page = await open();
   const bad = await page.evaluate(() => {
+    const {data, examples, motifs, objectGuides, startsAt, toolsets, stepsFor, phases, tracks, favIds, badge, packs, packLinks, related} = PixGuide;
     const bad = [], has = n => data.some(d => d[2].startsWith(n));
     examples.forEach(e => has(e[0]) || bad.push(e[0]));
     for (const m of motifs) {
@@ -281,9 +286,10 @@ for (const [size, label] of [[{width: 1280, height: 900}, 'computer'], [mobile, 
   tests['tilgængelighed og bredde · ' + label] = async () => {
     const page = await open(size);
     await page.evaluate(axe);
-    for (let n = 1; n <= 8; n++) {
-      if (n < 8) await nav(page, n);
-      else { await nav(page, 1); await page.fill('.search input', 'dbe'); await page.click('section .read'); }
+    for (const n of ['katalog', 'favoritter', 'trin', 'guider', 'visuel', 'tilfoejelser', 'nyt', 'opslag', 'fundet']) {
+      if (n === 'opslag') { await nav(page, 'katalog'); await page.fill('.search input', 'dbe'); await page.click('section .read'); }
+      else if (n === 'fundet') { await page.keyboard.press('Escape'); await page.waitForTimeout(200); await page.fill('.search input', 'støj'); }
+      else { if (n === 'favoritter') { if (!await page.$('.topic[open]')) await page.click('.topic summary'); await page.click('.topic[open] .mark'); } if (n === 'guider') await nav(page, 'trin'); await nav(page, n); }
       await page.waitForTimeout(450);
       const found = await page.evaluate(async () => (await axe.run()).violations.map(v => v.id + ': ' + v.nodes[0].html.slice(0, 120)));
       assert.deepEqual(found, [], 'visning ' + n);

@@ -13,7 +13,7 @@ Kun ét værktøj må vedligeholde indholdet ad gangen.
 
 ## Første uge i måneden: gennemgå det hele
 
-- **Tilføjelser** (`src/data/tilfoejelser.js`): Kontrollér hos udviklerne licens, pris og valuta, versionskrav, installationsvejledning, website, signatur og præcis installationsadresse. Søg efter nye moduler og scripts, som flere uafhængige kilder bruger, fx AstroBin, Cloudy Nights og PixInsight-fora. Prioritér deep-sky, mono/LRGB, dualband og smalbånd. Gennemgå også enkeltværktøjer i pakker, så de kan findes i søgningen. Ret kontroldatoen i `src/js/5-tilfoejelser.js`.
+- **Tilføjelser** (`src/data/tilfoejelser.js`): Kontrollér hos udviklerne licens, pris og valuta, versionskrav, installationsvejledning, website, signatur og præcis installationsadresse. Søg efter nye moduler og scripts, som flere uafhængige kilder bruger, fx AstroBin, Cloudy Nights og PixInsight-fora. Prioritér deep-sky, mono/LRGB, dualband og smalbånd. Gennemgå også enkeltværktøjer i pakker, så de kan findes i søgningen. Ret `packsChecked` nederst i filen.
 - **Vejledninger pr. motiv** (`src/data/objektguider.js`): Find nyere og bedre artikler og videoer til farve- og monokamera. Fjern døde links, og markér ældre vejledninger. Mindst tre pr. motiv og kamera. Ret `guidesChecked`.
 - **Videoer:** Kontrollér, at de findes, og markér ældre versioner.
 - **Links:** Læs seneste kørsel af Linktjek i GitHub, og ret døde og flyttede links.
@@ -29,7 +29,7 @@ Kun ét værktøj må vedligeholde indholdet ad gangen.
 
 ## Må ikke ændres
 
-- Et eksisterende `id` i `src/data/katalog.json` må aldrig ændres, slettes eller genbruges.
+- Et eksisterende `id` i `src/data/katalog.json` og `src/data/forloeb.js` må aldrig ændres, slettes eller genbruges.
 - `src/data/favoritter-1.0.0.json`.
 - Adresserne efter `#`, som står i README.
 - Tests og GitHub-workflows må ikke ændres eller svækkes for at få en opdatering igennem.
@@ -38,7 +38,7 @@ Kun ét værktøj må vedligeholde indholdet ad gangen.
 
 1. Hent seneste `main`, og lav en gren med dato, fx `indhold-2027-02-01`.
 2. Ret kun i `src/`, `README.md` og `CHANGELOG.md`. `dist/` bygges automatisk.
-3. Kør `node build.mjs`, `node test.mjs` og `npm ci && node test-browser.mjs`.
+3. Kør `npm ci`, `node build.mjs`, `node test.mjs` og `node test-browser.mjs`. `test.mjs` kontrollerer alt indhold og siger, hvad der er forkert.
 4. Opret en pull request til `main` med korte kilder.
 5. Afvent, at Test og udgiv PixGuide og Linktjek er bestået i GitHub.
 

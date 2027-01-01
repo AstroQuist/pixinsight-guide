@@ -1,8 +1,19 @@
 // Trin for trin: valg, overblik og det enkelte trin. Selve indholdet ligger i src/data/forloeb.js.
-let trail={motiv:'galakse',filter:'osc',start:'stak',vaerktoej:'ind',forloeb:{}},persist=true;
+import {cameras, captures, motifs, phases, startsAt, stepsFor, toolsets, tracks} from '../data/forloeb.js';
+import {baseName, breakable} from './opslag.js';
+import {data, favIds} from './katalogdata.js';
+import {$, icon, list} from './grundlag.js';
+import {guidesChecked, objectGuides} from '../data/objektguider.js';
+import {news} from '../data/nyheder.js';
+import {go, keepRoute, openItem} from './visning.js';
+import {flowWith} from './koblinger.js';
+import {examples} from '../data/eksempler.js';
+import {enterVisual} from './foer-efter.js';
+
+export let trail={motiv:'galakse',filter:'osc',start:'stak',vaerktoej:'ind',forloeb:{}},persist=true;
 try{Object.assign(trail,JSON.parse(localStorage.pixguideTrin||'{}'))}catch{persist=false}
-function saveTrail(){try{localStorage.pixguideTrin=JSON.stringify(trail)}catch{persist=false}}
-function fixTrail(){
+export function saveTrail(){try{localStorage.pixguideTrin=JSON.stringify(trail)}catch{persist=false}}
+export function fixTrail(){
  const m=motifs.find(x=>x.id===trail.motiv)||motifs[0];trail.motiv=m.id;
  if(!m.filtre.includes(trail.filter))trail.filter=m.filtre.find(f=>captures[f].kamera===captures[trail.filter]?.kamera)||m.filtre[0];
  if(!startsAt[trail.start])trail.start='stak';if(!toolsets[trail.vaerktoej])trail.vaerktoej='ind';
@@ -29,12 +40,20 @@ function position(steps,r){
 }
 
 const trailHash=()=>'trin/'+trail.motiv+'-'+trail.filter;
-const badge={betalt:'Betalt',gratis:'Gratis tilføjelse',indbygget:'Indbygget'};
+export const badge={betalt:'Betalt',gratis:'Gratis tilføjelse',indbygget:'Indbygget'};
 const months=['jan.','feb.','marts','april','maj','juni','juli','aug.','sep.','okt.','nov.','dec.'];
 const when=d=>d?months[+d.slice(5)-1]+' '+d.slice(0,4):'dato ikke oplyst';
 
+// Vælger et forløb ud fra en adresse. Med et trin-id vælges også trinet, hvis det findes i forløbet.
+export function openStep(motiv,filter,id){
+ if(!motifs.some(m=>m.id===motiv))return false;
+ trail.motiv=motiv;if(captures[filter])trail.filter=filter;fixTrail();
+ const f=id&&flowWith(trail.motiv,trail.filter,id);
+ if(f){trail.start=f.start;trail.vaerktoej=f.vaerktoej;record().staar=id}
+ saveTrail();return !!f;
+}
 // Kort navn på det trin, man står ved. Bruges på tilbageknappen.
-function trailStep(){
+export function trailStep(){
  fixTrail();
  const steps=currentSteps(),n=position(steps,record()),s=steps[n];
  return s?'trin '+(n+1)+': '+s.titel:'Trin for trin';
@@ -83,12 +102,12 @@ function endHtml(steps,done){
   +'<div class="row"><button id="prev">Tilbage</button><button id="forward">Start forfra</button></div>';
 }
 
-function workflow(){
+export function workflow(){
  fixTrail();
  const {motiv,filter}=trail,m=motifs.find(x=>x.id===motiv),kamera=captures[filter].kamera;
  const steps=currentSteps(),r=record(),done=new Set(r.gjort.filter(id=>steps.some(s=>s.id===id))),total=steps.length,n=position(steps,r),end=n===total,s=steps[n],open=trail.kort===true;
  const guides=objectGuides[motiv].filter(g=>g[3]==='begge'||g[3]===kamera);
- $('strong').textContent=m.navn+' · '+cameras[kamera].toLowerCase();
+ $('#status').textContent=m.navn+' · '+cameras[kamera].toLowerCase();
  list.innerHTML='<div class="flow">'+choicesHtml(m,kamera)
   +'<div class="progress"><span>'+done.size+' af '+total+' trin færdige</span><progress max="'+total+'" value="'+done.size+'" aria-label="Fremdrift"></progress><button class="sq" id="mapToggle" aria-expanded="'+open+'">'+(open?'Vis kort overblik':'Vis hele processen')+'</button></div>'
   +(open?flowMap(steps,n,done):miniMap(steps,n,done))
@@ -123,5 +142,3 @@ function workflow(){
  const ex=examples.findIndex(e=>baseName(i)===e[0]);
  if(ex>=0){$('.work aside').insertAdjacentHTML('beforebegin','<button id="see">Se før og efter →</button>');$('#see').onclick=()=>enterVisual(ex)}
 }
-
-$('#startflow').onclick=()=>openView('trin');

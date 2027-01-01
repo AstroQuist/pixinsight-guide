@@ -1,10 +1,11 @@
 // Samler kildefilerne i src/ til den færdige app i dist/.
 import {readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {build, transform} from 'esbuild';
 
 const text = name => readFileSync(new URL('src/' + name, import.meta.url), 'utf8');
 const json = name => JSON.parse(text('data/' + name));
-const literal = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 // Funktionen som erstatning forhindrer, at $-tegn i koden tolkes af replace.
 const insert = (target, mark, value) => {
   if (target.split(mark).length !== 2) throw new Error(mark + ' skal findes præcis én gang');
@@ -12,34 +13,14 @@ const insert = (target, mark, value) => {
 };
 
 const katalog = json('katalog.json');
-const data = [
-  katalog.map(k => [k.type, k.emne, k.navn, k.beskrivelse, k.raad]),
-  json('guider.json').map(g => [g.titel, g.trin.map(t => [t.titel, t.tekst])]),
-  json('kilder.json').map(k => [k.navn, k.url]),
-];
-
-// Rækkefølgen er vigtig: filerne deler ét fælles script.
-let script = 'const [data,guides,refs]=' + literal(data) + ';\n'
-  + 'const favIds=' + literal(katalog.map(k => k.id)) + ',oldOrder=' + literal(json('favoritter-1.0.0.json')) + ',menus=' + literal(katalog.map(k => k.menu || '')) + ';\n' + [
-  'js/1-grundlag.js',
-  'js/1a-soegning.js',
-  'js/1b-opslag.js',
-  'data/objektguider.js',
-  'data/forloeb.js',
-  'js/2-trin-for-trin.js',
-  'js/3-foer-efter-eksempler.js',
-  'js/4-foer-efter.js',
-  'data/tilfoejelser.js',
-  'js/5-tilfoejelser.js',
-  'data/nyheder.js',
-  'js/5a-nyt.js',
-  'js/6-visning.js',
-].map(text).join('');
+// Modulerne i src/js samles til ét script, så appen stadig er én fil uden afhængigheder.
+const bundle = await build({entryPoints: [fileURLToPath(new URL('src/js/main.js', import.meta.url))], bundle: true, write: false, minify: true, format: 'iife', target: 'es2022', charset: 'utf8', loader: {'.webp': 'dataurl'}, legalComments: 'none'});
+const script = '\n' + bundle.outputFiles[0].text.trim().replaceAll('</script', '<\\/script') + '\n';
 const banner = 'data:image/webp;base64,' + readFileSync(new URL('src/filer/banner.webp', import.meta.url)).toString('base64');
-const rosette = readFileSync(new URL('src/filer/rosette.webp', import.meta.url)).toString('base64');
-script = insert(script, '{{ROSETTE}}', 'data:image/webp;base64,' + rosette);
+const style = (await transform(insert(text('style.css'), '{{BANNER}}', banner), {loader: 'css', minify: true, charset: 'utf8'})).code;
 
-const html = insert(insert(insert(text('index.html'), '{{LOGO}}', text('filer/logo.svg').trim()), '{{STYLE}}', insert(text('style.css'), '{{BANNER}}', banner)), '{{SCRIPT}}', script);
+let html = text('index.html');
+for (const [mark, value] of [['{{LOGO}}', text('filer/logo.svg').trim()], ['{{STYLE}}', style], ['{{SCRIPTHASH}}', 'sha256-' + createHash('sha256').update(script).digest('base64')], ['{{SCRIPT}}', script]]) html = insert(html, mark, value);
 
 const dist = new URL('dist/', import.meta.url);
 rmSync(dist, {recursive: true, force: true});

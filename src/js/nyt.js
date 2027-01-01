@@ -1,9 +1,14 @@
 // Nyheder i PixInsight pr. build.
+import {news, newsAreas, newsChecked, newsUpdate} from '../data/nyheder.js';
+import {$, icon, list} from './grundlag.js';
+import {baseName, breakable} from './opslag.js';
+import {favIds} from './katalogdata.js';
+import {openItem} from './visning.js';
+
 let newsArea='';
-function newsView(openBuild){
+export function newsView(openBuild){
  const latest=news[0];
- $('h1').textContent='Nyt i PixInsight';
- $('strong').textContent='Nyeste: 1.9.6 build '+latest.build;
+ $('#status').textContent='Nyeste: 1.9.6 build '+latest.build;
  const link=([navn,url])=>'<a href="'+url+'" target="_blank" rel="noopener">'+navn+'</a>';
  const item=([area,titel,hvad,trin,pas,id])=>'<article class="nitem"><small>'+newsAreas[area]+'</small><h3>'+breakable(titel)+'</h3><p>'+hvad+'</p>'
   +(trin.length?'<h4>Sådan bruger du det</h4><ol>'+trin.map(t=>'<li>'+t+'</li>').join('')+'</ol>':'')

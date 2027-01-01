@@ -1,4 +1,5 @@
 // Fælles søgning for katalog og tilføjelser: æøå/ae-oe-aa, synonymer på dansk og engelsk samt små stavefejl.
+
 const norm=s=>s.toLowerCase().replaceAll('α','a').replace(/[^a-z0-9æøå]+/g,' ').trim();
 const fold=s=>norm(s).replaceAll('æ','ae').replaceAll('ø','oe').replaceAll('å','aa');
 const synonyms=[
@@ -30,7 +31,7 @@ const synonyms=[
 ].map(g=>g.split(' ').map(fold));
 const synonymsFor=w=>synonyms.find(g=>g.includes(w))||[];
 
-function makeDoc(name,topic,rest){
+export function makeDoc(name,topic,rest){
  const all=' '+fold([name,topic,rest].join(' '))+' ';
  return {name:' '+fold(name)+' ',topic:' '+fold(topic)+' ',all,glued:all.replaceAll(' ','')};
 }
@@ -55,12 +56,15 @@ function distance(a,b){
  }
  return d[a.length][b.length];
 }
+// Alle tekster, der kan søges i. De bruges også til at rette stavefejl.
+const corpus=[];
+export function addDocs(docs){corpus.push(...docs);return docs}
 let vocabulary;
 function correct(w){
  if(w.length<5)return;
  if(!vocabulary){
   vocabulary=new Map();
-  for(const doc of [...toolDocs,...packDocs])for(const v of doc.all.split(' '))if(v.length>3)vocabulary.set(v,(vocabulary.get(v)||0)+1);
+  for(const doc of corpus)for(const v of doc.all.split(' '))if(v.length>3)vocabulary.set(v,(vocabulary.get(v)||0)+1);
   for(const v of synonyms.flat())if(v.length>3&&!vocabulary.has(v))vocabulary.set(v,1);
  }
  const max=w.length>7?2:1;let best,score=Infinity;
@@ -71,9 +75,9 @@ function correct(w){
  }
  return best;
 }
-const known=w=>[...toolDocs,...packDocs].some(doc=>wordScore(doc,w));
+const known=w=>corpus.some(doc=>wordScore(doc,w));
 // Retter stavefejl én gang for hele appen, så katalog og tilføjelser viser det samme.
-function parseQuery(q){
+export function parseQuery(q){
  let fixed=false;
  const words=fold(q).split(' ').filter(Boolean).map(w=>{
   if(known(w))return w;
@@ -83,11 +87,10 @@ function parseQuery(q){
  });
  return {words,corrected:fixed?words.join(' '):''};
 }
-function search(docs,words){
+export function search(docs,words){
  const rate=need=>docs.map((doc,i)=>{
   const s=words.map(w=>wordScore(doc,w)),hits=s.filter(Boolean).length;
   return {i,hits,score:s.reduce((a,b)=>a+b,0),ok:need==='all'?hits===words.length:hits>0};
  }).filter(r=>r.ok).sort((a,b)=>b.hits-a.hits||b.score-a.score||a.i-b.i).map(r=>r.i);
  return {all:rate('all'),some:()=>rate('some')};
 }
-const toolDocs=data.map(d=>makeDoc(d[2],d[1],d[0]+' '+d[3]+' '+d[4]));

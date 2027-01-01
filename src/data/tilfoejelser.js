@@ -1,5 +1,5 @@
 const community='https://app.astrobin.com/forum/topic/224602/processing/must-have-scripts-for-pix-insite',photon='https://millenniumphoton.com/references/logiciels/',cosmic='https://cosmicphotons.com/scripts/',osc='https://sweetmanastrophoto.com/pixinsight-one-shot-color-nebula-workflow/',introPI='https://www.reflected-space.com/tutorials/pixinsight-beginner-tutorial/';
-const packs=[
+export const packs=[
 {title:'Seti Astro Scripts',maker:'Seti Astro',kind:'Scripts',tags:['Stræk','Stjerner','Smalbånd'],key:'seti',rec:'Alsidig gratis start',site:'https://www.setiastro.com/pjsr-scripts',repo:'https://updates.setiastro.com/',
 why:'Få et første stræk, behandl stjerner separat og afprøv smalbåndsfarver uden at bygge hver kombination i PixelMath.',
 use:'Prøv Statistical Stretch på en Linear kopi og Star Stretch på et separat stjernebillede. Perfect Palette Picker sammenligner 12 paletter på de samme data.',
@@ -70,7 +70,7 @@ refs:[['AstroBin',community],['Sammenligning','https://www.youtube.com/watch?v=M
 ];
 const indexGuide=['Astro-photographie','https://www.astro-photographie.fr/pixinsight_repositories.html'];
 const apSite='https://www.astroprocessing.com/repository.html',apRepo='https://pixinsight.astroprocessing.com/';
-const extra=[
+export const extra=[
 {key:'ez',title:'EZ Processing Suite',maker:'Deep Skies · tilpasset udgave af S. Dimants EZ Suite',kind:'Scripts',tags:['Stræk','Støj','Skarphed','Stjerner','HDR','Stakning'],site:'https://deepskies.space/?lang=en',repo:'https://deepskies.space/pixinsight/1.9.4/ez_processing_suite/',
 rec:'Seks klassiske værktøjer',why:'Guidede trin fra live-stakning til færdigt billede. På en færdig Linear stak ville jeg først prøve EZ Soft Stretch på en kopi.',
 tools:['EZ Live Stack · følg stakningen under optagelsen','EZ Soft Stretch · løft svagt signal i små trin','EZ Denoise · lav en RistaMask til støjreduktion','EZ Star Reduction · dæmp stjerner med StarNet2','EZ Decon · skarphed ud fra målte stjerneprofiler','EZ HDR · dæmp kontrasten i lyse kerner'],
@@ -175,4 +175,8 @@ for(const p of packs){
  p.refs=p.refs.filter(r=>!r[1].includes('youtube.com/'));
  p.label=p.license||(p.mixed?'Gratis basis · betalt udvidelse':p.paid?'Betaling · gratis prøve':'Gratis')
 }
-const videoCount=new Set(packs.flatMap(p=>p.videos.map(v=>v[1]))).size;
+export const videoCount=new Set(packs.flatMap(p=>p.videos.map(v=>v[1]))).size;
+// Opslag i kataloget, der hører til en pakke.
+export const packLinks={'PhotometricMosaic':'pmm','CanonBandingReduction':'mop','DarkStructureEnhance':'mop','NBRGBCombination':'mop','PreviewAggregator':'mop','DrawSignature':'mop','AberrationInspector':'mop','BlurXTerminator':'rc','NoiseXTerminator':'rc','StarXTerminator':'rc','StarNet2':'sn','GeneralizedHyperbolicStretch':'ghs','ColorMask':'mask'};
+// Hvornår listen sidst er gennemgået.
+export const packsChecked='1. januar 2027';

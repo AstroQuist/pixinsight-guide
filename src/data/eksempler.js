@@ -1,4 +1,5 @@
-const examples=[
+// Eksemplerne i Før/efter: værktøj, titel, hvad man ser, prøv selv, pas på, forklaring.
+export const examples=[
 ['LocalHistogramEqualization','Lokal kontrast','Følg de forgrenede støvbånd oven over stjernehoben. De mørke kanter træder tydeligere frem, mens de store lysområder ændrer sig mindre.','Start med lav Amount. Sammenlign to forskellige radier på samme preview.','Lyse rande langs støvet eller en grynet tåge tyder på for høj styrke.','Her forstærkes forskellen fra et lokalt gennemsnit. PixInsight bruger lokale histogrammer.'],
 ['DynamicBackgroundExtraction','Fjern en gradient','Se på himlen øverst til venstre. Før-visningen har fået en kunstig lysgradient. Efter-visningen viser, hvad der sker, når den trækkes fra.','Placér DBE-punkter på fri himmel. Brug Subtraction ved tilført lys, og se på modellen.','Kan du genkende formen på Rosette Nebula i modellen, skal punkterne flyttes.','Gradienten er lagt til som øvelse. Normal styrke fjerner det kendte bidrag, mens høj styrke overkorrigerer.'],
 ['ScreenTransferFunction','Midlertidigt skærmstræk','Se stjernerne og tågen dukke frem fra det mørke felt. STF ændrer kun det, du ser på skærmen.','Slå STF til og fra. Sammenkæd RGB-kanalerne, når du vil kontrollere farvestik.','Hvis en eksporteret fil ser sort ud, kan du have glemt det permanente stræk.','Før-visningen er gjort kunstigt mørk. Den er ikke en Linear råfil.'],
@@ -12,4 +13,4 @@ const examples=[
 ['SCNR','Reducer grønstik','Før er gjort kunstigt grønlig. Kig på den mørke baggrund og de klare stjerner, mens du sammenligner.','Kontrollér først farvekalibreringen. Vælg kun grøn, hvis du vil dæmpe et reelt grønt overskud.','I SHO kan grøn være vigtig brintemission. Undgå automatisk at fjerne den.','En forenklet korrektion reducerer grønt, hvor det overstiger gennemsnittet af rødt og blåt.'],
 ['MorphologicalTransformation','Dæmp små stjerner','Vælg Detalje. Hold øje med de små stjerner omkring de mørke strukturer, mens du trækker skillelinjen.','Brug en kontrolleret stjernemaske og en lav Amount. Start med én iteration.','Forsvinder små stjerner, eller opstår der mørke huller, så sænk effekten.','En lokal minimumsfiltrering blandes ind ved små lyse toppe. Udvælgelsen kan også ramme detaljer i tågen.']
 ];
-let ex=0,zoomed=false,level=1,backMode=0;
+
