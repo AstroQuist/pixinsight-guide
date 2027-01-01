@@ -152,6 +152,41 @@ tests['forløb pr. motiv og før/efter'] = async () => {
   assert(await page.$eval('#after', c => { const d = c.getContext('2d').getImageData(400, 300, 40, 40).data; return d.some((v, i) => i % 4 < 3 && v > 20); }), 'billedet er ikke tegnet');
 };
 
+tests['tilbage til trinet'] = async () => {
+  for (const size of [{width: 1280, height: 900}, mobile]) {
+    const page = await open(size, '#trin/galakse-osc');
+    await page.evaluate(() => { trail.kort = true; workflow(); });
+    await page.click('#flowMap button:has-text("Stræk det")');
+    const trin = await page.textContent('.work small'), y = await page.evaluate(() => scrollY);
+    const igen = async () => {
+      await page.waitForFunction(() => location.hash === '#trin/galakse-osc');
+      await page.waitForTimeout(100);
+      assert.equal(await page.textContent('.work small'), trin);
+      assert(await page.$eval('#backTrin', b => b.hidden));
+      assert(await page.evaluate(() => !document.querySelector('dialog').open));
+    };
+    // Tilføjelse, også efter rul, genindlæsning og endnu et skridt
+    await page.click('.alts button:has-text("Generalized")'); await at(page, '#tilfoejelser/ghs');
+    assert.match(await page.textContent('#backTrin'), /Tilbage til trin \d+: Stræk det/);
+    await page.evaluate(() => scrollTo(0, 400)); await page.waitForTimeout(100);
+    assert(await page.$eval('#backTrin', b => { const r = b.getBoundingClientRect(); return r.top >= 0 && r.bottom < innerHeight && document.elementFromPoint(r.left + 20, r.top + 20) === b; }), 'knappen skal blive på skærmen');
+    assert(await page.evaluate(() => { const h = document.querySelector('header'), b = document.querySelector('#backTrin').getBoundingClientRect(); return getComputedStyle(h).position !== 'sticky' || h.getBoundingClientRect().bottom <= b.top; }), 'knappen må ikke dække menuen');
+    await page.click('#backTrin'); await igen();
+    assert(Math.abs(await page.evaluate(() => scrollY) - y) < 300, 'samme sted på siden');
+    // Opslag og videre derfra
+    await page.click('.tool'); await page.waitForSelector('dialog[open]');
+    await page.click('#itemRelated button'); await page.waitForTimeout(150);
+    await page.click('#itemBack'); await igen();
+    await page.click('.alts button:has-text("Generalized")'); await at(page, '#tilfoejelser/ghs');
+    await page.reload(); await page.click('#backTrin'); await igen();
+    assert.equal(await page.evaluate(() => { go('tilfoejelser/ghs'); return history.state?.trin?.n; }), 1, 'vejen tilbage skal gemmes straks');
+    await page.click('#backTrin'); await igen();
+    await page.click('#seeNews'); await at(page, '#nyt'); await page.click('#backTrin'); await igen();
+    // Et valg i menuen er ikke et sidespring
+    await nav(page, 1); await page.waitForTimeout(100); assert(await page.$eval('#backTrin', b => b.hidden));
+  }
+};
+
 tests['nyheder'] = async () => {
   const page = await open(undefined, '#nyt');
   assert.match(await page.textContent('.nbuild[open] h2'), /Nyeste/);

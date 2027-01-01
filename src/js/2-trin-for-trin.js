@@ -122,6 +122,12 @@ const badge={betalt:'Betalt',gratis:'Gratis tilføjelse',indbygget:'Indbygget'};
 const months=['jan.','feb.','marts','april','maj','juni','juli','aug.','sep.','okt.','nov.','dec.'];
 const when=d=>d?months[+d.slice(5)-1]+' '+d.slice(0,4):'dato ikke oplyst';
 
+// Kort navn på det trin, man står ved. Bruges på tilbageknappen.
+function trailStep(){
+ fixTrail();
+ const {motiv,filter,start,vaerktoej}=trail,steps=stepsFor(motiv,filter,start,vaerktoej),s=steps[+trail.naaet[[motiv,filter,start,vaerktoej].join('-')]||0];
+ return s?'trin '+(steps.indexOf(s)+1)+': '+s.titel:'Trin for trin';
+}
 const bigScreen=()=>matchMedia('(min-width:1100px)').matches;
 // Hele forløbet som et kort: faser fra venstre mod højre, og under dem de billeder, der behandles for sig.
 function flowMap(steps,n){
@@ -152,7 +158,7 @@ function workflow(){
   +(end?'<small>Gennemført</small><h2>Dit billede er færdigt</h2><p>Du kan gå tilbage til et trin eller vælge et nyt motiv ovenfor.</p>'
    :'<small>Trin '+(n+1)+' af '+total+'</small><h2>'+s.titel+'</h2><button class="tool">'+breakable(baseName(i))+' '+icon(4)+'</button>'+(pro?'<span class="art betalt">Betalt modul fra RC Astro</span>':extraScript?'<span class="art gratis">Ekstra script</span>':'')
    +'<p>'+s.tekst+'</p><aside><b>Forslag til start</b>'+s.forslag+'</aside><h3>Kontrollér resultatet</h3><p>'+s.kontrol+'</p>'
-   +(s.alt.length?'<h3>Andre værktøjer</h3><div class="alts">'+s.alt.map((a,j)=>'<button data-alt="'+j+'">'+a[0]+'<span class="art '+a[1]+'">'+badge[a[1]]+'</span></button>').join('')+'</div>':''))
+   +(s.alt.length?'<h3>Andre værktøjer</h3><div class="alts">'+s.alt.map((a,j)=>'<button data-alt="'+j+'"'+(a[2].startsWith('http')?' title="Åbner i en ny fane"':'')+'>'+a[0]+(a[2].startsWith('http')?' ↗':'')+'<span class="art '+a[1]+'">'+badge[a[1]]+'</span></button>').join('')+'</div>':''))
   +'<div class="row"><button id="prev"'+(n?'':' disabled')+'>Tilbage</button><button id="forward">'+(end?'Start forfra':n===total-1?'Afslut':'Næste trin')+'</button></div></article>'
   +(open?'':'<div class="rail">'+steps.map((d,j)=>'<button data-step="'+j+'" class="'+(j===n?'current':'')+'"'+(j===n?' aria-current="step"':'')+'><b>'+(j<n?'✓':j+1)+'</b>'+d.titel+'</button>').join('')+'</div>')+'</div>'
   +'<h2 class="gh">De bedste vejledninger · '+m.navn+'</h2><p class="gn">Udvalgt '+guidesChecked+' til '+cameras[kamera].toLowerCase()+'. De fleste er på engelsk. Nogle bruger betalte moduler.</p><div class="guides">'
