@@ -1,5 +1,9 @@
 # Ændringer
 
+## 1.7.0 · 1. januar 2027
+
+Når man går videre fra Trin for trin til et opslag, en tilføjelse, før/efter eller Nyt, viser en knap vejen tilbage til det trin, man kom fra. Knappen bliver på skærmen, når man ruller. Værktøjer, der åbner i en ny fane, er mærket med ↗.
+
 ## 1.6.4 · 1. januar 2027
 
 Objekttyperne står nu på engelsk: Galaxy, Emission Nebula, Planetary Nebula, Dark Nebula, Reflection Nebula og Supernova Remnant. Adresser og gemt fremdrift er uændrede.

@@ -49,7 +49,7 @@ function render(){
  if(mode===5)return addons();
  if(mode===4){
   visualGuide();
-  if(backMode!==4){
+  if(backMode!==4&&!history.state?.trin){
    list.insertAdjacentHTML('beforeend','<button class="sq" id="vback">← Tilbage til '+['kataloget','favoritter','guider','din arbejdsgang','billedguiden','tilføjelser','nyhederne'][backMode]+'</button>');
    $('#vback').onclick=()=>history.state?.depth?history.back():go(views[backMode][0]);
   }
@@ -88,18 +88,30 @@ const isItem=hash=>hash.startsWith('vaerktoej/');
 const hashNow=()=>location.hash.slice(1)||'katalog';
 let pending=null,shown='',fromItem=false;
 
-function go(hash){
+// Vejen tilbage til Trin for trin følger med, indtil man vælger et nyt sted i menuen. n er antal skridt tilbage.
+function trinBehind(state){
+ if(hashNow().startsWith('trin'))return {n:1,tekst:trailStep()};
+ return state.trin&&{...state.trin,n:state.trin.n+1};
+}
+function showWayBack(){
+ const t=!hashNow().startsWith('trin')&&history.state?.trin;
+ for(const b of [$('#backTrin'),$('#itemBack')]){b.hidden=!t||isItem(hashNow())!==(b.id==='itemBack');if(t)b.textContent='← Tilbage til '+t.tekst}
+}
+$('#backTrin').onclick=$('#itemBack').onclick=()=>history.go(-history.state.trin.n);
+
+function go(hash,fromMenu){
  if(hashNow()===hash)return route();
  const state=history.state||{};
  if(!isItem(hashNow()))snapshot();
  pending={depth:(state.depth||0)+1,items:isItem(hash)?(state.items||0)+1:0};
+ const trin=!fromMenu&&!hash.startsWith('trin')&&trinBehind(state);if(trin)pending.trin=trin;
  location.hash=hash;
 }
 function replaceRoute(hash){setState({depth:history.state?.depth||0},'#'+hash);route()}
 // Ny adresse uden ny historikpost, når man bladrer mellem eksempler.
 function keepRoute(hash){if(/^(visuel|trin)/.test(hashNow())){setState(history.state,'#'+hash);shown=hashNow()}}
 function openView(hash){
- if(hashNow()!==hash)return go(hash);
+ if(hashNow()!==hash)return go(hash,true);
  setState({depth:history.state?.depth||0});route();
 }
 function openItem(i){go('vaerktoej/'+favIds[i])}
@@ -110,7 +122,7 @@ function closeItem(){
 
 function route(){
  if(!history.state)setState(pending||{depth:0,items:0});
- pending=null;
+ pending=null;showWayBack();
  const state=history.state,hash=hashNow(),[view,arg='']=hash.split('/');
  const item=view==='vaerktoej'?favIds.indexOf(arg):-1;
  if(item>=0){
