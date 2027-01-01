@@ -1,5 +1,9 @@
 # Ændringer
 
+## 1.6.4 · 1. januar 2027
+
+Objekttyperne står nu på engelsk: Galaxy, Emission Nebula, Planetary Nebula, Dark Nebula, Reflection Nebula og Supernova Remnant. Adresser og gemt fremdrift er uændrede.
+
 ## 1.6.3 · 1. januar 2027
 
 Navne på astronomiske objekter står nu på engelsk, fx Veil Nebula, Iris Nebula og Sombrero Galaxy.
