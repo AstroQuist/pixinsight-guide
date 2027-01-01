@@ -2,7 +2,7 @@
 const guidesChecked='30. december 2026';
 const objectGuides={
  galakse:[
-  ['From Budget Galaxy Setup to Finished Image','https://www.youtube.com/watch?v=HfTJfY3Enqk','video','begge','2026-05','Hele vejen fra lineær master til færdig galakse. Henvender sig til din første galakse.'],
+  ['From Budget Galaxy Setup to Finished Image','https://www.youtube.com/watch?v=HfTJfY3Enqk','video','begge','2026-05','Hele vejen fra Linear master til færdig galakse. Henvender sig til din første galakse.'],
   ['LRGB: behandl en galakse fra stak til farve','https://deep-space-astronomy.ch/en/tuto-lrgb-pixinsight-traiter-galaxie-assemblage-couleur-2026/','artikel','mono','2026-09','Trin for trin med RGB, maske om galaksen og luminans til sidst.'],
   ['M104 Sombrerogalaksen · hele forløbet','https://cosgrovescosmos.com/image-processing/m104-process-2026','artikel','mono','2026-05','Meget detaljeret LRGB-forløb med støvbånd, lys kerne og halo. Bruger RC Astro og Photoshop.'],
   ['M51 med Hα og LRGB','https://www.youtube.com/watch?v=FXKmnJLW8hk','video','mono','2025-07','Fuldt HaLRGB-forløb i PixInsight.'],

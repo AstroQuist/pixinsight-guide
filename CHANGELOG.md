@@ -1,5 +1,9 @@
 # Ændringer
 
+## 1.6.2 · 1. januar 2027
+
+Et lineært billede hedder nu Linear i hele appen, så det passer til Non-Linear. Søgning på både lineær og linear virker.
+
 ## 1.6.1 · 1. januar 2027
 
 Et strakt billede hedder nu Non-Linear i hele appen. Søgning på både strakt og non-linear virker.

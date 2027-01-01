@@ -5,6 +5,7 @@ const synonyms=[
  'skarphed skarp skarpere sharpen sharpening sharp dekonvolution deconvolution sløring blur deblur',
  'støj støjreduktion støjdæmpning noise denoise grynet',
  'stræk strække strakt stretch stretching nonlinear',
+ 'linear lineær lineært lineære',
  'smalbånd narrowband dualband sho hoo',
  'gradient gradienter lysforurening vignettering',
  'stjerne stjerner star stars',
