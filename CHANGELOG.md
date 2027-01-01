@@ -1,5 +1,13 @@
 # Ændringer
 
+## 1.8.0 · 1. januar 2027
+
+Søgningen finder nu alt i appen: katalog, Tilføjelser, trin, vejledninger, nyheder, eksempler og guider. Menuen er kortet ned til fem punkter. Favoritter ligger som fane under Katalog, og Guider ligger som fane under Trin for trin. Gamle links virker stadig.
+
+Et opslag viser, hvilke trin værktøjet bruges i, og om det er ændret i et nyere build. Kortene i Tilføjelser viser det vigtigste først. Tilføjelser hedder det samme overalt.
+
+Koden er delt i moduler, stilarket er samlet om få faste værdier, og alt indhold kontrolleres før udgivelse. En sikkerhedsregel i siden tillader kun appens eget script.
+
 ## 1.7.1 · 1. januar 2027
 
 Rettet: Før og efter viste ingen forskel i tre eksempler på iPhone og iPad. Flueben i Trin for trin sættes nu kun på trin, man har markeret som færdige, og følger trinet, selv om forløbet ændres.

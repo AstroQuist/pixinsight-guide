@@ -1,6 +1,6 @@
 // Udvalgte vejledninger pr. motiv. kamera: farve, mono eller begge. dato: år-måned for udgivelsen, så vidt den er oplyst.
-const guidesChecked='30. december 2026';
-const objectGuides={
+export const guidesChecked='30. december 2026';
+export const objectGuides={
  galakse:[
   ['From Budget Galaxy Setup to Finished Image','https://www.youtube.com/watch?v=HfTJfY3Enqk','video','begge','2026-05','Hele vejen fra Linear master til færdig galakse. Henvender sig til din første galakse.'],
   ['LRGB: behandl en galakse fra stak til farve','https://deep-space-astronomy.ch/en/tuto-lrgb-pixinsight-traiter-galaxie-assemblage-couleur-2026/','artikel','mono','2026-09','Trin for trin med RGB, maske om galaksen og luminans til sidst.'],

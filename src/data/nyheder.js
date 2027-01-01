@@ -1,15 +1,15 @@
 // Nyheder i PixInsight, nyeste build først. Tilføj et nyt build øverst, og ret newsChecked.
 // punkt: [område, titel, hvad er det, sådan bruger du det (trin), pas på, katalog-id]
-const newsChecked='30. december 2026';
-const newsAreas={billede:'Billedbehandling',stak:'Stakning og gradient',himmel:'Koordinater og måling',flade:'Arbejdsflade og filer'};
-const newsUpdate=[
+export const newsChecked='30. december 2026';
+export const newsAreas={billede:'Billedbehandling',stak:'Stakning og gradient',himmel:'Koordinater og måling',flade:'Arbejdsflade og filer'};
+export const newsUpdate=[
  'Se din version under <b>Help → About PixInsight</b>. Tallet efter "build" viser, hvor ny den er.',
  'Gem dine projekter og procesikoner, og luk PixInsight.',
  'Hent installationsfilen på <b>pixinsight.com/dist</b> med din licens. Selve programmet kan ikke opdateres med Check for Updates.',
  '<b>Windows:</b> Kør filen. Den gamle version fjernes automatisk. <b>Mac:</b> Slet først mappen PixInsight under Programmer. <b>Linux:</b> Pak ud i en ny mappe, og kør installationen som root.',
  'Hent modellerne til MLDenoise og MLStarExtraction samme sted, og vælg dem i de to processer. De følger ikke med programmet.',
  'Kør til sidst <b>Resources → Updates → Check for Updates</b>, så moduler og scripts fra andre også passer til versionen.'];
-const news=[
+export const news=[
 {build:'1727',dato:'26. december 2026',kort:'Lokal kontrast på en ny måde, bedre forhåndsvisning og nye modeller til støj og stjerner.',
  kilder:[['Officiel nyhed','https://pixinsight.net/dev/index.php?articles/pixinsight-1-9-6-build-1727-released.38/'],['ScopeTrader','https://scopetrader.com/pixinsight-1.9.6-build-1727/'],['MLDenoise v58.1','https://pixinsight.net/dev/index.php?articles/mldenoise-v58-1.37/'],['MLStarExtraction v517','https://pixinsight.net/dev/index.php?articles/mlstarextraction-v517.39/']],
  punkter:[

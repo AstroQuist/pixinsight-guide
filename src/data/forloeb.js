@@ -1,28 +1,28 @@
 // Forløb pr. motiv og kamera. Værktøjer er id'er fra kataloget, så knapper og links altid passer.
-const motifs=[
+export const motifs=[
  {id:'galakse',navn:'Galaxy',filtre:['osc','lrgb','halrgb']},
  {id:'emission',navn:'Emission Nebula',filtre:['dual','osc','sho','hoo']},
  {id:'planetarisk',navn:'Planetary Nebula',filtre:['dual','osc','hoo','sho']},
  {id:'moerk',navn:'Dark Nebula',filtre:['osc','lrgb']},
  {id:'refleksion',navn:'Reflection Nebula',filtre:['osc','lrgb']},
  {id:'supernovarest',navn:'Supernova Remnant',filtre:['dual','hoo','sho']}];
-const captures={
+export const captures={
  osc:{kamera:'farve',navn:'Bredbånd (RGB)'},
  dual:{kamera:'farve',navn:'Dualband (Hα og OIII)'},
  lrgb:{kamera:'mono',navn:'LRGB'},
  halrgb:{kamera:'mono',navn:'LRGB og Hα'},
  hoo:{kamera:'mono',navn:'HOO (Hα, OIII)'},
  sho:{kamera:'mono',navn:'SHO (SII, Hα, OIII)'}};
-const cameras={farve:'Farvekamera',mono:'Monokamera'},startsAt={raa:'Rå optagelser',stak:'Linear stak',strakt:'Non-Linear'},toolsets={ind:'Kun gratis',rc:'Også betalte'};
+export const cameras={farve:'Farvekamera',mono:'Monokamera'},startsAt={raa:'Rå optagelser',stak:'Linear stak',strakt:'Non-Linear'},toolsets={ind:'Kun gratis',rc:'Også betalte'};
 // Alternativer: [navn, art, mål]. Mål er et katalog-id, en tilføjelse som pack:key eller en adresse.
 const paid='betalt',free='gratis',built='indbygget';
 const RC={bxt:['BlurXTerminator',paid,'pack:rc'],nxt:['NoiseXTerminator',paid,'pack:rc'],sxt:['StarXTerminator',paid,'pack:rc']};
 
 // Overblikkets faser i rækkefølge. Sporene er billeder, der behandles for sig og samles igen senere.
-const phases={stak:'Stakning',klar:'Klargøring',bag:'Baggrund og farver',skarp:'Skarphed og støj',foer:'Før strækket',straek:'Stræk',kontrast:'Kontrast og farver',slut:'Saml og gem'};
-const tracks={L:['Luminans','Luminansen (L) behandles for sig'],Ha:['Hα','Hα behandles for sig'],stjerner:['Stjerner','Stjernerne ligger i deres eget billede']};
+export const phases={stak:'Stakning',klar:'Klargøring',bag:'Baggrund og farver',skarp:'Skarphed og støj',foer:'Før strækket',straek:'Stræk',kontrast:'Kontrast og farver',slut:'Saml og gem'};
+export const tracks={L:['Luminans','Luminansen (L) behandles for sig'],Ha:['Hα','Hα behandles for sig'],stjerner:['Stjerner','Stjernerne ligger i deres eget billede']};
 // Hvert trin har et fast id. Flueben og noter gemmes med id'et, så det må aldrig ændres eller genbruges.
-function stepsFor(motiv,filter,start,vaerktoej){
+export function stepsFor(motiv,filter,start,vaerktoej){
  const out=[],mono=captures[filter].kamera==='mono',smal=['dual','hoo','sho'].includes(filter),lum=filter==='lrgb'||filter==='halrgb',rc=vaerktoej==='rc';
  const add=(id,titel,tool,tekst,forslag,kontrol,alt=[])=>out.push({id,titel,tool,tekst,forslag,kontrol,alt,fase,ud:[],ind:[]});
  const spor=(retning,navn)=>out[out.length-1][retning].push(navn);
