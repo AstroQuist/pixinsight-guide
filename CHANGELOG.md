@@ -1,5 +1,9 @@
 # Ændringer
 
+## 1.6.0 · 1. januar 2027
+
+Trin for trin har fået et overblik over hele processen. Det viser faserne, hvornår billedet er lineært og strakt, og hvornår stjerner, luminans og Hα behandles for sig. Hvert trin kan klikkes. Overblikket kan foldes sammen og følger det valgte motiv, kamera, filter og modulvalg.
+
 ## Katalog · 1. januar 2027
 
 Tilføjet SHORGB-AIP 3.1, tre videovejledninger og søgbare værktøjer i Lighthouse, Astrocitas, HVB, VeraLux og RC Astro. Præciseret versionskrav og pakkepris. Tilføjet oplysninger om manglende signaturfelter i pakkelisterne fra MKScripts og HVB.

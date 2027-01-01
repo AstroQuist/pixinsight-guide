@@ -152,3 +152,30 @@ nav .kort{display:none}
 @media(max-width:690px){nav{grid-template-columns:repeat(7,minmax(0,1fr));padding-left:2px;padding-right:2px}nav button>span>.kort{display:inline}nav .lang{display:none}}
 @media(min-width:691px) and (max-width:850px){nav{gap:0}nav button{padding:0 6px;font-size:13px}}
 .nbuild>summary>span{white-space:nowrap}.nbuild>summary>p{margin:4px 0 0;color:var(--m);font-size:15px;font-weight:400}.nitem .sq{gap:8px;display:inline-flex;align-items:center}
+
+/* 1.6 · Procesoverblik */
+.work.alene{grid-template-columns:100%}.work.alene article>p,.work.alene aside{max-width:78ch}
+.work,.progress{scroll-margin-top:14px}#mapToggle{white-space:nowrap}
+.kort-flow{margin:0 0 22px;border:1px solid var(--line);border-radius:18px;background:#0c1525;padding:14px}
+.kort-flow ol{list-style:none;margin:0;padding:0}.kort-flow h2{margin:0 0 8px;font-size:15px;line-height:1.3;color:#eef4ff}
+.kort-flow button{width:100%;display:flex;align-items:flex-start;gap:8px;text-align:left;border:1px solid var(--line);border-radius:10px;background:#131f33;padding:8px;min-height:44px;font-size:14px;line-height:1.3;color:#dbe5f5;overflow-wrap:anywhere}
+.kort-flow button:hover{border-color:var(--a)}.kort-flow button.current{border-color:var(--a);background:#173139;color:#fff;box-shadow:0 0 0 1px var(--a)}.kort-flow button.done{background:#0f1a2b;color:var(--m)}
+.kort-flow button b{flex:none;min-width:18px;text-align:center;color:var(--a)}.kort-flow button span{min-width:0}
+.kort-flow button small{display:block;margin-top:3px;font-size:12.5px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--m)}
+.kort-flow ol ol li+li{position:relative;margin-top:10px}.kort-flow ol ol li+li:before{content:"";position:absolute;left:17px;top:-10px;height:10px;border-left:2px solid #3b5070}
+.spor{display:block;margin-top:5px;font-style:normal;font-size:12.5px;font-weight:600}.spor.stjerner,.bane.stjerner{--c:#ffcb78}.spor.L,.bane.L{--c:#c9d6ea}.spor.Ha,.bane.Ha{--c:#ff9d9d}.spor{color:var(--c)}
+.band,.bane{display:none}.skift{margin:0 0 8px;font-size:13px;color:#ffcb78}
+.kort-flow>ol>li{padding:0 0 16px 14px;border-left:2px solid #3b5070}.kort-flow>ol>li:last-child{padding-bottom:0}.kort-flow>ol>li.her{border-color:var(--a)}
+@media(min-width:1100px){
+ .kort-flow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px 18px}
+ .kort-flow>ol{display:contents}.kort-flow>ol>li{position:relative;padding:0;border:0}
+ .kort-flow>ol>li+li>h2:before{content:"";position:absolute;left:-14px;top:6px;width:7px;height:7px;border:solid #7f95b8;border-width:2px 2px 0 0;transform:rotate(45deg)}
+ .kort-flow>ol>li.her>h2{color:var(--a)}.skift{display:none}
+ .band{display:block;margin:0;padding:3px 10px;border-radius:8px;background:#16243b;color:#b9c8df;font-size:13px}.band.strakt{background:#33291a;color:#ffcb78}
+ .bane{display:block;margin:0;height:26px;border:2px solid var(--c);border-top:0;border-radius:0 0 12px 12px;text-align:center}
+ .bane span{position:relative;top:11px;background:#0c1525;padding:0 10px;color:var(--c);font-size:13px;line-height:1.2;white-space:nowrap}
+}
+@media(max-width:690px){.progress{flex-wrap:wrap}#mapToggle{width:100%}}
+.work article>.art{align-self:flex-start;margin:8px 0 0}
+@media(max-width:690px){#mapToggle{justify-content:center;text-align:center}}
+@media(min-width:1100px){.kort-flow button{display:block;hyphens:auto;hyphenate-limit-chars:12 5 4}.kort-flow button b{margin-right:6px}.kort-flow button small{font-size:12px;hyphens:none}}

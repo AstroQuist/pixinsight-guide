@@ -135,6 +135,12 @@ tests['forløb pr. motiv og før/efter'] = async () => {
   assert.equal(await page.evaluate(() => location.hash), '#trin/moerk-osc');
   assert((await page.$$('.guides a')).length >= 3);
   await page.selectOption('[data-pick=vaerktoej]', 'rc');
+  // Overblikket viser alle trin, kan klikkes og kan foldes sammen
+  assert.equal((await page.$$('#flowMap [data-step]')).length, await page.$eval('progress', p => p.max));
+  await page.click('#flowMap button:has-text("Gem master")');
+  assert.match(await page.textContent('.work h2'), /Gem master/);
+  assert.match(await page.textContent('#flowMap [aria-current=step]'), /Gem master/);
+  await page.click('#mapToggle'); assert.equal(await page.$('#flowMap'), null);
   await page.click('.rail button:has-text("skarpere")');
   assert.match(await page.textContent('.work article'), /Betalt modul/);
   await page.reload(); assert.match(await page.textContent('.work article'), /Betalt modul/);
@@ -175,6 +181,12 @@ tests['kun kendte menustier og henvisninger'] = async () => {
       for (const f of m.filtre) for (const start of Object.keys(startsAt)) for (const v of Object.keys(toolsets)) {
         const steps = stepsFor(m.id, f, start, v), where = [m.id, f, start, v].join('-');
         if (steps.length < 5) bad.push(where + ' er for kort');
+        const order = steps.map(t => Object.keys(phases).indexOf(t.fase));
+        if (order.some((o, i) => o < 0 || i && o < order[i - 1])) bad.push(where + ': trinene følger ikke faserne');
+        for (const spor of Object.keys(tracks)) {
+          const ud = steps.findIndex(t => t.ud.includes(spor)), ind = steps.findIndex(t => t.ind.includes(spor));
+          if ((ud < 0) !== (ind < 0) || ud > ind) bad.push(where + ': sporet ' + spor + ' bliver ikke samlet igen');
+        }
         for (const t of steps) {
           if (!favIds.includes(t.tool)) bad.push(where + ': ' + t.tool);
           if (v === 'ind' && /xterminator/.test(t.tool)) bad.push(where + ' bruger betalt modul');
