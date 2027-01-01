@@ -32,7 +32,7 @@
         "tekst": "Sortér med Blink → WBPP med korrekte kalibreringsfiler → beskær stakkanter → kontrollér WCS med ImageSolver → korrigér gradient ved behov → SPCC → mild støjreduktion → MAS eller HT → CurvesTransformation. Gem en Linear kopi før stræk."
       },
       {
-        "titel": "ASI294MM Pro · mørke tåger i LRGB",
+        "titel": "ASI294MM Pro · Dark Nebulae i LRGB",
         "tekst": "Integrér L, R, G og B hver for sig med fælles reference. Beskær ens. Kontrollér gradienten i hvert filter uden at placere DBE-punkter på støvet. Saml RGB, farvekalibrér og stræk RGB og L hver for sig. Kombinér med LRGBCombination. Se især på svagt støv i LDN 1228."
       },
       {

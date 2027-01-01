@@ -398,7 +398,7 @@
     "emne": "Gradienter og baggrund",
     "navn": "DynamicBackgroundExtraction · DBE",
     "beskrivelse": "Bygger en model af uønsket baggrundslys ud fra punkter, du selv placerer.",
-    "raad": "På mørke tåger skal du undgå både støv og svag emission. Se på modellen. Genkender du tågen, så flyt punkterne."
+    "raad": "På Dark Nebulae skal du undgå både støv og svag emission. Se på modellen. Genkender du tågen, så flyt punkterne."
   },
   {
     "id": "automaticbackgroundextractor",
@@ -697,7 +697,7 @@
     "emne": "Støj i baggrund og farver",
     "navn": "MLDenoise",
     "beskrivelse": "Bruger en trænet model til at reducere støj i billedet.",
-    "raad": "Virker bedst på dit Linear billede. Beskær sorte kanter først. Svage detaljer kan være opfundet af modellen, så sammenlign mørke tåger med en ubehandlet kopi ved 1:1."
+    "raad": "Virker bedst på dit Linear billede. Beskær sorte kanter først. Svage detaljer kan være opfundet af modellen, så sammenlign Dark Nebulae med en ubehandlet kopi ved 1:1."
   },
   {
     "id": "multiscaletgvdenoise",
@@ -1535,7 +1535,7 @@
     "emne": "Ekstra scripts til billeder",
     "navn": "StarHaloReducer",
     "beskrivelse": "Reducerer tydelige lysringe omkring klare stjerner.",
-    "raad": "Sammenlign med en anden filteroptagelse, så du ikke dæmper en rigtig refleksionståge."
+    "raad": "Sammenlign med en anden filteroptagelse, så du ikke dæmper en rigtig Reflection Nebula."
   },
   {
     "id": "previewaggregator",

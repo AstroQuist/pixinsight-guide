@@ -1,11 +1,11 @@
 // Forløb pr. motiv og kamera. Værktøjer er id'er fra kataloget, så knapper og links altid passer.
 const motifs=[
- {id:'galakse',navn:'Galakse',filtre:['osc','lrgb','halrgb']},
- {id:'emission',navn:'Emissionståge',filtre:['dual','osc','sho','hoo']},
- {id:'planetarisk',navn:'Planetarisk tåge',filtre:['dual','osc','hoo','sho']},
- {id:'moerk',navn:'Mørk tåge',filtre:['osc','lrgb']},
- {id:'refleksion',navn:'Refleksionståge',filtre:['osc','lrgb']},
- {id:'supernovarest',navn:'Supernovarest',filtre:['dual','hoo','sho']}];
+ {id:'galakse',navn:'Galaxy',filtre:['osc','lrgb','halrgb']},
+ {id:'emission',navn:'Emission Nebula',filtre:['dual','osc','sho','hoo']},
+ {id:'planetarisk',navn:'Planetary Nebula',filtre:['dual','osc','hoo','sho']},
+ {id:'moerk',navn:'Dark Nebula',filtre:['osc','lrgb']},
+ {id:'refleksion',navn:'Reflection Nebula',filtre:['osc','lrgb']},
+ {id:'supernovarest',navn:'Supernova Remnant',filtre:['dual','hoo','sho']}];
 const captures={
  osc:{kamera:'farve',navn:'Bredbånd (RGB)'},
  dual:{kamera:'farve',navn:'Dualband (Hα og OIII)'},
@@ -37,12 +37,12 @@ function stepsFor(motiv,filter,start,vaerktoej){
  const spor=(retning,navn)=>out[out.length-1][retning].push(navn);
  let fase='stak';
  const stoev=motiv==='moerk'||motiv==='refleksion',lysKerne=['galakse','planetarisk'].includes(motiv)||motiv==='refleksion',filament=motiv==='supernovarest';
- const maal={galakse:'galaksen',emission:'tågen',planetarisk:'den planetariske tåge',moerk:'støvet',refleksion:'refleksionstågen',supernovarest:'filamenterne'}[motiv];
+ const maal={galakse:'galaksen',emission:'tågen',planetarisk:'din Planetary Nebula',moerk:'støvet',refleksion:'din Reflection Nebula',supernovarest:'filamenterne'}[motiv];
 
  if(start==='raa'){
   add('Sortér optagelserne','imageanalysis','Fjern billeder med skyer, slørede stjerner og fejl i følgningen. Se dem først igennem med Blink, og brug derefter målingerne.','Sortér efter stjernestørrelse (FWHM), stjernernes form og signal. '+(mono?'Vurdér hvert filter for sig.':'Vurdér hver nat for sig.'),'Enkelte satellitspor må gerne blive. De fjernes normalt under stakningen.',[['Blink',built,'blink'],['SubframeSelector (ældre)',built,'subframeselector']]);
   add('Kalibrér og stak','weightedbatchpreprocessing',mono?'WBPP laver én master pr. filter. Brug samme referencebillede til alle filtre.':'WBPP kalibrerer, omsætter farverne og stakker. Kontrollér, at kameraets Bayer-mønster er fundet rigtigt.','Slå Autocrop til. '+(motiv==='planetarisk'?'Små motiver har glæde af 2× drizzle, hvis du har mange billeder med dither.':'Drizzle er kun nødvendigt ved undersamplede billeder med dither.'),'Se rejection-kortene igennem. De må ikke vise en tydelig kopi af motivet.',[['FastBatchPreprocessing',built,'fastbatchpreprocessing']]);
-  if(motiv==='planetarisk')add('Stak korte optagelser for sig','imageintegration','En lys planetarisk kerne brænder let ud. Hvis du også har korte optagelser, så lav en særskilt master af dem.','Fx 10–60 sekunder til kernen og de lange til haloen.','Kontrollér i den lange master, om kernen er mættet. Er den ikke det, kan du springe over.');
+  if(motiv==='planetarisk')add('Stak korte optagelser for sig','imageintegration','En lys kerne i en Planetary Nebula brænder let ud. Hvis du også har korte optagelser, så lav en særskilt master af dem.','Fx 10–60 sekunder til kernen og de lange til haloen.','Kontrollér i den lange master, om kernen er mættet. Er den ikke det, kan du springe over.');
  }
  if(start!=='strakt'){
   fase='klar';
@@ -155,7 +155,7 @@ function workflow(){
    +(s.alt.length?'<h3>Andre værktøjer</h3><div class="alts">'+s.alt.map((a,j)=>'<button data-alt="'+j+'">'+a[0]+'<span class="art '+a[1]+'">'+badge[a[1]]+'</span></button>').join('')+'</div>':''))
   +'<div class="row"><button id="prev"'+(n?'':' disabled')+'>Tilbage</button><button id="forward">'+(end?'Start forfra':n===total-1?'Afslut':'Næste trin')+'</button></div></article>'
   +(open?'':'<div class="rail">'+steps.map((d,j)=>'<button data-step="'+j+'" class="'+(j===n?'current':'')+'"'+(j===n?' aria-current="step"':'')+'><b>'+(j<n?'✓':j+1)+'</b>'+d.titel+'</button>').join('')+'</div>')+'</div>'
-  +'<h2 class="gh">De bedste vejledninger · '+m.navn.toLowerCase()+'</h2><p class="gn">Udvalgt '+guidesChecked+' til '+cameras[kamera].toLowerCase()+'. De fleste er på engelsk. Nogle bruger betalte moduler.</p><div class="guides">'
+  +'<h2 class="gh">De bedste vejledninger · '+m.navn+'</h2><p class="gn">Udvalgt '+guidesChecked+' til '+cameras[kamera].toLowerCase()+'. De fleste er på engelsk. Nogle bruger betalte moduler.</p><div class="guides">'
   +guides.map(g=>'<a href="'+g[1]+'" target="_blank" rel="noopener"><small>'+(g[2]==='video'?'Video':'Artikel')+' · '+when(g[4])+'</small><b>'+g[0]+'</b><span>'+g[5]+'</span></a>').join('')+'</div>'
   +'<div class="newsbox"><h2>Bruger du den nyeste PixInsight?</h2><p>Trinene er skrevet til 1.9.6 build '+news[0].build+'. Modellerne til MLDenoise og MLStarExtraction hentes særskilt.</p><button class="sq" id="seeNews">Se nyheder og opdatering</button></div>'
   +'<p>'+(persist?'Din placering gemmes i denne browser.':'Lagring er slået fra. Din placering huskes kun i denne fane.')+' Tallene er udgangspunkter. Prøv dem på en kopi, og spring et trin over, hvis billedet ikke bliver bedre.</p></div>';

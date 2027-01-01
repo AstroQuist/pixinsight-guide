@@ -18,19 +18,19 @@ const objectGuides={
   ['Smalbånd til SHO, HOO og HSO','https://www.youtube.com/watch?v=hBZ2E87eKQ4','video','begge','2026-04','Dave Stearn viser både mono og farvekamera med Bill Blanshans scripts.'],
   ['Tåge i 12 trin og 12 videoer','https://nightskypics.com/pixinsight-tutorial/','artikel','mono','2025-11','God til begyndere. Ét værktøj pr. video.']],
  planetarisk:[
-  ['Sh2-188 Shrimp Nebula · hele forløbet','https://cosgrovescosmos.com/image-processing/sh2-188','artikel','mono','2026-12','Helt ny gennemgang af en svag planetarisk tåge i SHO med RGB-stjerner. Bruger RC Astro og Photoshop.'],
+  ['Sh2-188 Shrimp Nebula · hele forløbet','https://cosgrovescosmos.com/image-processing/sh2-188','artikel','mono','2026-12','Helt ny gennemgang af en svag Planetary Nebula i SHO med RGB-stjerner. Bruger RC Astro og Photoshop.'],
   ['Lys kerne og svag halo · Blue Snowball','https://www.youtube.com/watch?v=1q4ARG7GuFo','video','mono','2025-10','HDRComposition, GHS og HDRMultiscaleTransform på en overbelyst kerne.'],
   ['Caldwell 55 med ydre OIII-halo','https://www.astroworldcreations.com/image-details/c55','artikel','mono','2026-11','Kernen erstattes med korte optagelser, så både kerne og halo ses.'],
   ['Saturn Nebula: strålespor og OIII','https://www.youtube.com/watch?v=vT3vDC1grpA','video','begge','','Retter strålespor med SpikelessAI, som er et betalt modul.'],
   ['Smalbånd til SHO, HOO og HSO','https://www.youtube.com/watch?v=hBZ2E87eKQ4','video','begge','2026-04','Generelt om smalbånd med både mono og farvekamera.'],
-  ['Dualband med farvekamera','https://www.youtube.com/watch?v=-vxxwZj4FAo','video','farve','2025-01','Generelt dualbandforløb. Jeg fandt ingen ny guide, der kun handler om planetariske tåger og farvekamera.']],
+  ['Dualband med farvekamera','https://www.youtube.com/watch?v=-vxxwZj4FAo','video','farve','2025-01','Generelt dualbandforløb. Jeg fandt ingen ny guide, der kun handler om Planetary Nebulae og farvekamera.']],
  moerk:[
   ['Master Dark Nebulae med øvedata','https://www.youtube.com/watch?v=uuMITnhvSLQ','video','begge','2026-03','Fuldt PixInsight-forløb. Du kan hente data og følge med.'],
-  ['NGC 7129 og støvet i Cepheus','https://cosgrovescosmos.com/image-processing/ngc7129','artikel','mono','2026-08','LRGB med mørkt støv, refleksionståge og lokale masker. Bruger RC Astro og Photoshop.'],
+  ['NGC 7129 og støvet i Cepheus','https://cosgrovescosmos.com/image-processing/ngc7129','artikel','mono','2026-08','LRGB med mørkt støv, Reflection Nebula og lokale masker. Bruger RC Astro og Photoshop.'],
   ['Dark Nebula Workflow med gratis data','https://www.youtube.com/watch?v=xOvDq0rCwJI','video','begge','2024-12','Barnard-motiv med data til øvelse.'],
   ['MARS og MultiscaleGradientCorrection','https://www.youtube.com/watch?v=YcIWuOyH-n8','video','begge','2025-03','Gradienter i felter uden fri himmel.']],
  refleksion:[
-  ['NGC 7129 Rosebud Nebula · hele forløbet','https://cosgrovescosmos.com/image-processing/ngc7129','artikel','mono','2026-08','Blå refleksionståge i støv med kolde og varme farvemasker. Bruger RC Astro og Photoshop.'],
+  ['NGC 7129 Rosebud Nebula · hele forløbet','https://cosgrovescosmos.com/image-processing/ngc7129','artikel','mono','2026-08','Blå Reflection Nebula i støv med kolde og varme farvemasker. Bruger RC Astro og Photoshop.'],
   ['MARS og MultiscaleGradientCorrection','https://www.youtube.com/watch?v=YcIWuOyH-n8','video','begge','2025-03','Vist på IC 447 med LRGB og Hα.'],
   ['Iris Nebula med HDRMultiscaleTransform','https://www.youtube.com/watch?v=cRuMcRjeZG0','video','begge','2021-07','Ældre video om at få detaljer frem i den lyse, blå kerne.'],
   ['PixInsight OSC Core Workflow','https://brettjoastro.co.uk/pdf/pixinsight-osc-core-workflow.pdf','artikel','farve','','Grundforløb til farvekamera med råd om blødt støv. Bruger RC Astro.']],
