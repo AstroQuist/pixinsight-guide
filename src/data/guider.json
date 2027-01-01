@@ -11,8 +11,8 @@
         "tekst": "En proces findes typisk i Process Explorer, et script i Script og en betjeningsfunktion i programmets menuer. Tilføjelser kan kræve separat installation eller licens. Ældre scripts kan mangle efter skiftet til V8."
       },
       {
-        "titel": "Lineær eller Non-Linear?",
-        "tekst": "I et lineært billede svarer dobbelt så meget lys omtrent til dobbelt så høje signalværdier efter kalibrering. Et permanent stræk gør billedet Non-Linear og løfter de mørke toner mere end de lyse. Slå STF fra for at se de gemte toner."
+        "titel": "Linear eller Non-Linear?",
+        "tekst": "I et Linear billede svarer dobbelt så meget lys omtrent til dobbelt så høje signalværdier efter kalibrering. Et permanent stræk gør billedet Non-Linear og løfter de mørke toner mere end de lyse. Slå STF fra for at se de gemte toner."
       },
       {
         "titel": "En god kontrol",
@@ -29,7 +29,7 @@
     "trin": [
       {
         "titel": "ASI2600MC Pro · bredbånd",
-        "tekst": "Sortér med Blink → WBPP med korrekte kalibreringsfiler → beskær stakkanter → kontrollér WCS med ImageSolver → korrigér gradient ved behov → SPCC → mild støjreduktion → MAS eller HT → CurvesTransformation. Gem en lineær kopi før stræk."
+        "tekst": "Sortér med Blink → WBPP med korrekte kalibreringsfiler → beskær stakkanter → kontrollér WCS med ImageSolver → korrigér gradient ved behov → SPCC → mild støjreduktion → MAS eller HT → CurvesTransformation. Gem en Linear kopi før stræk."
       },
       {
         "titel": "ASI294MM Pro · mørke tåger i LRGB",
@@ -37,11 +37,11 @@
       },
       {
         "titel": "ALP-T 5 nm · Hα og OIII",
-        "tekst": "Fra et lineært farvebillede kan du prøve MGC med Dual narrowband, hvis versionen understøtter det og referencegrundlaget er på plads. Udtræk R, G og B. Brug R som Hα-estimat. Sammenlign G og B før du blander dem til et OIII-estimat. Start med HOO. Farverne er en valgt fortolkning."
+        "tekst": "Fra et Linear farvebillede kan du prøve MGC med Dual narrowband, hvis versionen understøtter det og referencegrundlaget er på plads. Udtræk R, G og B. Brug R som Hα-estimat. Sammenlign G og B før du blander dem til et OIII-estimat. Start med HOO. Farverne er en valgt fortolkning."
       },
       {
         "titel": "Seestar · færdig stak",
-        "tekst": "Åbn helst den lineære FITS-stak og slå STF til. Kontrollér, om filen er RGB eller rå CFA, inden du overvejer Debayer. Spring ny stakning over. Beskær ujævne kanter og stræk kun én gang. En allerede lysnet JPEG kræver normalt kun slutjusteringer."
+        "tekst": "Åbn helst din Linear FITS-stak og slå STF til. Kontrollér, om filen er RGB eller rå CFA, inden du overvejer Debayer. Spring ny stakning over. Beskær ujævne kanter og stræk kun én gang. En allerede lysnet JPEG kræver normalt kun slutjusteringer."
       }
     ]
   },
@@ -62,7 +62,7 @@
       },
       {
         "titel": "SPCC finder for få stjerner",
-        "tekst": "Kontrollér først koordinaterne med AnnotateImage. Tjek derefter spektralkatalog, filterprofil og antallet af umættede stjerner. Kør på et lineært billede med stjernerne bevaret."
+        "tekst": "Kontrollér først koordinaterne med AnnotateImage. Tjek derefter spektralkatalog, filterprofil og antallet af umættede stjerner. Kør på et Linear billede med stjernerne bevaret."
       },
       {
         "titel": "Der er ringe efter skarphed",

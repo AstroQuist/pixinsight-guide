@@ -55,7 +55,7 @@
     "type": "Proces",
     "emne": "Visning og afprøvning",
     "navn": "ScreenTransferFunction · STF",
-    "beskrivelse": "Gør et mørkt, lineært billede synligt på skærmen. Filens pixelværdier forbliver uændrede.",
+    "beskrivelse": "Gør et mørkt, Linear billede synligt på skærmen. Filens pixelværdier forbliver uændrede.",
     "raad": "Slå STF fra efter et permanent stræk. Ellers ser billedet ofte helt hvidt ud."
   },
   {
@@ -445,7 +445,7 @@
     "type": "Proces",
     "emne": "Farver og filtre",
     "navn": "SpectrophotometricColorCalibration · SPCC",
-    "beskrivelse": "Bruger stjernespektre og udstyrets følsomhed til at justere farverne på et lineært RGB-billede.",
+    "beskrivelse": "Bruger stjernespektre og udstyrets følsomhed til at justere farverne på et Linear RGB-billede.",
     "raad": "Kør efter pladeløsning og gradientkorrektion med stjernerne bevaret. Vælg reelle filterkurver og kontrollér graferne."
   },
   {
@@ -539,7 +539,7 @@
   {
     "id": "histogramtransformation",
     "type": "Proces",
-    "emne": "Fra lineær til synlig",
+    "emne": "Fra Linear til synlig",
     "navn": "HistogramTransformation · HT",
     "beskrivelse": "Ændrer pixelværdierne permanent med sortpunkt, mellemtoner og hvidpunkt.",
     "raad": "Flyt først mellemtonerne. Hold øje med antallet af klippede pixels, når du flytter sortpunktet."
@@ -547,7 +547,7 @@
   {
     "id": "multiscaleadaptivestretch",
     "type": "Proces",
-    "emne": "Fra lineær til synlig",
+    "emne": "Fra Linear til synlig",
     "navn": "MultiscaleAdaptiveStretch · MAS",
     "beskrivelse": "Strækker billedet og regulerer kontrasten på flere størrelsesskalaer.",
     "raad": "Prøv først et roligt stræk på M31. Sammenlign kernen og de svage yderarme, før du øger kontrasten."
@@ -555,7 +555,7 @@
   {
     "id": "maskedstretch",
     "type": "Proces",
-    "emne": "Fra lineær til synlig",
+    "emne": "Fra Linear til synlig",
     "navn": "MaskedStretch",
     "beskrivelse": "Strækker i små trin med automatisk beskyttelse af lyse områder for at begrænse stjernevækst.",
     "raad": "Brug et reelt baggrundsområde som reference. Se efter flade, grå stjernekerner."
@@ -563,7 +563,7 @@
   {
     "id": "arcsinhstretch",
     "type": "Proces",
-    "emne": "Fra lineær til synlig",
+    "emne": "Fra Linear til synlig",
     "navn": "ArcsinhStretch",
     "beskrivelse": "Løfter svage dele af billedet med stor vægt på at bevare forholdet mellem farvekanalerne.",
     "raad": "Afprøv på et farvekalibreret billede. Meget mættede skygger kan skyldes et forkert sortpunkt."
@@ -571,7 +571,7 @@
   {
     "id": "adaptivestretch",
     "type": "Proces",
-    "emne": "Fra lineær til synlig",
+    "emne": "Fra Linear til synlig",
     "navn": "AdaptiveStretch",
     "beskrivelse": "Former en strækkurve ud fra kontrastforskelle i billedet.",
     "raad": "Se efter en unaturligt grov baggrund. Brug HT som enkel sammenligning."
@@ -579,7 +579,7 @@
   {
     "id": "autohistogram",
     "type": "Proces",
-    "emne": "Fra lineær til synlig",
+    "emne": "Fra Linear til synlig",
     "navn": "AutoHistogram",
     "beskrivelse": "Tilpasser automatisk billedets toner ud fra histogrammet og valgte mål.",
     "raad": "Brug på en kopi til hurtig vurdering. Se især efter tab af de svageste støvskyer."
@@ -606,7 +606,7 @@
     "emne": "Kontrast og dynamik",
     "navn": "LocalContrastTransformation",
     "beskrivelse": "Øger eller dæmper lokal kontrast på flere skalaer uden ringe om stjernerne. Ny i build 1727.",
-    "raad": "Start med lav styrke, og hold øje med støj i baggrunden. Slå Linear til, hvis billedet stadig er lineært. Brug LHE, hvis din version er ældre."
+    "raad": "Start med lav styrke, og hold øje med støj i baggrunden. Vælg indstillingen Linear, hvis billedet ikke er strukket endnu. Brug LHE, hvis din version er ældre."
   },
   {
     "id": "hdrmultiscaletransform",
@@ -697,7 +697,7 @@
     "emne": "Støj i baggrund og farver",
     "navn": "MLDenoise",
     "beskrivelse": "Bruger en trænet model til at reducere støj i billedet.",
-    "raad": "Virker bedst på det lineære billede. Beskær sorte kanter først. Svage detaljer kan være opfundet af modellen, så sammenlign mørke tåger med en ubehandlet kopi ved 1:1."
+    "raad": "Virker bedst på dit Linear billede. Beskær sorte kanter først. Svage detaljer kan være opfundet af modellen, så sammenlign mørke tåger med en ubehandlet kopi ved 1:1."
   },
   {
     "id": "multiscaletgvdenoise",
@@ -721,7 +721,7 @@
     "emne": "Støj i baggrund og farver",
     "navn": "MultiscaleLinearTransform · MLT",
     "beskrivelse": "Opdeler billedet i lag efter detaljestørrelse, så du kan dæmpe fin støj eller fremhæve detaljer.",
-    "raad": "Start med de mindste lag på lineære data. Hold de store støvstrukturer uændrede."
+    "raad": "Start med de mindste lag på Linear data. Hold de store støvstrukturer uændrede."
   },
   {
     "id": "multiscalemediantransform",
@@ -753,7 +753,7 @@
     "emne": "Skarphed og stjerner",
     "navn": "Deconvolution",
     "beskrivelse": "Prøver at genskabe detaljer ud fra den målte sløring, også kaldet PSF.",
-    "raad": "Arbejd normalt lineært med stjernebeskyttelse. Mørke ringe om stjerner er et advarselstegn."
+    "raad": "Arbejd normalt på et Linear billede med stjernebeskyttelse. Mørke ringe om stjerner er et advarselstegn."
   },
   {
     "id": "unsharpmask",
@@ -785,7 +785,7 @@
     "emne": "Skarphed og stjerner",
     "navn": "MLStarExtraction",
     "beskrivelse": "Adskiller stjerner fra resten af motivet med en trænet model, så lagene kan behandles hver for sig.",
-    "raad": "Brug den på det lineære billede, efter gradient og farvekalibrering, men før strækket. Beskær sorte kanter først, og hent den nyeste model. Se efter små galakser i stjernebilledet."
+    "raad": "Brug den på dit Linear billede, efter gradient og farvekalibrering, men før strækket. Beskær sorte kanter først, og hent den nyeste model. Se efter små galakser i stjernebilledet."
   },
   {
     "id": "dynamiccrop",
@@ -1024,7 +1024,7 @@
     "type": "Script",
     "emne": "Specielle filtre og reparation",
     "navn": "MureDenoise",
-    "beskrivelse": "Bruger en model af kameraets signal og støj til støjreduktion på egnede lineære monodata.",
+    "beskrivelse": "Bruger en model af kameraets signal og støj til støjreduktion på egnede Linear monodata.",
     "raad": "Kræver korrekte kameradata og oplysninger om stakningen. Undgå på Non-Linear RGB-billeder."
   },
   {
@@ -1130,7 +1130,7 @@
     "emne": "Fotometri og videnskab",
     "navn": "AperturePhotometry",
     "beskrivelse": "Måler lys i en cirkel omkring hver stjerne og trækker den lokale himmelbaggrund fra.",
-    "raad": "Brug kalibrerede lineære billeder og undgå mættede stjerner. Kontrollér at nabostjerner ikke rammer målefeltet."
+    "raad": "Brug kalibrerede Linear billeder og undgå mættede stjerner. Kontrollér at nabostjerner ikke rammer målefeltet."
   },
   {
     "id": "photometricanalysis",
@@ -1260,7 +1260,7 @@
     "emne": "Arbejdsflade og eksport",
     "navn": "Save As · XISF",
     "beskrivelse": "Gemmer et arbejdsbillede med høj præcision og PixInsight-egenskaber.",
-    "raad": "Gem en lineær master og en færdig Non-Linear master hver for sig. STF alene giver ingen permanent lysning.",
+    "raad": "Gem en Linear master og en færdig Non-Linear master hver for sig. STF alene giver ingen permanent lysning.",
     "menu": "File → Save As"
   },
   {
@@ -1278,7 +1278,7 @@
     "emne": "Populære tilføjelser",
     "navn": "BlurXTerminator · BXT",
     "beskrivelse": "RC Astros værktøj til korrektion af optiske fejl og skarphed i astronomiske billeder.",
-    "raad": "Brug på lineære data med stjerner bevaret. Se efter falske detaljer i galakser og kraftigt ændrede små stjerner."
+    "raad": "Brug på Linear data med stjerner bevaret. Se efter falske detaljer i galakser og kraftigt ændrede små stjerner."
   },
   {
     "id": "noisexterminator",
@@ -1302,7 +1302,7 @@
     "emne": "Populære tilføjelser",
     "navn": "StarNet2",
     "beskrivelse": "Fjerner stjerner med en trænet model, så du kan arbejde med det øvrige motiv.",
-    "raad": "Vælg korrekt tilstand for lineære data, hvis modulet understøtter den. Tjek rester ved de klareste stjerner. Kræver PixInsight 1.9.6. MLStarExtraction er et indbygget alternativ."
+    "raad": "Vælg korrekt tilstand for Linear data, hvis modulet understøtter den. Tjek rester ved de klareste stjerner. Kræver PixInsight 1.9.6. MLStarExtraction er et indbygget alternativ."
   },
   {
     "id": "generalizedhyperbolicstretch",
