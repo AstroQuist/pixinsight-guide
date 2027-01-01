@@ -61,6 +61,22 @@ function plane(p,w,h){
  return A.map((v,j)=>[(B[j]+D[j]-v-C[j])/1.68,(C[j]+D[j]-v-B[j])/1.68])
 }
 
+// Blød sløring: tre glidende gennemsnit i hver retning ligner en gaussisk sløring.
+// Safari på iPhone kan ikke bruge canvas-filteret, så appen regner selv.
+function blurred(src,w,h,sigma){
+ const r=Math.max(1,Math.round(Math.sqrt(4*sigma*sigma+1)/2-.5)),size=2*r+1;
+ let a=Float32Array.from(src),b=new Float32Array(src.length);
+ const pass=(from,to,lines,length,line,step)=>{
+  for(let l=0;l<lines;l++)for(let c=0;c<3;c++){
+   const o=l*line+c,at=i=>from[o+Math.min(length-1,Math.max(0,i))*step];
+   let sum=0;for(let i=-r;i<=r;i++)sum+=at(i);
+   for(let i=0;i<length;i++){to[o+i*step]=sum/size;sum+=at(i+r+1)-at(i-r)}
+  }
+ };
+ for(let n=0;n<3;n++){pass(a,b,h,w,4*w,4);pass(b,a,w,h,4,4*w)}
+ return a;
+}
+
 function visualGuide(){
 list.innerHTML='<div class="vhead"><div><small>Rosette Nebula · NGC 2244</small><h1>Før og efter</h1></div><select aria-label="Vælg eksempel">'+examples.map((e,i)=>'<option value="'+i+'">'+(i+1)+' · '+e[1]+'</option>').join('')+'</select></div><div class="photoBox"><label>＋ Vælg eget foto<input id="choose" type="file" aria-label="Vælg eget foto" accept=".jpg,.jpeg,.png,.webp,.fit,.fits,.fts,image/jpeg,image/png,image/webp"></label><button class="sq" id="restore" hidden>Vis Rosette Nebula</button><div id="photoInfo" role="status"></div></div><div class="compare"><div><div class="frame"><canvas id="before" width="1024" height="768"></canvas><canvas id="after" width="1024" height="768"></canvas><output>Før</output><output>Efter</output><i></i><input aria-label="Skillelinje mellem før og efter" type="range" min="0" max="100" value="50"></div><div class="vtools"><div class="vbuttons"><button data-pos="100">Før</button><button data-pos="50">Delt</button><button data-pos="0">Efter</button></div><div class="vbuttons"><button id="whole">Oversigt</button><button id="detail">Detalje</button></div></div><div id="pan" hidden><label>Vandret<input id="fx" type="range" min="0" max="100" value="50"></label><label>Lodret<input id="fy" type="range" min="0" max="100" value="50"></label></div><p class="caption">Træk i billedet for at sammenligne. Eksemplerne er beregnet i browseren ud fra et udsnit af dit behandlede foto. De illustrerer principperne og er ikke kørsler af PixInsight.</p></div><article id="explain"></article></div>';
 const box=$('.photoBox'),pick=$('#choose');
@@ -115,18 +131,18 @@ let b=c.getImageData(0,0,w,h),a=out.createImageData(w,h),B=b.data,A=a.data,k=[.5
 let blur,gradient=localPic&&ex===1?plane(B,w,h):null;
 if([0,4,5].includes(ex)){
 if(!localPic&&ex===4){let seed=41;for(let i=0;i<B.length;i+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let noise=(seed/4294967296-.5)*53;for(let j=0;j<3;j++)B[i+j]+=noise}c.putImageData(b,0,0)}
-out.clearRect(0,0,w,h);out.filter='blur('+(ex===0?22:ex===4?(level===2?3:1.35):2.1)+'px)';out.drawImage(c.canvas,0,0);out.filter='none';blur=out.getImageData(0,0,w,h).data}
+blur=blurred(B,w,h,ex===0?22:ex===4?(level===2?3:1.35):2.1)}
 for(let i=0;i<B.length;i+=4){
 let R=B[i],G=B[i+1],D=B[i+2],Y=.213*R+.715*G+.072*D,x=(i/4)%w,y=Math.floor(i/4/w);A[i+3]=255;
 if(!localPic&&ex===10){B[i+1]+=36;G=B[i+1]}
 for(let j=0;j<3;j++){
 let q=B[i+j],v=q;
 switch(ex){
-case 0:v=q+k*.88*(q-blur[i+j]*255/Math.max(1,blur[i+3]));break;
+case 0:v=q+k*.88*(q-blur[i+j]);break;
 case 1:{if(gradient){v=q-k*(gradient[j][0]*(x/w-.5)+gradient[j][1]*(y/h-.5));break}let g=(1-x/w)*54+(1-y/h)*18;B[i+j]+=g;v=B[i+j]-g*k;break}
 case 2:case 3:{if(localPic){let z=q/255,t=[.41,.30,.15][level];v=255*z*(1-t)/(t+(1-2*t)*z);break}let f=q/255,t=.075*f/(1-.925*f);B[i+j]=255*t;let mid=[.16,.075,.032][level];v=255*(1-mid)*t/(mid+(1-2*mid)*t);break}
-case 4:v=q+(blur[i+j]*255/Math.max(1,blur[i+3])-q)*Math.min(1,.82*k);break;
-case 5:v=q+1.5*k*(q-blur[i+j]*255/Math.max(1,blur[i+3]));break;
+case 4:v=q+(blur[i+j]-q)*Math.min(1,.82*k);break;
+case 5:v=q+1.5*k*(q-blur[i+j]);break;
 case 6:{let f=q/255;v=q+255*k*1.35*f*(1-f)*(2*f-1);break}
 case 7:v=q+(q-Y)*k*.9*(localPic?1:Math.max(0,Math.min(1,(R-G)/45)));break;
 case 8:{let t=Math.min(1,Math.max(0,(Y-[30,65,112][level])/75));v=255*t*t*(3-2*t);break}

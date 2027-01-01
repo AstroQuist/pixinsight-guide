@@ -13,12 +13,18 @@ self.addEventListener('fetch',event=>{
   if(!files.includes(path))return;
   event.respondWith((async()=>{
     const cache=await caches.open(key);
-    try {
-      const response=await fetch(event.request);
+    const saved=await cache.match(path);
+    const fresh=fetch(event.request).then(async response=>{
       if(response.ok && !response.redirected)await cache.put(path,response.clone());
       return response;
+    });
+    // Nettet har to sekunder. Derefter vises den gemte udgave, mens den nye hentes i baggrunden.
+    event.waitUntil(fresh.catch(()=>{}));
+    const slow=new Promise(done=>setTimeout(done,2000,saved));
+    try {
+      return saved?await Promise.race([fresh,slow]):await fresh;
     } catch(error) {
-      return (await cache.match(path)) || Response.error();
+      return saved || Response.error();
     }
   })());
 });

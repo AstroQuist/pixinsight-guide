@@ -68,3 +68,19 @@ assert.equal(await status('side',async()=>{throw Object.assign(new TypeError('x'
 assert.equal(await status('side',async()=>({ok:true,status:200,redirected:true,url:'https://nyt.dk/b'})),'flyttet');
 assert.equal(await status('side',async()=>({ok:true,status:200,redirected:true,url:'https://www.eksempel.dk/a/'})),'ok');
 console.log(links.length,'links klar til linktjek. OK');
+
+// Offline: den gemte udgave vises, når nettet fejler eller er langsomt, og nettet vinder, når det er hurtigt.
+const offline=async(net,{saved=true,after=0}={})=>{
+  const handlers={},store=new Map(saved?[['https://x.dk/','gemt']]:[]);
+  const cache={match:async k=>store.get(k),put:async(k,v)=>store.set(k,v.body),addAll:async()=>{}};
+  vm.runInNewContext(file('sw.js'),{self:{registration:{scope:'https://x.dk/'},addEventListener:(n,f)=>handlers[n]=f},caches:{open:async()=>cache,keys:async()=>[]},URL,
+    Response:{error:()=>'fejl'},Promise,fetch:net,setTimeout:(f,ms,v)=>setTimeout(f,after,v)});
+  let svar;handlers.fetch({request:{url:'https://x.dk/#trin',method:'GET'},respondWith:p=>svar=p,waitUntil:()=>{}});
+  return svar;
+};
+const ny={ok:true,redirected:false,body:'ny',clone(){return this}};
+assert.equal(await offline(async()=>ny,{after:50}),ny);
+assert.equal(await offline(()=>new Promise(()=>{})),'gemt');
+assert.equal(await offline(async()=>{throw 0},{after:50}),'gemt');
+assert.equal(await offline(async()=>{throw 0},{saved:false}),'fejl');
+console.log('Offline. OK');

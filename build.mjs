@@ -25,6 +25,7 @@ let script = 'const [data,guides,refs]=' + literal(data) + ';\n'
   'js/1a-soegning.js',
   'js/1b-opslag.js',
   'data/objektguider.js',
+  'data/forloeb.js',
   'js/2-trin-for-trin.js',
   'js/3-foer-efter-eksempler.js',
   'js/4-foer-efter.js',
@@ -34,10 +35,11 @@ let script = 'const [data,guides,refs]=' + literal(data) + ';\n'
   'js/5a-nyt.js',
   'js/6-visning.js',
 ].map(text).join('');
+const banner = 'data:image/webp;base64,' + readFileSync(new URL('src/filer/banner.webp', import.meta.url)).toString('base64');
 const rosette = readFileSync(new URL('src/filer/rosette.webp', import.meta.url)).toString('base64');
 script = insert(script, '{{ROSETTE}}', 'data:image/webp;base64,' + rosette);
 
-const html = insert(insert(insert(text('index.html'), '{{LOGO}}', text('filer/logo.svg').trim()), '{{STYLE}}', text('style.css')), '{{SCRIPT}}', script);
+const html = insert(insert(insert(text('index.html'), '{{LOGO}}', text('filer/logo.svg').trim()), '{{STYLE}}', insert(text('style.css'), '{{BANNER}}', banner)), '{{SCRIPT}}', script);
 
 const dist = new URL('dist/', import.meta.url);
 rmSync(dist, {recursive: true, force: true});

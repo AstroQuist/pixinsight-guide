@@ -185,3 +185,14 @@ nav .kort{display:none}
 #backTrin{position:sticky;top:10px;z-index:5;margin:0 0 12px;box-shadow:0 4px 18px #000a}
 #itemBack{margin:0 0 12px}#backTrin:hover,#itemBack:hover{background:#1f434b}#backTrin[hidden],#itemBack[hidden]{display:none}
 @media(min-width:691px){#backTrin{top:82px}}
+
+/* 1.7.1 · Kort overblik og banner */
+.hero{background:#10213b url('{{BANNER}}') center/100% 100%}
+.mini{list-style:none;margin:0 0 20px;padding:12px 14px;display:flex;gap:8px 16px;border:1px solid var(--line);border-radius:16px;background:#0c1525}
+.mini li{flex:1 1 auto;min-width:0;border-top:3px solid #33507a;padding-top:8px}.mini li.strakt{border-color:#8a6a33}
+.mini b{display:block;margin-bottom:6px;font-size:13px;font-weight:600;color:var(--m);white-space:nowrap}.mini .her b{color:var(--a)}
+.mini div{display:flex;flex-wrap:wrap;gap:6px}
+.mini button{min-height:34px;min-width:34px;justify-content:center;padding:0;border:1px solid #354760;border-radius:9px;background:#131f33;font-size:14px;color:#dbe5f5}
+.mini button.done{color:var(--a)}.mini button.current{background:var(--a);border-color:var(--a);color:#082530;font-weight:700}
+.work .row .row{margin:0;flex-wrap:wrap;justify-content:flex-end}#skip,#undo{color:var(--m)}
+@media(max-width:1099px){.mini{display:none}}

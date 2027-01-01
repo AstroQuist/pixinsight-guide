@@ -175,8 +175,3 @@ route();
 $('#offline').onclick=()=>download(orig,'text/html','PixGuide.html');
 if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;$('#install').hidden=false});$('#install').onclick=()=>{promptEvent.prompt();$('#install').hidden=true};
-let ctx=$('canvas').getContext('2d'),rand=Math.random;
-ctx.translate(1190,175);ctx.rotate(-.30);ctx.globalCompositeOperation='lighter';
-for(let i=0;i<85000;i++){let r=rand()**1.45*550,a=4.4*Math.log(1+r/95)+Math.PI*(i%2)+(rand()+rand()-1)*1.6,x=r*Math.cos(a),y=.36*r*Math.sin(a)+(rand()+rand()-1)*45;
-ctx.fillStyle=r<80?'#ffc79325':i%4?'#6c9aff19':'#a97bfd35';ctx.fillRect(x,y,rand()*2.9,rand()*2.3)}
-ctx.resetTransform();for(let i=0;i<1700;i++){let x=rand()*1600,y=rand()*370,r=rand()**7*1.7+.25;ctx.fillStyle='rgba(190,225,255,'+(.12+rand()*.63)*Math.min(1,x/830)+')';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();if(i%91===0){ctx.fillRect(x-7,y,14,1);ctx.fillRect(x,y-7,1,14)}}
