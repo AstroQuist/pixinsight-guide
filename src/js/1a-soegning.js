@@ -4,7 +4,7 @@ const fold=s=>norm(s).replaceAll('æ','ae').replaceAll('ø','oe').replaceAll('å
 const synonyms=[
  'skarphed skarp skarpere sharpen sharpening sharp dekonvolution deconvolution sløring blur deblur',
  'støj støjreduktion støjdæmpning noise denoise grynet',
- 'stræk strække strakt stretch stretching',
+ 'stræk strække strakt stretch stretching nonlinear',
  'smalbånd narrowband dualband sho hoo',
  'gradient gradienter lysforurening vignettering',
  'stjerne stjerner star stars',
