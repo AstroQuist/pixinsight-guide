@@ -234,6 +234,76 @@ tests['før og efter viser en forskel'] = async () => {
   }
 };
 
+tests['mine billeder'] = async () => {
+  const page = await open(undefined, '#trin/galakse-osc');
+  await page.click('#forward'); await page.fill('#keepName', 'M31 <b>&"'); await page.click('#keep button');
+  assert.equal(await page.textContent('.working b'), 'M31 <b>&"', 'navnet skal vises som tekst');
+  assert.equal((await page.$$('#miniMap .done')).length, 1, 'flueben følger med');
+  await page.fill('#note-text', 'Amount 0,18\n<img src=x>'); await page.click('#forward');
+  await page.selectOption('[data-pick=motiv]', 'emission');
+  assert.equal((await page.$$('#miniMap .done')).length, 2, 'samme trin beholder fluebenet, når motivet skiftes');
+  await page.reload(); assert.equal(await page.textContent('.working b'), 'M31 <b>&"');
+  await page.click('.working [data-view=billeder]'); await at(page, '#billeder');
+  assert.match(await page.textContent('.projects'), /Emission Nebula.*2 af \d+ trin færdige · 1 note/s);
+  // Nyt billede begynder forfra, og det første er uændret
+  await page.fill('#projectName', 'Nummer to'); await page.click('#newProject button'); await page.waitForSelector('.working >> text=Nummer to');
+  assert.equal((await page.$$('#miniMap .done')).length, 0);
+  await nav(page, 'billeder'); await page.waitForSelector('.projects'); assert.equal((await page.$$('.projects article')).length, 2);
+  assert(await page.evaluate(() => PixGuide.store.liste.every(p => /^[a-z0-9]{6,20}$/.test(p.id)) && PixGuide.store.liste[0].id !== PixGuide.store.liste[1].id));
+  await page.click('.projects article:has-text("Nummer to") [data-do=rename]'); await page.fill('.rename', 'Omdøbt'); await page.keyboard.press('Enter');
+  assert.match(await page.textContent('.projects'), /Omdøbt/);
+  const [file] = await Promise.all([page.waitForEvent('download'), page.click('#projectsSave')]);
+  const other = await open(mobile, '#billeder');
+  await other.setInputFiles('#projectsLoad', await file.path()); await other.waitForSelector('.projects article');
+  assert.equal((await other.$$('.projects article')).length, 2); assert.equal((await other.$$('.projects img')).length, 0);
+  await other.setInputFiles('#projectsLoad', await file.path()); await other.waitForFunction(() => /allerede/.test(document.querySelector('#favTools [role=status]').textContent));
+  await other.setInputFiles('#projectsLoad', {name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"billeder":[{"navn":"<img>","motiv":"x"}]}')});
+  await other.waitForFunction(() => /ingen billeder/.test(document.querySelector('#favTools [role=status]').textContent));
+  const del = '.projects article:has-text("Omdøbt") [data-do=delete]';
+  await page.click(del); assert.equal((await page.$$('.projects article')).length, 2, 'ét tryk må ikke slette');
+  await page.click(del); assert.equal((await page.$$('.projects article')).length, 1);
+  // Et link til et andet forløb ændrer ikke billedet
+  await page.click('.projects [data-do=open]'); await page.waitForSelector('.working b');
+  await page.evaluate(() => PixGuide.go('trin/moerk-osc/straek')); await page.waitForSelector('#keep');
+  assert.equal(await page.evaluate(() => PixGuide.store.liste[0].motiv), 'emission');
+};
+
+tests['tjekliste til udskrift'] = async () => {
+  const page = await open(undefined, '#trin/galakse-osc', () => { window.print = () => { window.udskrevet = true; }; });
+  await page.fill('#keepName', 'M33'); await page.click('#keep button');
+  await page.fill('#note-text', 'min værdi'); await page.click('#forward'); await page.click('#printList');
+  assert(await page.evaluate(() => window.udskrevet));
+  await page.emulateMedia({media: 'print'});
+  assert(await page.isVisible('#print table')); assert(!await page.isVisible('#nav')); assert(!await page.isVisible('.flow'));
+  assert.equal((await page.$$('#print tbody tr')).length, 14);
+  assert.match(await page.textContent('#print'), /M33.*☑.*min værdi.*☐/s);
+  if (shots && !safari) await page.pdf({path: `${shots}/tjekliste.pdf`});
+};
+
+tests['mit udstyr'] = async () => {
+  const page = await open(undefined, '#udstyr');
+  await page.check('[value=hoo]'); await page.check('[value=bxt]'); await page.check('[value=ghs]');
+  await page.click('.gearEnd .main'); await page.waitForSelector('.work');
+  assert.equal(await page.inputValue('[data-pick=vaerktoej]'), 'mit');
+  await page.selectOption('[data-pick=motiv]', 'planetarisk'); assert.equal(await page.inputValue('[data-pick=filter]'), 'hoo', 'egne filtre vælges først');
+  assert((await page.$$('[data-pick=filter] optgroup')).length === 2);
+  await page.click('.rail button:has-text("skarpere")'); assert.match(await page.textContent('.tool'), /BlurXTerminator/);
+  await page.click('.rail button:has-text("Stræk det")'); assert.match(await page.textContent('.alts button'), /Generalized.*Har du/);
+  await page.reload(); assert.equal(await page.inputValue('[data-pick=vaerktoej]'), 'mit');
+  await nav(page, 'udstyr'); await page.uncheck('[value=bxt]'); await nav(page, 'trin');
+  assert.equal(await page.inputValue('[data-pick=vaerktoej]'), 'ind');
+};
+
+tests['find fejl'] = async () => {
+  const page = await open();
+  await page.click('#whatswrong'); await at(page, '#fejl');
+  await page.click('[data-group=farver]'); const few = (await page.$$('.fault')).length; assert(few > 1 && few < 8);
+  await page.click('.fault:has-text("SHO-billedet") summary'); await page.click('.fault[open] .links button'); await page.waitForSelector('.work');
+  assert.match(await page.textContent('.work h2'), /smalbånd/); await page.goBack(); await at(page, '#fejl');
+  const direct = await open(mobile, '#fejl/haloer'); assert.match(await direct.textContent('.fault[open] h2'), /haloer/);
+  await nav(page, 'katalog'); await page.fill('.search input', 'grønne stjerner'); assert.match(await page.textContent('.hits'), /Grønne stjerner/);
+};
+
 tests['nyheder'] = async () => {
   const page = await open(undefined, '#nyt');
   assert.match(await page.textContent('.nbuild[open] h2'), /Nyeste/);
@@ -286,10 +356,10 @@ for (const [size, label] of [[{width: 1280, height: 900}, 'computer'], [mobile, 
   tests['tilgængelighed og bredde · ' + label] = async () => {
     const page = await open(size);
     await page.evaluate(axe);
-    for (const n of ['katalog', 'favoritter', 'trin', 'guider', 'visuel', 'tilfoejelser', 'nyt', 'opslag', 'fundet']) {
+    for (const n of ['katalog', 'favoritter', 'trin', 'guider', 'billeder', 'fejl', 'udstyr', 'visuel', 'tilfoejelser', 'nyt', 'opslag', 'fundet']) {
       if (n === 'opslag') { await nav(page, 'katalog'); await page.fill('.search input', 'dbe'); await page.click('section .read'); }
       else if (n === 'fundet') { await page.keyboard.press('Escape'); await page.waitForTimeout(200); await page.fill('.search input', 'støj'); }
-      else { if (n === 'favoritter') { if (!await page.$('.topic[open]')) await page.click('.topic summary'); await page.click('.topic[open] .mark'); } if (n === 'guider') await nav(page, 'trin'); await nav(page, n); }
+      else { if (n === 'favoritter') { if (!await page.$('.topic[open]')) await page.click('.topic summary'); await page.click('.topic[open] .mark'); } if (n === 'guider') await nav(page, 'trin'); if (n === 'billeder') { await nav(page, 'trin'); await page.fill('#keepName', 'Et langt navn på et billede af Veil Nebula i smalbånd'); await page.click('#keep button'); } await nav(page, n); }
       await page.waitForTimeout(450);
       const found = await page.evaluate(async () => (await axe.run()).violations.map(v => v.id + ': ' + v.nodes[0].html.slice(0, 120)));
       assert.deepEqual(found, [], 'visning ' + n);

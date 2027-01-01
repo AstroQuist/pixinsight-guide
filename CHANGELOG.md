@@ -1,5 +1,14 @@
 # Ændringer
 
+## 1.9.0 · 1. januar 2027
+
+Fire nye ting under Trin for trin:
+
+- Mine billeder gemmer et forløb pr. billede med flueben og egne værdier til hvert trin. Kan gemmes som fil og hentes på en anden enhed.
+- Find fejl går fra det, man ser i billedet, til årsag, løsning, trin og værktøj.
+- Mit udstyr husker filtre og installerede moduler, så forløbene passer til dem.
+- Tjekliste udskriver forløbet eller gemmer det som PDF med startværdier og egne noter.
+
 ## 1.8.0 · 1. januar 2027
 
 Søgningen finder nu alt i appen: katalog, Tilføjelser, trin, vejledninger, nyheder, eksempler og guider. Menuen er kortet ned til fem punkter. Favoritter ligger som fane under Katalog, og Guider ligger som fane under Trin for trin. Gamle links virker stadig.

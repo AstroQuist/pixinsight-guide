@@ -12,10 +12,11 @@
 {{STYLE}}</style>
 <header><div class="logo">{{LOGO}}<div class="brand">PixGuide<span>by AstroQuist</span></div></div><nav id="nav" aria-label="Hovedmenu"></nav></header>
 <main><button id="backTrin" hidden></button><div class="hero"><small>Dansk håndbog til PixInsight 1.9.6</small><h1 id="title">Find dit værktøj</h1><label class="search"><input id="q" type="search" placeholder="Søg i hele appen" aria-label="Søg i hele appen"></label><button id="startflow">Start trinvis guide →</button></div>
-<div id="tabs" role="navigation" aria-label="Undersider"></div><div class="bar"><strong id="status" aria-live="polite"></strong><div class="filters"><select id="emne" aria-label="Emne"><option value="">Alle emner</option></select><button class="sq" id="sort">A–Z</button></div></div><div id="types" role="group" aria-label="Type"></div><p id="note" role="status"></p><section id="list"></section>
+<div id="tabs" role="navigation" aria-label="Undersider"></div><div class="bar"><strong id="status" aria-live="polite"></strong><div id="tools"></div><div class="filters"><select id="emne" aria-label="Emne"><option value="">Alle emner</option></select><button class="sq" id="sort">A–Z</button></div></div><div id="types" role="group" aria-label="Type"></div><p id="note" role="status"></p><section id="list"></section>
 <dialog id="item" aria-labelledby="itemName"><button id="itemBack" hidden></button><div class="row"><span id="itemType"></span><button aria-label="Luk" id="close">✕</button></div>
 <h2 id="itemName"></h2><p id="itemInfo"></p><div id="itemMenu"></div><aside id="itemTip"></aside>
 <div class="itemLinks"><button id="showExample">Se før og efter →</button><button id="findPack">Website og installation →</button></div>
 <div id="itemUse"></div><div id="itemRelated"></div><div class="itemActions"><button id="save"></button><button id="shareItem">Kopiér link</button></div></dialog></main>
+<div id="print" hidden></div>
 <footer><span>Uafhængig håndbog uden tilknytning til Pleiades Astrophoto · Favoritter gemmes lokalt i din browser.</span><button id="install" hidden>Installér app</button><button id="offline">Gem offlinekopi</button></footer>
 <script>{{SCRIPT}}</script></html>

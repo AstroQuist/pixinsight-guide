@@ -7,6 +7,9 @@ import {packDocs, prepare, searchElsewhere, toolDocs} from './indeks.js';
 import {packLinks, packs} from '../data/tilfoejelser.js';
 import {addons} from './tilfoejelser.js';
 import {newsView} from './nyt.js';
+import {projectsView, resume} from './billeder.js';
+import {faultView} from './fejl.js';
+import {gearView} from './udstyr.js';
 import {enterVisual, visualGuide} from './foer-efter.js';
 import {fixTrail, openStep, trail, trailStep, workflow} from './trin.js';
 import {examples} from '../data/eksempler.js';
@@ -23,7 +26,7 @@ const hitRow=({titel,tekst,til},symbol)=>{
  const out=til.startsWith('http'),inner=icon(symbol)+'<span><b>'+titel+(out?' ↗':'')+'</b>'+tekst+'</span>';
  return out?'<a href="'+til+'" target="_blank" rel="noopener">'+inner+'</a>':'<button data-go="'+til+'">'+inner+'</button>';
 };
-const hitIcons={'Tilføjelser':8,'Trin for trin':5,'Vejledninger':2,'Nyt i PixInsight':10,'Før og efter':7,'Guider':2};
+const hitIcons={'Find fejl':3,'Tilføjelser':8,'Trin for trin':5,'Vejledninger':2,'Nyt i PixInsight':10,'Før og efter':7,'Guider':2};
 function hitGroup([navn,poster]){
  const row=p=>hitRow(p,hitIcons[navn]),rest=poster.slice(3);
  return '<div class="hits"><h2>'+navn+' <i>'+poster.length+'</i></h2>'+poster.slice(0,3).map(row).join('')+(rest.length?'<details><summary>Vis '+rest.length+' mere</summary>'+rest.map(row).join('')+'</details>':'')+'</div>';
@@ -34,7 +37,7 @@ function catalogue(){
  for(const q of ['.search','.filters','#types'])$(q).hidden=emptyFavs;
  if(emptyFavs){
   $('#status').textContent='Du har ingen favoritter endnu';
-  list.innerHTML='<div class="empty"><p>Tryk på bogmærket '+icon(1)+' ved et opslag i kataloget. Så ligger det her, og du kan flytte listen til en anden enhed.</p><button class="main" data-go="katalog">Gå til kataloget</button></div>';
+  list.innerHTML='<div class="empty"><p>Tryk på bogmærket '+icon(1)+' ved et opslag i kataloget. Så ligger det her, og du kan flytte listen til en anden enhed.</p><button class="main" data-view="katalog">Gå til kataloget</button></div>';
   favTools();return;
  }
  if(input.value)prepare();
@@ -79,19 +82,20 @@ function guideView(){
 function menu(){
  const mode=app.mode,top=views[mode].under??mode;
  [...$('#nav').children].forEach(b=>{const on=b.dataset.view===views[top].hash;b.classList.toggle('on',on);on?b.setAttribute('aria-current',top===mode?'page':'true'):b.removeAttribute('aria-current')});
- const sub=views.map((v,i)=>[v,i]).filter(([v,i])=>i===top||v.under===top).sort((a,b)=>(b[1]===top)-(a[1]===top));
+ const sub=views.map((v,i)=>[v,i]).filter(([v,i])=>i===top||v.under===top).sort((a,b)=>(a[0].plads||0)-(b[0].plads||0)||(b[1]===top)-(a[1]===top));
  $('#tabs').hidden=sub.length<2;
  $('#tabs').innerHTML=sub.length<2?'':sub.map(([v,i])=>'<button data-view="'+v.hash+'"'+(i===mode?' aria-current="page"':'')+'>'+(v.fane||v.navn)+(v.hash==='favoritter'&&fav.size?' <i>'+favIds.filter(id=>fav.has(id)).length+'</i>':'')+'</button>').join('');
+ const on=$('#tabs [aria-current]');if(on)$('#tabs').scrollLeft=on.offsetLeft-60;
 }
 export function render(){
- const mode=app.mode;
+ const mode=app.mode,part=()=>hashNow().split('/')[1];
  document.body.className=mode===5?'addons':mode===4?'visual':mode>=2?'slim':'';
  menu();
- $('.filters').hidden=$('.search').hidden=mode>=2;$('#startflow').hidden=mode!==0;$('#types').hidden=mode>=2;
- $('#note').textContent='';
+ $('.filters').hidden=$('.search').hidden=mode>=2;$('#startflow').hidden=$('#whatswrong').hidden=mode!==0;$('#types').hidden=mode>=2;
+ $('#note').textContent='';$('#tools').innerHTML='';
  if(views[mode].titel)$('#title').textContent=views[mode].titel;
  setTitle();
- [catalogue,catalogue,guideView,workflow,visual,addons,()=>newsView(hashNow().split('/')[1])][mode]();
+ [catalogue,catalogue,guideView,workflow,visual,addons,()=>newsView(part()),()=>projectsView(),()=>faultView(part()),gearView][mode]();
 }
 function visual(){
  visualGuide();
@@ -170,7 +174,7 @@ function route(){
  render();
  if(view==='hent')offerFavs([...new Set(arg.split(','))].filter(id=>favIds.includes(id)));
  if(view==='vaerktoej'||modeOf(view)<0&&view!=='hent')$('#note').textContent='Linket passer ikke til noget i appen. Her er hele kataloget.';
- if(toStep)$('.work').scrollIntoView({block:'start'});else scrollTo(0,state.y||0);
+ if(toStep)$('.work').scrollIntoView({block:'start'});else if(next===8&&arg&&state.y===undefined);else scrollTo(0,state.y||0);
 }
 
 let pressedOutside=false;
@@ -185,6 +189,7 @@ dlg.onclick=e=>{
 export function start(){
  history.scrollRestoration='manual';
  views.forEach(v=>{if(v.ikon===undefined)return;const b=document.createElement('button');b.dataset.view=v.hash;b.innerHTML=icon(v.ikon)+'<span>'+v.navn+'</span>';$('#nav').append(b)});
+ const wrong=document.createElement('button');wrong.id='whatswrong';wrong.dataset.view='fejl';wrong.textContent='Hvad er galt med mit billede?';$('#startflow').after(wrong);
  // Alle knapper med data-go eller data-view fører et andet sted hen, uanset hvor de står.
  document.addEventListener('click',e=>{
   const b=e.target.closest('[data-go],[data-view]');if(!b)return;
@@ -217,6 +222,7 @@ export function start(){
  if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();app.promptEvent=e;$('#install').hidden=false});
  $('#install').onclick=()=>{app.promptEvent.prompt();$('#install').hidden=true};
+ resume();
  addEventListener('hashchange',route);
  addEventListener('pagehide',()=>{if(!isItem(hashNow()))snapshot()});
  route();

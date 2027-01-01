@@ -13,7 +13,7 @@ export const captures={
  halrgb:{kamera:'mono',navn:'LRGB og Hα'},
  hoo:{kamera:'mono',navn:'HOO (Hα, OIII)'},
  sho:{kamera:'mono',navn:'SHO (SII, Hα, OIII)'}};
-export const cameras={farve:'Farvekamera',mono:'Monokamera'},startsAt={raa:'Rå optagelser',stak:'Linear stak',strakt:'Non-Linear'},toolsets={ind:'Kun gratis',rc:'Også betalte'};
+export const cameras={farve:'Farvekamera',mono:'Monokamera'},startsAt={raa:'Rå optagelser',stak:'Linear stak',strakt:'Non-Linear'},toolsets={ind:'Kun gratis',rc:'Også betalte',mit:'Mine moduler'};
 // Alternativer: [navn, art, mål]. Mål er et katalog-id, en tilføjelse som pack:key eller en adresse.
 const paid='betalt',free='gratis',built='indbygget';
 const RC={bxt:['BlurXTerminator',paid,'pack:rc'],nxt:['NoiseXTerminator',paid,'pack:rc'],sxt:['StarXTerminator',paid,'pack:rc']};
@@ -22,8 +22,8 @@ const RC={bxt:['BlurXTerminator',paid,'pack:rc'],nxt:['NoiseXTerminator',paid,'p
 export const phases={stak:'Stakning',klar:'Klargøring',bag:'Baggrund og farver',skarp:'Skarphed og støj',foer:'Før strækket',straek:'Stræk',kontrast:'Kontrast og farver',slut:'Saml og gem'};
 export const tracks={L:['Luminans','Luminansen (L) behandles for sig'],Ha:['Hα','Hα behandles for sig'],stjerner:['Stjerner','Stjernerne ligger i deres eget billede']};
 // Hvert trin har et fast id. Flueben og noter gemmes med id'et, så det må aldrig ændres eller genbruges.
-export function stepsFor(motiv,filter,start,vaerktoej){
- const out=[],mono=captures[filter].kamera==='mono',smal=['dual','hoo','sho'].includes(filter),lum=filter==='lrgb'||filter==='halrgb',rc=vaerktoej==='rc';
+export function stepsFor(motiv,filter,start,vaerktoej,ejer=[]){
+ const out=[],mono=captures[filter].kamera==='mono',smal=['dual','hoo','sho'].includes(filter),lum=filter==='lrgb'||filter==='halrgb',har=m=>vaerktoej==='rc'||vaerktoej==='mit'&&ejer.includes(m),bxt=har('bxt'),nxt=har('nxt'),sxt=har('sxt');
  const add=(id,titel,tool,tekst,forslag,kontrol,alt=[])=>out.push({id,titel,tool,tekst,forslag,kontrol,alt,fase,ud:[],ind:[]});
  const spor=(retning,navn)=>out[out.length-1][retning].push(navn);
  let fase='stak';
@@ -55,13 +55,13 @@ export function stepsFor(motiv,filter,start,vaerktoej){
 
   fase='skarp';
   const skarp=filament?'Hold skarpheden på 0,50–0,60. Hårde filamenter bliver let overbehandlet.':motiv==='galakse'?'Sharpen Nonstellar 0,70–0,90. Hold øje med ringe om kernen.':stoev?'Blødt støv kan tåle 0,90.':'Start ved 0,50–0,90, og sammenlign med originalen.';
-  if(rc)add('skarphed','Ret stjernerne og gør billedet skarpere','blurxterminator','Kør først Correct Only på dit Linear billede. Kør derefter igen med skarphed. '+(lum?'Behandl både L og RGB.':''),skarp+' Automatic PSF slået til.','Zoom til 1:1. Falske tråde eller ringe betyder, at værdien er for høj.',[['Deconvolution',built,'deconvolution']]);
+  if(bxt)add('skarphed','Ret stjernerne og gør billedet skarpere','blurxterminator','Kør først Correct Only på dit Linear billede. Kør derefter igen med skarphed. '+(lum?'Behandl både L og RGB.':''),skarp+' Automatic PSF slået til.','Zoom til 1:1. Falske tråde eller ringe betyder, at værdien er for høj.',[['Deconvolution',built,'deconvolution']]);
   else if(motiv!=='moerk')add('skarphed','Gør billedet skarpere (kan springes over)','deconvolution','Mål stjernerne med DynamicPSF, og brug målingen i Deconvolution på '+(lum?'din Linear luminans':'dit Linear billede')+'. Det kræver et godt signal og en maske.','Få iterationer, fx 10–20, og beskyt baggrund og klare stjerner.','Spring over, hvis der kommer mørke ringe om stjernerne. Den betalte BlurXTerminator er langt nemmere.',[['DynamicPSF',built,'dynamicpsf'],RC.bxt]);
 
-  add('stoej','Dæmp støjen, mens billedet er Linear',rc?'noisexterminator':'mldenoise',(rc?'NoiseXTerminator virker både før og efter strækket.':'MLDenoise er indbygget og har fået en ny model i december 2026. Den virker bedst på Linear billeder.')+(lum?' Behandl både L og RGB.':''),rc?'Start med omkring 0,90 på fin støj og lavt på grov støj.':'Beskær kanterne først, og brug den nyeste model (v58.1). Den hentes på PixInsights downloadside.','Svage strukturer kan være opfundet af modellen. Tro kun på detaljer, der også ses i det ubehandlede billede.',rc?[['MLDenoise',built,'mldenoise'],['DeepSNR',free,'pack:deep']]:[RC.nxt,['DeepSNR',free,'pack:deep'],['MultiscaleTGVDenoise',built,'multiscaletgvdenoise']]);
+  add('stoej','Dæmp støjen, mens billedet er Linear',nxt?'noisexterminator':'mldenoise',(nxt?'NoiseXTerminator virker både før og efter strækket.':'MLDenoise er indbygget og har fået en ny model i december 2026. Den virker bedst på Linear billeder.')+(lum?' Behandl både L og RGB.':''),nxt?'Start med omkring 0,90 på fin støj og lavt på grov støj.':'Beskær kanterne først, og brug den nyeste model (v58.1). Den hentes på PixInsights downloadside.','Svage strukturer kan være opfundet af modellen. Tro kun på detaljer, der også ses i det ubehandlede billede.',nxt?[['MLDenoise',built,'mldenoise'],['DeepSNR',free,'pack:deep']]:[RC.nxt,['DeepSNR',free,'pack:deep'],['MultiscaleTGVDenoise',built,'multiscaletgvdenoise']]);
 
   fase='foer';
-  add('skil-stjerner','Skil stjerner og motiv ad',rc?'starxterminator':'mlstarextraction',(rc?'Lav både et stjerneløst billede og et stjernebillede.':'MLStarExtraction er indbygget og lavet til Linear billeder. Kør den efter gradient og farver, men før strækket.')+(motiv==='galakse'?' Små galakser og lyse Hα-områder kan blive taget for stjerner.':''),(rc?'Slå Unscreen fra, når billedet er Linear. ':'Gem stjernebilledet. ')+(smal?'De flotteste stjernefarver får du fra en kort RGB-serie. Har du en, så brug dens stjerner.':''),'Se stjernebilledet igennem. Ligger der dele af '+maal+' i det, så behandl uden stjernefjernelse.',rc?[['MLStarExtraction',built,'mlstarextraction'],['StarNet2',free,'pack:sn']]:[RC.sxt,['StarNet2',free,'pack:sn']]);
+  add('skil-stjerner','Skil stjerner og motiv ad',sxt?'starxterminator':'mlstarextraction',(sxt?'Lav både et stjerneløst billede og et stjernebillede.':'MLStarExtraction er indbygget og lavet til Linear billeder. Kør den efter gradient og farver, men før strækket.')+(motiv==='galakse'?' Små galakser og lyse Hα-områder kan blive taget for stjerner.':''),(sxt?'Slå Unscreen fra, når billedet er Linear. ':'Gem stjernebilledet. ')+(smal?'De flotteste stjernefarver får du fra en kort RGB-serie. Har du en, så brug dens stjerner.':''),'Se stjernebilledet igennem. Ligger der dele af '+maal+' i det, så behandl uden stjernefjernelse.',sxt?[['MLStarExtraction',built,'mlstarextraction'],['StarNet2',free,'pack:sn']]:[RC.sxt,['StarNet2',free,'pack:sn']]);
   spor('ud','stjerner');
 
   if(smal)add('balance','Afbalancér farverne i smalbånd','linearfit','Hα er næsten altid stærkest. Det nemmeste valg er det gratis modul NarrowbandNormalization, som løfter OIII'+(filter==='sho'?' og SII':'')+' direkte på farvebilledet. Vil du kun bruge indbyggede værktøjer, så tilpas de enkelte kanaler med LinearFit, og saml dem igen.',filter==='sho'?'I NarrowbandNormalization: palet SHO, OIII- og SII-boost omkring 1,2 og SCNR omkring 0,9.':'I NarrowbandNormalization: palet HOO, og løft OIII gradvist.','Sammenlign med OIII-kanalen alene. Du må ikke løfte ren støj.',[['NarrowbandNormalization',free,'pack:nbn'],['PixelMath',built,'pixelmath'],['Foraxx-palet',free,'pack:foraxx']]);
@@ -76,7 +76,7 @@ export function stepsFor(motiv,filter,start,vaerktoej){
  }else{
   fase='klar';
   add('kopi','Begynd med en kopi','duplicate-image','Åbn en kopi af dit Non-Linear billede. Trinene til Linear billeder er sprunget over, fordi de ikke passer til et Non-Linear billede.','Vil du have det bedste resultat, så find din Linear stak frem og vælg den ovenfor.','Nulstil STF, så du ser billedet, som det er.');
-  add('stoej-efter','Dæmp støj, hvis det er nødvendigt',rc?'noisexterminator':'mldenoise','Støjværktøjerne kan også bruges på Non-Linear billeder, selv om de virker bedst på Linear billeder. Spring over, hvis billedet allerede er støjdæmpet.','Brug lav styrke.','Sammenlign svage detaljer med originalen ved 1:1. Støv og tåge må ikke komme til at se voksagtige ud.',rc?[['MLDenoise',built,'mldenoise']]:[RC.nxt,['MultiscaleLinearTransform',built,'multiscalelineartransform']]);
+  add('stoej-efter','Dæmp støj, hvis det er nødvendigt',nxt?'noisexterminator':'mldenoise','Støjværktøjerne kan også bruges på Non-Linear billeder, selv om de virker bedst på Linear billeder. Spring over, hvis billedet allerede er støjdæmpet.','Brug lav styrke.','Sammenlign svage detaljer med originalen ved 1:1. Støv og tåge må ikke komme til at se voksagtige ud.',nxt?[['MLDenoise',built,'mldenoise']]:[RC.nxt,['MultiscaleLinearTransform',built,'multiscalelineartransform']]);
  }
 
  fase='kontrast';

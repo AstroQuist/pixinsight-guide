@@ -1,6 +1,6 @@
 # pixinsight-guide
 
-Uafhængig dansk guide med katalog, favoritter, arbejdsgange, før/efter og tilføjelser. Version 1.8.0. Første version var baseret på webappens version 6.
+Uafhængig dansk guide med katalog, favoritter, arbejdsgange, før/efter og tilføjelser. Version 1.9.0. Første version var baseret på webappens version 6.
 
 Planlagt adresse efter første udgivelse er https://astroquist.github.io/pixinsight-guide/
 
@@ -20,6 +20,8 @@ Ret altid i `src/`. Mappen `dist/` bygges automatisk og ligger ikke i Git.
 | Vejledninger pr. motiv | `src/data/objektguider.js` (ret også `guidesChecked`) |
 | Nyheder i PixInsight | `src/data/nyheder.js` (nyt build øverst, ret også `newsChecked`) |
 | Forløbenes trin | `src/data/forloeb.js` |
+| Find fejl | `src/data/fejl.js` |
+| Eksempler i Før og efter | `src/data/eksempler.js` |
 | Kode, udseende og side | `src/js/` (moduler, der starter i `main.js`), `src/style.css`, `src/index.html` |
 | Logo, ikoner og eksempelbillede | `src/filer/` (`logo.svg` i toppen, `favicon.svg` er en forenklet udgave til små størrelser) |
 
@@ -37,7 +39,7 @@ Modulerne samles af esbuild til én fil uden afhængigheder. Siden tillader kun 
 
 ## Adresser
 
-Adressen efter `#` styrer visningen og må ikke ændres, for den bruges i delte links: `#katalog`, `#favoritter`, `#guider`, `#trin`, `#visuel`, `#tilfoejelser`, `#nyt`. Et bestemt build har adressen `#nyt/<build>`. Et opslag har adressen `#vaerktoej/<id>`, en tilføjelse `#tilfoejelser/<key>` og et eksempel `#visuel/<værktøj>`. Et forløb har adressen `#trin/<motiv>-<filter>`, fx `#trin/planetarisk-hoo`. Et bestemt trin kan stå til sidst: `#trin/galakse-osc/straek`.
+Adressen efter `#` styrer visningen og må ikke ændres, for den bruges i delte links: `#katalog`, `#favoritter`, `#guider`, `#trin`, `#visuel`, `#tilfoejelser`, `#nyt`, `#billeder`, `#fejl`, `#udstyr`. Et bestemt build har adressen `#nyt/<build>`. Et opslag har adressen `#vaerktoej/<id>`, en tilføjelse `#tilfoejelser/<key>` og et eksempel `#visuel/<værktøj>`. Et forløb har adressen `#trin/<motiv>-<filter>`, fx `#trin/planetarisk-hoo`. En fejl har adressen `#fejl/<id>`. Et bestemt trin kan stå til sidst: `#trin/galakse-osc/straek`.
 
 ## Menustier og søgeord
 

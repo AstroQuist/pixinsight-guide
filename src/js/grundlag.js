@@ -16,11 +16,14 @@ group.options[0].text='Alle '+(group.options.length-1)+' emner';
 export const views=[
  {hash:'katalog',navn:'Katalog',ikon:0,titel:'Find dit værktøj',fane:'Alle opslag'},
  {hash:'favoritter',navn:'Favoritter',under:0,titel:'Dine favoritter'},
- {hash:'guider',navn:'Guider',under:3,titel:'Guider og arbejdsgange'},
+ {hash:'guider',navn:'Guider',under:3,plads:4,titel:'Guider og arbejdsgange'},
  {hash:'trin',navn:'Trin for trin',ikon:5,titel:'Trin for trin',fane:'Forløb'},
  {hash:'visuel',navn:'Før og efter',ikon:7},
  {hash:'tilfoejelser',navn:'Tilføjelser',ikon:8},
- {hash:'nyt',navn:'Nyt',ikon:10,titel:'Nyt i PixInsight'}];
+ {hash:'nyt',navn:'Nyt',ikon:10,titel:'Nyt i PixInsight'},
+ {hash:'billeder',navn:'Mine billeder',under:3,titel:'Mine billeder',plads:1},
+ {hash:'fejl',navn:'Find fejl',under:3,titel:'Find fejl',plads:2},
+ {hash:'udstyr',navn:'Mit udstyr',under:3,titel:'Mit udstyr',plads:3}];
 export const modeOf=hash=>views.findIndex(v=>v.hash===hash);
 // Tekst fra brugeren skal altid igennem her, før den sættes ind i siden.
 export const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
