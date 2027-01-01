@@ -9,7 +9,7 @@ Kun ét værktøj må vedligeholde indholdet ad gangen.
 1. Find det øverste build i `src/data/nyheder.js`.
 2. Sammenlign med https://astroguide.starlust.de/html/PixInsightVersionHistory.html, https://pixinsight.net/dev/ og https://scopetrader.com/.
 3. Er der intet nyt build, er ugens tjek færdigt.
-4. Er der et nyt build: Tilføj det øverst i `news`, ret `newsChecked`, og skriv de vigtigste nyheder med brug, forbehold og kilder. Ret også råd i `src/js/2-trin-for-trin.js` og `src/data/katalog.json`, som det nye build gør forkerte, samt buildnumre og modelnavne i teksten. Et nyt trin hører til den `fase`, der er sat lige før det, og vises derfor selv i overblikket. Skriv altid `Linear` og ikke `lineært` om et billede, der ikke er strakt. Skriv altid `Non-Linear` om et billede, der er strakt, og ikke `strakt billede`. Selve handlingen hedder stadig at strække. Nye processer får et nyt opslag i kataloget.
+4. Er der et nyt build: Tilføj det øverst i `news`, ret `newsChecked`, og skriv de vigtigste nyheder med brug, forbehold og kilder. Ret også råd i `src/js/2-trin-for-trin.js` og `src/data/katalog.json`, som det nye build gør forkerte, samt buildnumre og modelnavne i teksten. Et nyt trin hører til den `fase`, der er sat lige før det, og vises derfor selv i overblikket. Skriv altid `Linear` og ikke `lineært` om et billede, der ikke er strakt. Skriv altid `Non-Linear` om et billede, der er strakt, og ikke `strakt billede`. Selve handlingen hedder stadig at strække. Navne på astronomiske objekter oversættes aldrig: skriv `Veil Nebula` og ikke `Slørtågen`. Objekttyper som galakse og emissionståge skrives på dansk. Nye processer får et nyt opslag i kataloget.
 
 ## Første uge i måneden: gennemgå det hele
 

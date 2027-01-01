@@ -19,6 +19,7 @@ const synonyms=[
  'baggrund background',
  'mosaik mosaic',
  'mætning saturation',
+ 'veil slørtågen',
  'komet kometer comet',
  'koordinater himmelkoordinater astrometri platesolve platesolving wcs',
  'eksport eksportér export',

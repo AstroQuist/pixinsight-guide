@@ -1,5 +1,9 @@
 # Ændringer
 
+## 1.6.3 · 1. januar 2027
+
+Navne på astronomiske objekter står nu på engelsk, fx Veil Nebula, Iris Nebula og Sombrero Galaxy.
+
 ## 1.6.2 · 1. januar 2027
 
 Et lineært billede hedder nu Linear i hele appen, så det passer til Non-Linear. Søgning på både lineær og linear virker.
